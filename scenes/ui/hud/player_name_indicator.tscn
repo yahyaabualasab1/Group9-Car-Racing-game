@@ -1,0 +1,7 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/hud/player_name_indicator.gd" id="1"]
+
+[node name="PlayerNameIndicator" type="PanelContainer"]
+script = ExtResource("1")
+

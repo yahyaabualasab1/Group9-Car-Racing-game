@@ -1,0 +1,8 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/components/track_card.gd" id="1"]
+
+[node name="TrackCard" type="Button"]
+flat = true
+script = ExtResource("1")
+

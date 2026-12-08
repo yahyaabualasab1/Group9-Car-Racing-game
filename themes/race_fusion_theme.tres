@@ -1,0 +1,7 @@
+[gd_resource type="Theme" format=3 uid="uid://dxx7xgyw6g56g"]
+
+[ext_resource type="FontFile" uid="uid://bhcfrnfpfyoj4" path="res://assets/fonts/Rajdhani-Regular.ttf" id="1_font"]
+
+[resource]
+default_font = ExtResource("1_font")
+default_font_size = 18

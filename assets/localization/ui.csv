@@ -1,0 +1,432 @@
+keys,ar
+"
+Time Trial is available in single player.","
+سباق الزمن متاح في اللعب الفردي."
+   /   1V1 · %d MAX,   /   1 ضد 1 · الحد الأقصى %d
+   /   BEST ,   /   الأفضل 
+   ·   DISCONNECTED,   ·   انقطع الاتصال
+  ·  YOU,  ·  أنت
+  •  HOST,  •  المضيف
+ • OPPONENT, • الخصم
+ • YOU, • أنت
+%d KM/H,%d كم/س
+%d LAP%s,اللفات %d%s
+%d min,%d دقيقة
+%d%% PROGRESS,التقدم %d%%
+%d/%d RACERS    ·    %s,المتسابقون %d/%d  ·  %s
+%s   /   CLASS %s,%s  /  فئة %s
+%s   /   YOU: %s   /   OPPONENT: %s,%s  /  أنت: %s  /  الخصم: %s
+%s  /  CLASS %s,%s  /  فئة %s
+"%s in %s has Speed %d, Acceleration %d, Handling %d and Nitro %d. These are Garage ratings.",سيارة %s بطلاء %s: السرعة %d، التسارع %d، التحكم %d، والنيترو %d. هذه تقييمات الجراج.
+%s is already assigned to %s.,المفتاح %s مخصص بالفعل لـ %s.
+%s is rated %s. %s,تصنيف %s هو %s. %s
+"%s is rated %s. %s For Neon District's long straights, a strong Speed rating is a sensible starting point.",تصنيف %s هو %s. %s في المقاطع المستقيمة من NEON DISTRICT، ابدأ بسيارة ذات تقييم سرعة مرتفع.
+%s is rated Hard. %s,تصنيف %s صعب. %s
+%s leads the current Garage in %s at %d. %s These ratings are comparison data for the UI preview.,تتصدّر %s سيارات الجراج في %s بتقييم %d. %s هذه التقييمات للمقارنة في العرض.
+1V1  /  MIN %d · MAX %d,1 ضد 1  /  الحد الأدنى %d · الأقصى %d
+1V1 STREET RACING,سباق شوارع 1 ضد 1
+A  /  DRIFT SPEC  •  RWD / WIDE BODY,فئة A  /  انجراف  •  دفع خلفي وهيكل عريض
+A  /  STREET SPEC,فئة A  /  شوارع
+A  /  STREET SPEC  •  AWD / TWIN TURBO,فئة A  /  شوارع  •  دفع رباعي وتوربو مزدوج
+A / DRIFT SPEC,فئة A / انجراف
+A / STREET SPEC,فئة A / شوارع
+A launch-focused track build with strong acceleration out of corners.,سيارة حلبات بتسارع قوي من الانطلاق وعند الخروج من المنعطفات.
+A single run from start to finish.,جولة واحدة من خط البداية إلى النهاية.
+A twin-turbo street build designed to hold speed on long straights.,سيارة شوارع بتوربو مزدوج تحافظ على سرعتها في المقاطع المستقيمة.
+A wide-body drift build that stays precise through tight corners.,سيارة انجراف بهيكل عريض وتحكم دقيق في المنعطفات الضيقة.
+ACCELERATE,تسارع
+ACCELERATION,التسارع
+ACCEPT REMATCH,قبول المواجهة
+ACCEPTED,مقبولة
+ALL CHANGES SAVED,الإعدادات محفوظة
+APPLY SETTINGS,تطبيق الإعدادات
+ARABIC,العربية
+ARCTIC WHITE,أبيض قطبي
+AUDIO,الصوت
+AUDIO SIGNALS,قنوات الصوت
+AUDIO_NOTE,نغمات اختبار محلية لتجربة مستوى الصوت.
+AVAILABLE,متاح
+AVAILABLE GRID SLOT,مكان متاح على خط الانطلاق
+"Adjust lighting, motion and effects in the UI and race preview.",اضبط الإضاءة والحركة والمؤثرات في الواجهة وعرض السباق.
+"Arabic and English cover the menus, race HUD and local assistant.",تغطي العربية والإنجليزية القوائم وواجهة السباق والمساعد المحلي.
+"Ask about a car, track, or race mode…",اسأل عن سيارة أو حلبة أو نوع سباق…
+BACK,رجوع
+BACK TO LOBBY,رجوع إلى الغرفة
+BACKGROUND MOTION,حركة الخلفية
+BEST LAP,أفضل لفة
+BODY FINISH,طلاء الهيكل
+BOOST ACTIVE,التعزيز نشط
+BOTH PLAYERS ACCEPTED,اللاعبان وافقا
+BRAKE / REVERSE,فرامل / رجوع
+BUSY,مشغول
+Back in the lobby. Ready up for the next race.,عدت إلى الغرفة. أكّد جاهزيتك للسباق التالي.
+Both racers are ready.,المتسابقان جاهزان.
+CANCEL,إلغاء
+CANCEL CHANGES,إلغاء التغييرات
+CANCEL READY,إلغاء الجاهزية
+CANCEL REQUEST,إلغاء الطلب
+CHANGE RACE SETTINGS,تغيير إعداد السباق
+CHARGING,جارٍ الشحن
+CIRCUIT RACE,سباق الحلبة
+CITY STREETS,شوارع المدينة
+CLEAR,مسح
+CLEAR CONVERSATION,مسح المحادثة
+CLEAR CONVERSATION?,مسح المحادثة؟
+CLOSE,إغلاق
+CLOSED,مغلقة
+COMING UP NEXT,قريبًا
+CONFIGURE RACE,ضبط السباق
+CONFIRM,تأكيد
+CONFIRM SETTINGS,اعتماد الإعدادات
+CONFIRM VEHICLE,اعتماد السيارة
+CONNECTED,متصل
+CONNECTING TO DEMO ROOM…,جارٍ الاتصال بالغرفة التجريبية…
+CONNECTION LOST,انقطع الاتصال
+CONTROLS,التحكم
+CONTROLS_NOTE,اختصارات لوحة المفاتيح للسباقات. يُستخدم مفتاح الإيقاف في العرض الحالي.
+COPY CODE,نسخ الرمز
+COPY ROOM CODE,نسخ رمز الغرفة
+COUNTDOWN,العدّ التنازلي
+CREATE ROOM,إنشاء غرفة
+CRIMSON RED,أحمر قرمزي
+"Check the room connection and host permissions, then try again.",تحقق من اتصال الغرفة وصلاحيات المضيف ثم حاول مجددًا.
+Choose an action and press a key. Duplicate bindings are rejected.,اختر إجراءً واضغط مفتاحًا. لا يمكن تكرار المفتاح بين إجراءَين.
+Circuit Race,سباق الحلبة
+"Circuit uses a lap count. Sprint shows point-to-point progress. Time Trial uses a clock, with an optional cap in solo. Each track lists supported modes.",سباق الحلبة يعتمد على عدد اللفات. القصير يمتد من نقطة لأخرى. سباق الزمن يعتمد على الوقت ويمكن تحديد حد أقصى للفردي. تعرض كل حلبة الأنواع المتاحة لها.
+"Compare Circuit, Sprint and Time Trial.",قارن الحلبة والسباق القصير وسباق الزمن.
+"Compare Speed for straights, Acceleration for launch, and Handling for tight routes. Try those combinations in Race Configuration to see the track and loadout information together.",قارن السرعة للمقاطع المستقيمة، والتسارع عند الانطلاق، والتحكم للمنعطفات الضيقة. جرّب التوليفات في إعداد السباق لمراجعة الحلبة والسيارة معًا.
+Complete the selected number of laps.,أكمل عدد اللفات المحدد.
+Confirm this display mode before the countdown expires.,أكد وضع العرض قبل انتهاء العد التنازلي.
+DECLINE,رفض
+DEFAULT CONTROLS,التحكم الافتراضي
+DEFEAT,خسارة
+DEMO ACCESS   NEON01 · OPEN     FULL02 · FULL,رموز التجربة   NEON01 مفتوحة  /  FULL02 ممتلئة
+DID NOT FINISH,لم يُكمل
+DISCARD,تجاهل
+DISCARD UNSAVED CHANGES?,تجاهل التغييرات غير المحفوظة؟
+DISCARD YOUR CHANGES?,تجاهل تغييراتك؟
+DISCONNECTED,انقطع الاتصال
+DISCONNECTED · DNF,انقطع الاتصال ولم يُكمل
+DISPLAY,العرض
+DISPLAY MODE,وضع العرض
+DISPLAY SAFETY,أمان وضع العرض
+DISPLAY_NOTE,يستخدم ملء الشاشة دقة سطح المكتب. خيار الدقة يحدد حجم النافذة.
+DNF,لم يُكمل
+DRAW,تعادل
+DRIFT / HANDBRAKE,فرامل اليد
+DRIFT SPECIALIST,متخصصة في الانجراف
+Defaults will be staged. Apply to save them.,اضغط تطبيق لحفظ الإعدادات الافتراضية.
+Demo request timed out. Try again.,انتهت مهلة الرد التجريبي. حاول مجددًا.
+EASY,سهل
+EFFECTS QUALITY,جودة المؤثرات
+ELAPSED TIME,الوقت المنقضي
+ELECTRIC CYAN,سماوي كهربائي
+ENGLISH,الإنجليزية
+ENTER TO SEND   /   SHIFT + ENTER FOR A NEW LINE   /   480 CHARACTERS,Enter للإرسال  /  Shift + Enter لسطر جديد  /  480 حرفًا
+Enter a room code.,أدخل رمز الغرفة.
+Enter six letters or digits,أدخل ستة أحرف أو أرقام
+Explain my selected car statistics.,اشرح إحصائيات سيارتي المختارة.
+FEATURED MACHINE     /     001,سيارة العرض  /  001
+FINAL LAP,اللفة الأخيرة
+FINAL PROGRESS,التقدم النهائي
+FINAL TIME,الوقت النهائي
+FINAL TIME   ,الوقت النهائي
+FINISH,النهاية
+FINISHED,مكتمل
+FORMAT  /  POINT TO POINT,المسار  /  من البداية للنهاية
+FRAME LIMIT,حد الإطارات
+FULL,ممتلئ
+FULL RESERVE,الاحتياطي ممتلئ
+FULLSCREEN,ملء الشاشة
+FUSION AI · DEMO,FUSION AI · تجريبي
+Fictional vehicle and track names remain the same in both languages.,تبقى أسماء السيارات والحلبات نفسها في اللغتين.
+Fullscreen uses desktop resolution. The size selection applies to windowed mode.,يستخدم ملء الشاشة دقة سطح المكتب. خيار الدقة يحدد حجم النافذة.
+GARAGE,الجراج
+GARAGE LOADOUT,تجهيز السيارة
+GET ON THE PACE,ارفع وتيرتك
+GET READY,استعد
+GO!,انطلق!
+GOT IT,حسنًا
+GRAPHICS,الرسومات
+GRAPHICS_NOTE,تؤثر هذه الخيارات على مؤثرات الواجهة والمشهد التجريبي.
+GUEST,الضيف
+Generating a local demonstration reply…,جارٍ تجهيز رد تجريبي محلي…
+Godot could not save the race settings. Try again.,تعذّر حفظ إعدادات السباق. حاول مجددًا.
+HANDLING,التحكم
+HARD,صعب
+HIGH SPEED,سرعة عالية
+HOST,المضيف
+HOST DISCONNECTED,انقطع اتصال المضيف
+High,مرتفع
+Host disconnected. Leave this room to play again.,انقطع اتصال المضيف. غادر الغرفة لتلعب مجددًا.
+How can I improve my race times?,كيف أحسّن أوقاتي في السباق؟
+How do I join a 1v1 race?,كيف أنضم لسباق 1 ضد 1؟
+How does Nitro work?,كيف يعمل النيترو؟
+How does the Ready system work?,كيف أؤكد جاهزيتي؟
+IDLE,بانتظار الطلب
+INDUSTRIAL HARBOR,ميناء صناعي
+INTERFACE LANGUAGE,لغة الواجهة
+INVITE FRIEND,دعوة صديق
+"In the HUD preview, the yellow Nitro meter shows reserve and activation. The preview simulates drain and recharge automatically.",مؤشر النيترو الأصفر يعرض الاحتياطي والتفعيل. يحاكي العرض النفاد وإعادة الشحن تلقائيًا.
+JOIN ROOM,انضمام
+JOIN WITH A ROOM CODE,انضم برمز الغرفة
+Joined the demo room.,انضممت إلى الغرفة التجريبية.
+KEEP,احتفاظ
+KEEP DISPLAY SETTINGS?,الاحتفاظ بإعدادات العرض؟
+KEEP EDITING,تابع التعديل
+KEYBOARD,لوحة المفاتيح
+KM/H,كم/س
+LANGUAGE,اللغة
+LANGUAGE COVERAGE,نطاق الترجمة
+LANGUAGE_NOTE,تُطبق لغة الواجهة على القوائم والسباق والمساعد. تبقى أسماء السيارات والحلبات ورموز الغرف كما هي.
+LAP,لفة
+LAP %d / %d,لفة %d / %d
+LAPS COMPLETED,اللفات المكتملة
+LAYOUT  /  ,المسار  /  
+LEAVE RACE,غادر السباق
+LEAVE RACE?,مغادرة السباق؟
+LEAVE ROOM,غادر الغرفة
+LEAVE ROOM?,مغادرة الغرفة؟
+LEAVE THE GRID?,مغادرة اللعبة؟
+LEAVE THIS ROOM?,تغادر هذه الغرفة؟
+LEVEL %02d,المستوى %02d
+LEVEL %02d     •     %s,المستوى %02d  •  %s
+LEVEL %02d  /  %s   ·   %s%s,المستوى %02d  /  %s  ·  %s%s
+LOADOUT  /  ,التجهيز  /  
+LOCAL COACH  /  DEMO,مدرب محلي  /  نسخة تجريبية
+LOCAL MULTIPLAYER PREVIEW,عرض محلي متعدد اللاعبين
+LOOP,حلقي
+LOW RESERVE,احتياطي منخفض
+Long straights and sweeping corners thread through the city's neon avenues.,مقاطع مستقيمة طويلة ومنعطفات واسعة عبر شوارع المدينة المضيئة.
+Low,منخفض
+MAIN MENU,القائمة الرئيسية
+MASTER VOLUME,مستوى الصوت الرئيسي
+MATTE BLACK,أسود مطفأ
+MEDIUM,متوسط
+MIDNIGHT PURPLE,أرجواني ليلي
+MOTION & FRAME PACING,الحركة ومعدل الإطارات
+MOUNTAIN HIGHWAY,طريق جبلي
+MULTIPLAYER,متعدد اللاعبين
+MUSIC VOLUME,مستوى الموسيقى
+MUTE ALL AUDIO,كتم جميع الأصوات
+Mark yourself as ready.,أعلن جاهزيتك.
+Medium,متوسط
+Music and game effects have independent volume controls. Master affects both.,للموسيقى والمؤثرات تحكم مستقل. الصوت الرئيسي يؤثر على الاثنين.
+NEON DISTRICT  •  04:27 AM,NEON DISTRICT  •  04:27 ص
+NEON INTENSITY,سطوع النيون
+NEON YELLOW,أصفر نيون
+NIGHT ELITE,نخبة الليل
+NIGHT RUN,سباق ليلي
+NIGHT RUN  /  UNDERGROUND SERIES,سباق ليلي  /  سلسلة الشوارع
+NITRO,نيترو
+NITRO EMPTY,نفد النيترو
+NITRO READY,النيترو جاهز
+NOT READY,غير جاهز
+NOW P%d,المركز الآن %d
+NUMBER OF LAPS,عدد اللفات
+Next vehicle,السيارة التالية
+OFF,إيقاف
+OFFLINE,غير متصل
+OK,حسنًا
+ON,تشغيل
+ONE LAP TO THE LINE,لفة واحدة إلى النهاية
+OPEN,مفتوحة
+OPEN AI RACING ASSISTANT,افتح مساعد السباق
+OPEN ROOM,غرفة مفتوحة
+OPEN SLOT  /  SHARE YOUR ROOM CODE,مكان متاح  /  شارك رمز الغرفة
+OPP,خصم
+OPPONENT,الخصم
+OPPONENT DISCONNECTED,انقطع اتصال الخصم
+OPPONENT REQUESTED REMATCH,الخصم طلب إعادة المواجهة
+OPPONENT UNAVAILABLE,الخصم غير متاح
+"OWN THE
+NIGHT.",الليل ملعبك.
+OWN THE STREETS. WRITE YOUR LEGEND.,سيطر على الشوارع واكتب قصتك.
+Off,إيقاف
+Only the host can start the race.,المضيف وحده يستطيع بدء السباق.
+Open AI Racing Assistant,افتح مساعد السباق
+"Open Garage, choose a vehicle card and paint finish, then confirm. The saved loadout appears in the Main Menu, race setup and 1v1 lobby.",افتح الجراج واختر السيارة والطلاء ثم اعتمد التجهيز. سيظهر اختيارك في القائمة الرئيسية وإعداد السباق وغرفة 1 ضد 1.
+"Open Multiplayer to host a demo room or join NEON01. A host needs two connected, ready racers and valid race settings. Use Developer Mode to simulate an opponent when hosting.",افتح تعدد اللاعبين لإنشاء غرفة تجريبية أو الانضمام إلى NEON01. يحتاج المضيف إلى متسابقَين متصلَين وجاهزَين وإعدادات صالحة. يمكن محاكاة خصم من أدوات المطور.
+Opponent connected.,اتصل الخصم.
+Opponent disconnected. Waiting for another racer.,انقطع اتصال الخصم. بانتظار متسابق آخر.
+Opponent left the room.,غادر الخصم الغرفة.
+PARTICLE DENSITY,كثافة الجسيمات
+PAUSE,إيقاف مؤقت
+PAUSED,متوقف مؤقتًا
+PLAYER PREFERENCES,تفضيلات اللاعب
+POINT TO POINT,من البداية للنهاية
+POSITION,المركز
+POSITION CHANGED,تغيّر المركز
+PRESS A KEY · ESC CANCELS,اضغط مفتاحًا · زر الهروب للإلغاء
+Preview level changes with two local test sounds.,جرّب تغييرات مستوى الصوت بنغمتَي الاختبار.
+Previous vehicle,السيارة السابقة
+QUIT GAME,خروج
+Quality and neon settings adjust visual effects. UI Motion reduces button and overlay animations.,تغيّر الجودة وسطوع النيون المؤثرات المرئية. يقلّل خيار حركة الواجهة حركة الأزرار والنوافذ.
+RACE AGAIN,سباق مجددًا
+RACE CANCELED,أُلغي السباق
+RACE COMPLETE,اكتمل السباق
+RACE CONFIGURATION,إعداد السباق
+RACE CONTINUES IN MULTIPLAYER,سباق 1 ضد 1 مستمر
+"RACE CONTINUES IN MULTIPLAYER
+Restart is handled through Rematch.","سباق 1 ضد 1 مستمر.
+تبدأ جولة جديدة بطلب إعادة المواجهة."
+RACE FUSION   ///   RESULTS,RACE FUSION   ///   النتائج
+RACE INCOMPLETE,سباق غير مكتمل
+RACE LEFT,غادرت السباق
+RACE MENU,قائمة السباق
+RACE MODE,نوع السباق
+RACE PAUSED,السباق متوقف مؤقتًا
+RACE SETTINGS,إعدادات السباق
+RACE SETTINGS UNAVAILABLE,إعدادات السباق غير متاحة
+RACE START,بداية السباق
+RACE STARTED,بدأ السباق
+RACE SUMMARY,ملخص السباق
+RACE TELEMETRY,بيانات السباق
+RACE TIMER,وقت السباق
+RACE UI PREVIEW,معاينة واجهة السباق
+RAPID ACCELERATION,تسارع سريع
+READY,جاهز
+READY UP,أنا جاهز
+REMATCH,إعادة المواجهة
+REMATCH DECLINED,رُفضت إعادة المواجهة
+REQUEST A REMATCH,اطلب إعادة المواجهة
+REQUEST REMATCH,طلب إعادة المواجهة
+REQUESTED,مطلوبة
+RESERVE,الاحتياطي
+RESERVE RECHARGING,جارٍ شحن الاحتياطي
+RESET,استعادة
+RESET TO DEFAULTS,استعادة الافتراضي
+RESET TO DEFAULTS?,استعادة الإعدادات الافتراضية؟
+RESTART,أعد البدء
+RESTART RACE,إعادة السباق
+RESTART RACE?,إعادة بدء السباق؟
+RESULT UNAVAILABLE,النتيجة غير متاحة
+RESULTS RECORDED,حُفظت النتائج
+RESUME RACE,متابعة السباق
+RETRY,إعادة المحاولة
+RETURN,رجوع
+RETURN TO LOBBY,رجوع إلى الغرفة
+RETURN TO MAIN MENU,القائمة الرئيسية
+RETURN TO MAIN MENU?,العودة إلى القائمة الرئيسية؟
+REVERTING IN %02d,استعادة العرض خلال %02d ثانية
+ROOM FULL,الغرفة ممتلئة
+ROUTE PREVIEW,معاينة المسار
+RUN STATUS,حالة الجولة
+Race settings changed. Both racers must ready up again.,تغيّرت الإعدادات. على المتسابقَين تأكيد الجاهزية مجددًا.
+Read-only. Only the room host can change settings.,للعرض فقط. المضيف وحده يمكنه تغيير الإعدادات.
+Remove the current session's messages?,تمسح رسائل الجلسة الحالية؟
+Request cancelled when you left.,أُلغي الطلب عند مغادرتك.
+Return to Multiplayer and close your local room session.,ارجع إلى تعدد اللاعبين وأغلق جلسة الغرفة المحلية.
+Return to Race Configuration. This run will end.,ارجع إلى إعداد السباق. ستنتهي هذه الجولة.
+Return to the existing room.,ارجع إلى الغرفة الحالية.
+Return to the main menu and leave this mock room.,ارجع إلى القائمة الرئيسية وغادر الغرفة التجريبية.
+Room capacity exceeded.,تم تجاوز سعة الغرفة.
+"Room code %s copied.
+%s","تم نسخ رمز الغرفة %s.
+%s"
+Room created. Share the code to invite a racer.,تم إنشاء الغرفة. شارك الرمز لدعوة متسابق.
+Room is full. Both 1v1 slots are occupied.,الغرفة ممتلئة. المكانان مشغولان.
+Room is full. Both slots are occupied.,الغرفة ممتلئة. المكانان مشغولان.
+Room not found. Check the code and try again.,لم يتم العثور على الغرفة. راجع الرمز وحاول مجددًا.
+S  /  TRACK SPEC  •  AWD / LAUNCH CONTROL,فئة S  /  حلبات  •  دفع رباعي وتحكم بالانطلاق
+S / TRACK SPEC,فئة S / حلبات
+SAVE FAILED,تعذر الحفظ
+SAVED LOADOUT,التجهيز محفوظ
+SELECT A MACHINE TO VIEW ITS SPECIFICATION,اختر سيارة لعرض مواصفاتها
+SELECT YOUR NEXT MOVE,اختر خطوتك التالية
+SEND,إرسال
+SETTINGS,الإعدادات
+SETTINGS NOT APPLIED,تعذر تطبيق الإعدادات
+SHARE ROOM CODE,مشاركة رمز الغرفة
+SIMULATED 1V1,محاكاة 1 ضد 1
+SINGLE PLAYER,لاعب واحد
+SOLO PREVIEW,عرض فردي
+SOUND EFFECTS,مستوى المؤثرات
+SPEED,السرعة
+SPRINT RACE,سباق قصير
+START,بداية
+START / FINISH,البداية / النهاية
+START RACE,ابدأ السباق
+START RACING,ابدأ السباق
+START REMATCH,بدء المواجهة
+STAY,البقاء
+STEER LEFT,انعطاف يسار
+STEER RIGHT,انعطاف يمين
+STREET PRO,محترف الشوارع
+SUGGESTED QUESTIONS,أسئلة مقترحة
+SYSTEM ONLINE,النظام متصل
+Select valid race settings.,اختر إعدادات سباق صالحة.
+Set a time limit or run with no cap.,حدد وقتًا أقصى أو تسابق من دون حد.
+Share %s with a friend. This room is a local demonstration.,شارك %s مع صديق. هذه الغرفة للعرض المحلي.
+Sharp switchbacks cut across the ridge. The downhill run leaves little room for mistakes.,منعطفات حادة عبر الجبل. النزول يترك مجالًا ضيقًا للأخطاء.
+Single player only.,للعب الفردي فقط.
+Sprint Race,سباق قصير
+Start again with the same configuration. Current progress will be lost.,ابدأ بالإعدادات نفسها. سيُفقد تقدم هذه الجولة.
+TEST MUSIC,اختبار الموسيقى
+TEST SFX,اختبار المؤثرات
+THE GARAGE,الجراج
+TIME EXPIRED,انتهى الوقت
+TIME LIMIT,حد الوقت
+TIME LIMIT OFF,بدون حد زمني
+TIME REMAINING,الوقت المتبقي
+TIME TRIAL,سباق ضد الزمن
+TIME TRIAL COMPLETE,اكتمل سباق الزمن
+TOP SPEED · YOU,سرعتك القصوى
+TRACK MAP,خريطة الحلبة
+TRACK SELECT,اختيار الحلبة
+Technical turns between shipping stacks reward clean exits and late braking.,منعطفات دقيقة بين الحاويات تكافئ الخروج النظيف والفرملة المتأخرة.
+The %s screen is ready for the next UI phase.,شاشة %s جاهزة للمرحلة المقبلة.
+The current concept previews are %s.,الحلبات المعروضة حاليًا هي %s.
+The demo service is unavailable. Try again.,الخدمة التجريبية غير متاحة. حاول مجددًا.
+The host disconnected. Leave this room to play again.,انقطع اتصال المضيف. غادر الغرفة لتلعب مجددًا.
+The race demo uses the Pause binding. Other bindings are available for gameplay integration.,يُستخدم مفتاح الإيقاف في عرض السباق. المفاتيح الأخرى جاهزة للربط بالقيادة.
+The race preview is paused.,عرض السباق متوقف مؤقتًا.
+This closes the preview and leaves the mock room.,سيُغلق العرض وتغادر الغرفة التجريبية.
+This ends the current run and returns to the menu.,ستنتهي الجولة وتعود إلى القائمة الرئيسية.
+"This local demonstration can answer questions about the Garage, tracks, race modes, Nitro display and 1v1 lobby. A full AI service will be integrated separately.",أقدر أجاوب عن الجراج والحلبات وأنواع السباق وعرض النيترو وغرفة 1 ضد 1. المساعد يعمل محليًا ضمن النسخة التجريبية.
+This track does not support this mode.,هذه الحلبة لا تدعم هذا النوع من السباق.
+Time Trial,سباق ضد الزمن
+Time Trial is available in single player.,سباق الزمن متاح في اللعب الفردي.
+Type a question first.,اكتب سؤالًا أولًا.
+UI MOTION,حركة الواجهة
+UNAVAILABLE,غير متاح
+UNSAVED CHANGES,تغييرات غير محفوظة
+Ultra,فائق
+Unlimited,بلا حد
+Use exactly six letters or digits.,استخدم ستة أحرف أو أرقام بالضبط.
+VEHICLE PERFORMANCE,أداء السيارة
+VICTORY,فوز
+VIEW RACE SETTINGS,عرض إعدادات السباق
+WAITING,انتظار
+WAITING FOR OPPONENT,بانتظار خصم
+WINDOW RESOLUTION,دقة النافذة
+WINDOWED,نافذة
+WINNER  /  ,الفائز  /  
+Waiting for an opponent.,بانتظار انضمام خصم.
+Waiting for your opponent to be ready.,بانتظار جاهزية الخصم.
+"Welcome to FUSION AI. Ask me about your Garage loadout, track selection or the 1v1 lobby. This coach runs locally with demonstration replies.",أهلًا بك في FUSION AI. اسألني عن سيارتك أو الحلبات أو غرفة 1 ضد 1. أقدّم ردودًا تجريبية تعمل محليًا.
+What is the best car for Neon District?,أي سيارة أفضل لحلبة NEON DISTRICT؟
+Which car has the highest top speed?,أي سيارة سرعتها القصوى أعلى؟
+Which car is best for drifting?,أي سيارة أفضل للانجراف؟
+Which track is the most difficult?,ما الحلبة الأصعب؟
+YOU,أنت
+YOUR CITY. YOUR RULES.,مدينتك. قواعدك.
+YOUR COLLECTION   /   03 VEHICLES,مجموعتك  /  03 سيارات
+YOUR GARAGE,جراجك
+YOUR GARAGE LOADOUT,سيارتك وتجهيزاتها
+YOUR PERSONAL RACING COACH,مدربك الشخصي للسباقات
+YOUR VEHICLES,سياراتك
+You have 12 seconds to keep a new display mode before the previous mode returns.,أمامك 12 ثانية للاحتفاظ بالعرض الجديد قبل استعادة الوضع السابق.
+You left the room.,غادرت الغرفة.
+Your current garage selection has not been saved.,اختيارك الحالي في الجراج لم يُحفظ.
+Your last applied settings will be restored.,ستُستعاد آخر إعدادات محفوظة.
+Your message must be 480 characters or fewer.,الحد الأقصى للرسالة 480 حرفًا.
+Your next run will be waiting when you return.,سباقك التالي بانتظارك عند العودة.
+handling,التحكم
+speed,السرعة
+‹   BACK TO MENU,‹  القائمة الرئيسية
+‹  BACK,‹  رجوع
+Ⅱ  PAUSE,Ⅱ  إيقاف
+◉   FUSION AI,◉   مساعد السباق
+●  DEMO READY,●  المساعد جاهز
+●  TYPING,●  جارٍ الكتابة

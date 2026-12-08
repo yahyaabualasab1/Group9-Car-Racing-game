@@ -1,0 +1,43 @@
+# Godot editor and import caches
+.godot/
+.import/
+.mono/
+
+# Local export settings and build output
+export_credentials.cfg
+/build/
+/builds/
+/dist/
+/exports/
+*.exe
+*.pck
+*.zip
+*.tpz
+*.apk
+*.aab
+*.app/
+*.dmg
+
+# Generated QA captures and local test data
+/qa_screens/
+*.log
+*.tmp
+*.bak
+*.swp
+__pycache__/
+*.py[cod]
+
+# Local environments, signing keys and editor settings
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.pfx
+*.p12
+*.keystore
+*.jks
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
