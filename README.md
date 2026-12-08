@@ -9,9 +9,9 @@
 
 A stylized 2D street-racing project with underground garages, neon-lit streets and a competitive 1v1 interface.
 
-![Arabic Main Menu featuring Vortex GT and the vehicle performance panel](docs/images/main-menu.jpg)
+![English Main Menu featuring Vortex GT and the vehicle performance panel](docs/images/main-menu.jpg)
 
-*Main Menu captured in Godot with Arabic selected.*
+*Main Menu captured in Godot with English selected.*
 
 ## About the game
 
