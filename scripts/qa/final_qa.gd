@@ -25,9 +25,13 @@ func main() -> void:
 		return
 
 	check(GameSettings.commit(GameSettings.DEFAULTS) == OK, "English from isolated defaults")
+	if graphical and "--component-fullscreen" in args:
+		DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_FULLSCREEN)
+		await get_tree().create_timer(0.55).timeout
 	print("WINDOW ", DisplayServer.window_get_size(), " MODE ", DisplayServer.window_get_mode())
 	for folder in ["res://scenes/main", "res://scenes/ui", "res://scenes/demos"]:
 		inspect_scenes(folder)
+	inspect_authored_nodes()
 	router = MAIN.instantiate()
 	add_child(router)
 	await frame("01_main_menu")
@@ -178,6 +182,40 @@ func inspect_scenes(folder: String) -> void:
 		if entry.ends_with(".tscn"):
 			check(ResourceLoader.load(folder.path_join(entry)) is PackedScene, "resource " + entry, false)
 
+func inspect_authored_nodes() -> void:
+	var layouts := {
+		"scenes/main/main.tscn": ["MainMenu/Menu/Navigation/race_configuration", "MainMenu/VehicleShowcase/Stats/Content/Stats/Nitro/Bar"],
+		"scenes/main/garage.tscn": ["Showcase/VehicleArtwork", "VehicleSelection/Cards/VortexGT", "VehicleSelection/Cards/PhantomRX",
+			"VehicleSelection/Cards/InfernoRS", "PaintSelection/Swatches/Cyan", "PaintSelection/Swatches/Yellow",
+			"PaintSelection/Swatches/Red", "PaintSelection/Swatches/Purple", "PaintSelection/Swatches/White", "PaintSelection/Swatches/Black"],
+		"scenes/main/multiplayer.tscn": ["Entry/RoomAccess/Code", "Lobby/Matchup/DriverOne/Content/Status/Text",
+			"Lobby/Matchup/DriverTwo/Content/Vehicle/Artwork", "Lobby/RaceTray/Start"],
+		"scenes/main/race_configuration.tscn": ["Content/TrackSelect/Cards/NeonDistrict/Artwork",
+			"Content/TrackSelect/Cards/PortAfterDark/Artwork", "Content/TrackSelect/Cards/MidnightRidge/Artwork",
+			"Content/RaceOptions/GarageLoadout/VehicleArtwork", "Content/RaceSummary/Confirm"],
+		"scenes/main/race_preview.tscn": ["World/NeonDistrict/Route", "World/PortAfterDark/SprintRoute",
+			"World/MidnightRidge/Gates/Finish/Crossing", "Vehicles/PlayerCar/CollisionShape2D",
+			"GameplayHUD/Surface/SpeedAndNitro/Speedometer", "GameplayHUD/Surface/PauseOverlay/PausePanel/Resume"],
+		"scenes/main/race_results.tscn": ["Leaderboard/SecondPlace/Driver", "SoloTelemetry/Metrics/Metric1/Value",
+			"RoomTelemetry/Metrics/Metric1/Value", "Actions/Room/Rematch"],
+		"scenes/main/settings.tscn": ["Content/Preferences/Audio/MasterVolume/Field/Slider",
+			"Content/Preferences/Graphics/EffectsQuality/Field/Dropdown", "Content/Preferences/Display/Resolution/Field/Dropdown",
+			"Content/Preferences/Controls/Pause/Field/Binding", "Content/Preferences/Language/InterfaceLanguage/Field/Dropdown"],
+		"scenes/main/fusion_ai.tscn": ["Coach/Avatar/ScanAnimation", "Coach/Suggestions/TopSpeed",
+			"Conversation/Editor", "Conversation/Scroll/Messages/Welcome/Card/Content/Message"],
+		"scenes/demos/asset_workbench.tscn": ["Atlas/Selection", "Details/surface_type"],
+	}
+	for model: Dictionary in CATALOG.VEHICLES:
+		layouts["scenes/race/vehicles/%s.tscn" % model.id] = ["Body", "CollisionShape2D", "Nose"]
+	for scene_path: String in layouts:
+		var scene: PackedScene = load("res://" + scene_path)
+		var nodes := scene.instantiate()
+		for node_path: String in layouts[scene_path]:
+			check(nodes.has_node(NodePath(node_path)), "%s owns %s before _ready" % [scene_path, node_path], false)
+		nodes.free()
+	check(CATALOG.PAINT_RESOURCES.size() == 6, "All six paint resources are available before startup")
+	print("AUTHORED SCENE NODES VERIFIED BEFORE _READY")
+
 func frame(name: String) -> void:
 	if not graphical:
 		await get_tree().create_timer(.38 if name.contains("garage") else .02).timeout
@@ -185,7 +223,8 @@ func frame(name: String) -> void:
 	await get_tree().create_timer(1.15 if name.begins_with("01_") else .75).timeout
 	await RenderingServer.frame_post_draw
 	var shot := get_viewport().get_texture().get_image()
-	var out := ProjectSettings.globalize_path("res://qa_screens/final")
+	var output_folder := "user://component_review" if "--component-review" in OS.get_cmdline_user_args() else "res://qa_screens/final"
+	var out := ProjectSettings.globalize_path(output_folder)
 	DirAccess.make_dir_recursive_absolute(out)
 	var file := "%s_%dx%d.jpg" % [name, shot.get_width(), shot.get_height()]
 	check(shot.save_jpg(out.path_join(file), .94) == OK, "captured " + file)

@@ -1,7 +1,243 @@
-[gd_scene load_steps=2 format=3]
+[gd_scene format=3]
 
-[ext_resource type="Script" path="res://scripts/components/car_stats_card.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/components/car_stats_card.gd" id="root"]
+[ext_resource type="FontFile" path="res://assets/fonts/Rajdhani-SemiBold.ttf" id="medium"]
+
+[sub_resource type="StyleBoxFlat" id="stats_surface"]
+bg_color = Color(0.035294, 0.039216, 0.070588, 0.909804)
+border_color = Color(0.000000, 0.890196, 1.000000, 0.349020)
+border_width_left = 1
+content_margin_left = 18
+border_width_right = 1
+content_margin_right = 18
+border_width_top = 1
+content_margin_top = 18
+border_width_bottom = 1
+content_margin_bottom = 18
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_left = 6
+corner_radius_bottom_right = 6
+
+[sub_resource type="StyleBoxFlat" id="track"]
+bg_color = Color(0.145098, 0.160784, 0.211765, 1.000000)
+border_color = Color(0.145098, 0.160784, 0.211765, 1.000000)
+border_width_left = 1
+content_margin_left = 0
+border_width_right = 1
+content_margin_right = 0
+border_width_top = 1
+content_margin_top = 0
+border_width_bottom = 1
+content_margin_bottom = 0
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_left = 6
+corner_radius_bottom_right = 6
+
+[sub_resource type="StyleBoxFlat" id="cyan"]
+bg_color = Color(0.000000, 0.898039, 1.000000, 1.000000)
+border_color = Color(0.000000, 0.898039, 1.000000, 1.000000)
+border_width_left = 1
+content_margin_left = 0
+border_width_right = 1
+content_margin_right = 0
+border_width_top = 1
+content_margin_top = 0
+border_width_bottom = 1
+content_margin_bottom = 0
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_left = 6
+corner_radius_bottom_right = 6
+
+[sub_resource type="StyleBoxFlat" id="yellow"]
+bg_color = Color(0.960784, 0.960784, 0.000000, 1.000000)
+border_color = Color(0.960784, 0.960784, 0.000000, 1.000000)
+border_width_left = 1
+content_margin_left = 0
+border_width_right = 1
+content_margin_right = 0
+border_width_top = 1
+content_margin_top = 0
+border_width_bottom = 1
+content_margin_bottom = 0
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_left = 6
+corner_radius_bottom_right = 6
 
 [node name="CarStatsCard" type="PanelContainer"]
+script = ExtResource("root")
+theme_override_styles/panel = SubResource("stats_surface")
+
+[node name="Content" type="VBoxContainer" parent="."]
 layout_mode = 2
-script = ExtResource("1")
+theme_override_constants/separation = 12
+
+[node name="Title" type="Label" parent="Content"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.956863, 0.964706, 0.980392, 1.000000)
+theme_override_fonts/font = ExtResource("medium")
+theme_override_font_sizes/font_size = 16
+text = "VEHICLE PERFORMANCE"
+
+[node name="Stats" type="GridContainer" parent="Content"]
+layout_mode = 2
+columns = 2
+size_flags_horizontal = 3
+theme_override_constants/h_separation = 22
+theme_override_constants/v_separation = 12
+
+[node name="Speed" type="VBoxContainer" parent="Content/Stats"]
+layout_mode = 2
+custom_minimum_size = Vector2(0,44)
+size_flags_horizontal = 3
+theme_override_constants/separation = 2
+metadata/stat_name = "SPEED"
+
+[node name="Readout" type="HBoxContainer" parent="Content/Stats/Speed"]
+layout_mode = 2
+
+[node name="Caption" type="Label" parent="Content/Stats/Speed/Readout"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.733333, 0.776471, 0.850980, 1.000000)
+theme_override_fonts/font = ExtResource("medium")
+theme_override_font_sizes/font_size = 16
+text = "SPEED"
+size_flags_horizontal = 3
+
+[node name="Value" type="Label" parent="Content/Stats/Speed/Readout"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.956863, 0.964706, 0.980392, 1.000000)
+theme_override_fonts/font = ExtResource("medium")
+theme_override_font_sizes/font_size = 19
+text = "92"
+custom_minimum_size = Vector2(30,0)
+horizontal_alignment = 2
+
+[node name="Bar" type="ProgressBar" parent="Content/Stats/Speed"]
+layout_mode = 2
+custom_minimum_size = Vector2(0,6)
+size_flags_horizontal = 3
+show_percentage = false
+theme_override_styles/background = SubResource("track")
+theme_override_styles/fill = SubResource("cyan")
+value = 92
+
+[node name="Acceleration" type="VBoxContainer" parent="Content/Stats"]
+layout_mode = 2
+custom_minimum_size = Vector2(0,44)
+size_flags_horizontal = 3
+theme_override_constants/separation = 2
+metadata/stat_name = "ACCELERATION"
+
+[node name="Readout" type="HBoxContainer" parent="Content/Stats/Acceleration"]
+layout_mode = 2
+
+[node name="Caption" type="Label" parent="Content/Stats/Acceleration/Readout"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.733333, 0.776471, 0.850980, 1.000000)
+theme_override_fonts/font = ExtResource("medium")
+theme_override_font_sizes/font_size = 16
+text = "ACCELERATION"
+size_flags_horizontal = 3
+
+[node name="Value" type="Label" parent="Content/Stats/Acceleration/Readout"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.956863, 0.964706, 0.980392, 1.000000)
+theme_override_fonts/font = ExtResource("medium")
+theme_override_font_sizes/font_size = 19
+text = "86"
+custom_minimum_size = Vector2(30,0)
+horizontal_alignment = 2
+
+[node name="Bar" type="ProgressBar" parent="Content/Stats/Acceleration"]
+layout_mode = 2
+custom_minimum_size = Vector2(0,6)
+size_flags_horizontal = 3
+show_percentage = false
+theme_override_styles/background = SubResource("track")
+theme_override_styles/fill = SubResource("cyan")
+value = 86
+
+[node name="Handling" type="VBoxContainer" parent="Content/Stats"]
+layout_mode = 2
+custom_minimum_size = Vector2(0,44)
+size_flags_horizontal = 3
+theme_override_constants/separation = 2
+metadata/stat_name = "HANDLING"
+
+[node name="Readout" type="HBoxContainer" parent="Content/Stats/Handling"]
+layout_mode = 2
+
+[node name="Caption" type="Label" parent="Content/Stats/Handling/Readout"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.733333, 0.776471, 0.850980, 1.000000)
+theme_override_fonts/font = ExtResource("medium")
+theme_override_font_sizes/font_size = 16
+text = "HANDLING"
+size_flags_horizontal = 3
+
+[node name="Value" type="Label" parent="Content/Stats/Handling/Readout"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.956863, 0.964706, 0.980392, 1.000000)
+theme_override_fonts/font = ExtResource("medium")
+theme_override_font_sizes/font_size = 19
+text = "79"
+custom_minimum_size = Vector2(30,0)
+horizontal_alignment = 2
+
+[node name="Bar" type="ProgressBar" parent="Content/Stats/Handling"]
+layout_mode = 2
+custom_minimum_size = Vector2(0,6)
+size_flags_horizontal = 3
+show_percentage = false
+theme_override_styles/background = SubResource("track")
+theme_override_styles/fill = SubResource("cyan")
+value = 79
+
+[node name="Nitro" type="VBoxContainer" parent="Content/Stats"]
+layout_mode = 2
+custom_minimum_size = Vector2(0,44)
+size_flags_horizontal = 3
+theme_override_constants/separation = 2
+metadata/stat_name = "NITRO"
+
+[node name="Readout" type="HBoxContainer" parent="Content/Stats/Nitro"]
+layout_mode = 2
+
+[node name="Caption" type="Label" parent="Content/Stats/Nitro/Readout"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.733333, 0.776471, 0.850980, 1.000000)
+theme_override_fonts/font = ExtResource("medium")
+theme_override_font_sizes/font_size = 16
+text = "NITRO"
+size_flags_horizontal = 3
+
+[node name="Value" type="Label" parent="Content/Stats/Nitro/Readout"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.956863, 0.964706, 0.980392, 1.000000)
+theme_override_fonts/font = ExtResource("medium")
+theme_override_font_sizes/font_size = 19
+text = "88"
+custom_minimum_size = Vector2(30,0)
+horizontal_alignment = 2
+
+[node name="Bar" type="ProgressBar" parent="Content/Stats/Nitro"]
+layout_mode = 2
+custom_minimum_size = Vector2(0,6)
+size_flags_horizontal = 3
+show_percentage = false
+theme_override_styles/background = SubResource("track")
+theme_override_styles/fill = SubResource("yellow")
+value = 88

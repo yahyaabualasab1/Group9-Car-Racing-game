@@ -1,3 +1,4 @@
+@tool
 extends Control
 
 signal results_presented(result: Dictionary)
@@ -12,77 +13,124 @@ signal rematch_accepted
 signal rematch_declined
 
 const UI := preload("res://scripts/hud/hud_theme.gd")
-const WIDGETS := preload("res://scripts/components/race_result_widgets.gd")
+const VEHICLES := preload("res://scripts/data/vehicle_catalog.gd")
+const VEHICLE_ART := preload("res://scripts/components/lobby_player_card.gd")
 const TRACKS := preload("res://scripts/data/track_catalog.gd")
 const RACE := preload("res://scripts/data/race_configuration.gd")
 const REMATCH := preload("res://scripts/race/mock_rematch.gd")
 
+@export_enum("Solo", "Victory", "Defeat", "DNF", "Disconnection", "Rematch waiting")
+var editor_result := 0:
+	set(value):
+		editor_result = value
+		if Engine.is_editor_hint() and is_node_ready():
+			_preview_result()
+
 var result: Dictionary
 var room_mode: bool
 var rematch := REMATCH.new()
-var rematch_action: Button
-var launch_action: Button
-var decline_action: Button
-var rematch_label: Label
-var modal: ColorRect
-var actions: Control
-var heading: Label
 var request_version := 0
+
+@onready var rematch_action: Button = $Actions/Room/Rematch
+@onready var launch_action: Button = $Actions/Room/Launch
+@onready var decline_action: Button = $Actions/Room/Decline
+@onready var rematch_label: Label = $Actions/Room/RematchStatus
+@onready var modal: ColorRect = $Confirmation
+@onready var actions: Control = $Actions
+@onready var heading: Label = $Heading
 
 func setup(payload: Dictionary) -> void:
 	result = payload.duplicate(true)
 	room_mode = result.get("entry_context") == RACE.MULTIPLAYER
 
 func _ready() -> void:
-	layout_direction = LAYOUT_DIRECTION_LTR
+	if Engine.is_editor_hint():
+		_preview_result()
+		return
 	if result.is_empty():
 		return
 	var track := TRACKS.by_id(result.track_id)
-	var backdrop := TextureRect.new()
-	backdrop.texture = load(track.art)
-	backdrop.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-	backdrop.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
-	add_child(backdrop)
-	backdrop.set_anchors_and_offsets_preset(PRESET_FULL_RECT)
-	var tint := ColorRect.new()
-	tint.color = Color("#090c19ca")
-	add_child(tint)
-	tint.set_anchors_and_offsets_preset(PRESET_FULL_RECT)
 	var local := _player(result.local_id)
 	var winner := _player(result.get("winner_id", ""))
 	var won: bool = not winner.is_empty() and winner.player_id == result.local_id
-	UI.place(self, UI.label("RACE FUSION   ///   RESULTS", 24, UI.DESIGN.CYAN), Rect2(78, 34, 820, 36))
-	heading = UI.label(_headline(won, not winner.is_empty()), 73 if GameSettings.saved.language == "ar" else 88, UI.DESIGN.PRIMARY if won else (Color("#ff8ba7") if room_mode and not winner.is_empty() else UI.DESIGN.TEXT))
-	UI.place(self, heading, Rect2(71, 61, 1670, 115))
-	UI.place(self, UI.label("%s   /   %s" % [track.name, tr(RACE.MODES[result.mode_id].to_upper())], 26, UI.DESIGN.CYAN), Rect2(78, 185, 1350, 38))
-	var hero := WIDGETS.panel()
-	UI.place(self, hero, Rect2(76, 250, 1040, 563))
-	if not winner.is_empty() or not local.is_empty():
-		WIDGETS.showcase(hero, winner if not winner.is_empty() else local, room_mode and not winner.is_empty())
-	var stack := VBoxContainer.new()
-	stack.add_theme_constant_override("separation", 10)
-	UI.place(self, stack, Rect2(1140, 250, 704, 312))
+	$Backdrop.texture = load(track.art)
+	heading.text = _headline(won, not winner.is_empty())
+	heading.add_theme_font_size_override("font_size", 73 if GameSettings.saved.language == "ar" else 88)
+	heading.add_theme_color_override("font_color", UI.DESIGN.PRIMARY if won else
+		(Color("#ff8ba7") if room_mode and not winner.is_empty() else UI.DESIGN.TEXT))
+	$TrackAndMode.text = "%s   /   %s" % [track.name, tr(RACE.MODES[result.mode_id].to_upper())]
+	var has_winner := room_mode and not winner.is_empty()
+	_present_vehicle(winner if not winner.is_empty() else local, has_winner)
+	$Leaderboard.visible = room_mode
+	$SoloTelemetry.visible = not room_mode
+	$RoomTelemetry.visible = room_mode
+	var stats: Control = $RoomTelemetry if room_mode else $SoloTelemetry
+	_present_statistics(stats, _statistics(local))
 	if room_mode:
-		for row in result.get("rankings", []):
-			var host := Control.new()
-			host.custom_minimum_size = Vector2(700, 144)
-			stack.add_child(host)
-			WIDGETS.row(host, row, 0, result.local_id, result.get("winner_id", ""))
-			if GameSettings.live.motion:
-				host.modulate.a = 0
-				create_tween().tween_property(host, "modulate:a", 1.0, 0.33).set_delay(0.12 * stack.get_child_count())
-	var stats := WIDGETS.panel()
-	UI.place(self, stats, Rect2(1140, 568 if room_mode else 250, 704, 245 if room_mode else 563))
-	WIDGETS.stats(stats, _statistics(local))
-	_build_actions()
+		_present_leaderboard()
+	_bind_actions()
 	if GameSettings.live.motion:
-		stats.modulate.a = 0
+		stats.modulate.a = 0.0
 		create_tween().tween_property(stats, "modulate:a", 1.0, 0.35).set_delay(0.20)
-		modulate.a = 0
+		modulate.a = 0.0
 		create_tween().tween_property(self, "modulate:a", 1.0, 0.32)
+		var title_y := heading.position.y
 		heading.position.y += 13
-		create_tween().tween_property(heading, "position:y", 61.0, 0.42).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
+		create_tween().tween_property(heading, "position:y", title_y, 0.42).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
 	results_presented.emit(result.duplicate(true))
+
+func _preview_result() -> void:
+	const TITLES := ["RACE COMPLETE", "VICTORY", "DEFEAT", "RACE INCOMPLETE",
+		"OPPONENT DISCONNECTED", "RACE COMPLETE"]
+	var online := editor_result in [1, 2, 4, 5]
+	heading.text = TITLES[editor_result]
+	heading.add_theme_color_override("font_color", UI.DESIGN.PRIMARY if editor_result == 1 else
+		(Color("#ff8ba7") if editor_result == 2 else UI.DESIGN.TEXT))
+	$Leaderboard.visible = online
+	$Actions/Room.visible = online
+	$Actions/Solo.visible = not online
+	$RoomTelemetry.visible = online
+	$SoloTelemetry.visible = not online
+	$SoloTelemetry/Metrics/Metric5/Value.text = "DNF" if editor_result == 3 else "FINISHED"
+	$Leaderboard/SecondPlace/Status.text = "DISCONNECTED · DNF" if editor_result == 4 else "FINISHED"
+	rematch_label.text = "WAITING FOR OPPONENT" if editor_result == 5 else "REQUEST A REMATCH"
+
+func _present_vehicle(racer: Dictionary, winner: bool) -> void:
+	$VehicleShowcase.visible = not racer.is_empty()
+	if racer.is_empty():
+		return
+	var vehicle := VEHICLES.by_id(racer.vehicle_id)
+	var paint := VEHICLES.paint_by_id(racer.paint_id)
+	$VehicleShowcase/Driver.text = tr("WINNER  /  " if winner else "LOADOUT  /  ") + racer.username
+	$VehicleShowcase/Driver.add_theme_color_override("font_color", UI.DESIGN.PRIMARY if winner else UI.DESIGN.CYAN)
+	$VehicleShowcase/Vehicle.text = "%s   /   %s" % [vehicle.name, tr(paint.name)]
+	var art: TextureRect = $VehicleShowcase/Artwork
+	VEHICLE_ART.show_vehicle(art, racer.vehicle_id, racer.paint_id)
+	if GameSettings.live.motion:
+		art.modulate.a = 0.0
+		create_tween().tween_property(art, "modulate:a", 1.0, 0.52)
+
+func _present_statistics(panel: Control, items: Array) -> void:
+	var cells := panel.get_node("Metrics").get_children()
+	for index in range(cells.size()):
+		var cell: Control = cells[index]
+		cell.visible = index < items.size()
+		if cell.visible:
+			cell.get_node("Caption").text = items[index][0]
+			cell.get_node("Value").text = items[index][1]
+
+func _present_leaderboard() -> void:
+	var rankings: Array = result.get("rankings", [])
+	var rows := $Leaderboard.get_children()
+	for index in range(rows.size()):
+		var row: Control = rows[index]
+		row.visible = index < rankings.size()
+		if not row.visible:
+			continue
+		row.present(rankings[index], result.local_id, result.get("winner_id", ""))
+		if GameSettings.live.motion:
+			row.modulate.a = 0.0
+			create_tween().tween_property(row, "modulate:a", 1.0, 0.33).set_delay(0.12 * (index + 1))
 
 func _headline(won: bool, has_winner: bool) -> String:
 	match result.get("status", "incomplete"):
@@ -123,37 +171,46 @@ func _player(id: String) -> Dictionary:
 			return racer
 	return {}
 
-func _build_actions() -> void:
-	actions = Control.new()
-	UI.place(self, actions, Rect2(76, 837, 1768, 195))
-	_button("RETURN TO MAIN MENU", Rect2(1352, 107, 416, 58), false, func():
-		if room_mode:
-			modal.ask("LEAVE ROOM?", "Return to the main menu and leave this mock room.", "LEAVE ROOM", return_to_main_menu_requested.emit, actions)
-		else:
-			return_to_main_menu_requested.emit())
+func _bind_actions() -> void:
+	$Actions/Solo.visible = not room_mode
+	$Actions/Room.visible = room_mode
+	if not room_mode:
+		return
+	rematch.rematch_requested.connect(rematch_requested.emit)
+	rematch.rematch_cancelled.connect(rematch_cancelled.emit)
+	rematch.rematch_accepted.connect(rematch_accepted.emit)
+	rematch.rematch_declined.connect(rematch_declined.emit)
+	rematch.updated.connect(_render_rematch)
+	if result.get("status") in ["disconnected", "host_disconnected"]:
+		rematch.mark_unavailable()
+	_render_rematch()
+	if "--developer-mode" in OS.get_cmdline_user_args():
+		$Actions/Room/DevAccept.show()
+		$Actions/Room/DevDecline.show()
+		$Actions/Room/DevAccept.pressed.connect(rematch.respond.bind(true))
+		$Actions/Room/DevDecline.pressed.connect(rematch.respond.bind(false))
+
+func _return_to_menu() -> void:
 	if room_mode:
-		_button("BACK TO LOBBY", Rect2(964, 107, 365, 58), false, return_to_lobby_requested.emit)
-		rematch_label = UI.label("", 25, UI.DESIGN.CYAN)
-		UI.place(actions, rematch_label, Rect2(0, 0, 1260, 48))
-		rematch_action = _button("REQUEST REMATCH", Rect2(0, 107, 310, 58), true, _toggle_rematch)
-		launch_action = _button("START REMATCH", Rect2(330, 107, 293, 58), true, rematch_start_requested.emit)
-		decline_action = _button("DECLINE", Rect2(330, 107, 235, 58), false, rematch.decline_incoming)
-		rematch.rematch_requested.connect(rematch_requested.emit)
-		rematch.rematch_cancelled.connect(rematch_cancelled.emit)
-		rematch.rematch_accepted.connect(rematch_accepted.emit)
-		rematch.rematch_declined.connect(rematch_declined.emit)
-		rematch.updated.connect(_render_rematch)
-		if result.get("status") in ["disconnected", "host_disconnected"]:
-			rematch.mark_unavailable()
-		_render_rematch()
-		if "--developer-mode" in OS.get_cmdline_user_args():
-			_button("DEV · ACCEPT", Rect2(1170, 0, 184, 43), false, func(): rematch.respond(true))
-			_button("DEV · DECLINE", Rect2(1364, 0, 195, 43), false, func(): rematch.respond(false))
+		modal.ask("LEAVE ROOM?", "Return to the main menu and leave this mock room.",
+			"LEAVE ROOM", return_to_main_menu_requested.emit, actions)
 	else:
-		_button("RACE AGAIN", Rect2(0, 107, 374, 58), true, race_again_requested.emit)
-		_button("CHANGE RACE SETTINGS", Rect2(396, 107, 406, 58), false, change_settings_requested.emit)
-	modal = preload("res://scripts/components/race_modal.gd").new()
-	add_child(modal)
+		return_to_main_menu_requested.emit()
+
+func _return_to_lobby() -> void:
+	return_to_lobby_requested.emit()
+
+func _race_again() -> void:
+	race_again_requested.emit()
+
+func _change_settings() -> void:
+	change_settings_requested.emit()
+
+func _start_rematch() -> void:
+	rematch_start_requested.emit()
+
+func _decline_rematch() -> void:
+	rematch.decline_incoming()
 
 func _toggle_rematch() -> void:
 	rematch.toggle_local()
@@ -182,13 +239,3 @@ func _render_rematch() -> void:
 	rematch_action.text = "CANCEL REQUEST" if rematch.local else ("ACCEPT REMATCH" if rematch.opponent else "REQUEST REMATCH")
 	launch_action.visible = rematch.can_start()
 	decline_action.visible = rematch.available and rematch.opponent and not rematch.local
-
-func _button(copy: String, rect: Rect2, primary: bool, callback: Callable) -> Button:
-	var button: Button = preload("res://scripts/components/primary_button.gd").new() if primary else preload("res://scripts/components/secondary_button.gd").new()
-	button.text = copy
-	button.ready.connect(func(): button.custom_minimum_size = Vector2.ZERO, CONNECT_ONE_SHOT)
-	UI.place(actions, button, rect)
-	button.pressed.connect(callback)
-	return button
-
-

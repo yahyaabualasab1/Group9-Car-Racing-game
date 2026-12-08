@@ -1,20 +1,48 @@
-[gd_scene load_steps=5 format=3]
+[gd_scene format=3]
 
 [ext_resource type="Script" path="res://scripts/race/race_preview.gd" id="1"]
-[ext_resource type="Script" path="res://scripts/race/preview_environment.gd" id="2"]
+[ext_resource type="PackedScene" path="res://scenes/race/tracks/neon_district.tscn" id="2"]
 [ext_resource type="Script" path="res://scripts/race/preview_atmosphere.gd" id="3"]
 [ext_resource type="PackedScene" path="res://scenes/ui/hud/gameplay_hud.tscn" id="4"]
+[ext_resource type="PackedScene" path="res://scenes/race/vehicles/vortex_gt.tscn" id="5"]
+[ext_resource type="PackedScene" path="res://scenes/race/vehicles/phantom_rx.tscn" id="6"]
+[ext_resource type="PackedScene" path="res://scenes/race/tracks/port_after_dark.tscn" id="7"]
+[ext_resource type="PackedScene" path="res://scenes/race/tracks/midnight_ridge.tscn" id="8"]
 
 [node name="RacePreview" type="Node2D"]
 script = ExtResource("1")
 
 [node name="World" type="Node2D" parent="."]
-script = ExtResource("2")
+
+[node name="NeonDistrict" parent="World" instance=ExtResource("2")]
+show_editor_vehicles = false
+
+[node name="PortAfterDark" parent="World" instance=ExtResource("7")]
+show_editor_vehicles = false
+visible = false
+
+[node name="MidnightRidge" parent="World" instance=ExtResource("8")]
+show_editor_vehicles = false
+visible = false
 
 [node name="Atmosphere" type="Node2D" parent="."]
 script = ExtResource("3")
 
 [node name="Vehicles" type="Node2D" parent="."]
 
+[node name="PlayerCar" parent="Vehicles" instance=ExtResource("5")]
+position = Vector2(350, 720)
+rotation = -0.45
+
+[node name="OpponentCar" parent="Vehicles" instance=ExtResource("6")]
+position = Vector2(290, 760)
+rotation = -0.45
+
 [node name="GameplayHUD" parent="." instance=ExtResource("4")]
 
+[editable path="World/NeonDistrict"]
+[editable path="World/PortAfterDark"]
+[editable path="World/MidnightRidge"]
+[editable path="Vehicles/PlayerCar"]
+[editable path="Vehicles/OpponentCar"]
+[editable path="GameplayHUD"]

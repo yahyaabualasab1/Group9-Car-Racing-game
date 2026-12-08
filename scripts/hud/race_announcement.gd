@@ -3,28 +3,11 @@ extends Panel
 
 const UI := preload("res://scripts/hud/hud_theme.gd")
 const DESIGN := UI.DESIGN
-@export var headline_size := 37
-@export var detail_size := 16
-var title: Label
-var subtitle: Label
+@onready var title: Label = $Headline
+@onready var subtitle: Label = $Detail
 var motion: Tween
 
 func _ready() -> void:
-	mouse_filter = MOUSE_FILTER_IGNORE
-	add_theme_stylebox_override("panel", UI.surface(Color("#090e20e6"), Color("#527089")))
-	title = UI.label("", headline_size, DESIGN.PRIMARY)
-	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	add_child(title)
-	title.anchor_right = 1.0
-	title.offset_top = 2
-	subtitle = UI.label("", detail_size, DESIGN.CYAN)
-	subtitle.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	add_child(subtitle)
-	subtitle.anchor_top = 1.0
-	subtitle.anchor_bottom = 1.0
-	subtitle.anchor_right = 1.0
-	subtitle.offset_top = -34
-	subtitle.offset_bottom = -6
 	hide()
 
 func announce(headline: String, detail: String, seconds: float, accent := DESIGN.PRIMARY) -> void:
@@ -48,4 +31,3 @@ func dismiss() -> void:
 	if motion:
 		motion.kill()
 	hide()
-

@@ -11,7 +11,8 @@ var buttons: Dictionary = {}
 
 func _ready() -> void:
 	add_theme_constant_override("separation", 10)
-	if items.is_empty():
+	var use_default_items := items.is_empty()
+	if use_default_items:
 		items = [
 			{"id": &"race_configuration", "label": "START RACING", "icon": "▸", "primary": true},
 			{"id": &"car_selection", "label": "GARAGE", "icon": "◈"},
@@ -19,11 +20,17 @@ func _ready() -> void:
 			{"id": &"settings", "label": "SETTINGS", "icon": "⚙"},
 			{"id": &"quit", "label": "QUIT GAME", "icon": "×"}
 		]
+	else:
+		for existing: Node in get_children():
+			remove_child(existing)
+			existing.queue_free()
 	for index in range(items.size()):
 		var item := items[index]
-		var button: Button = PRIMARY.new() if item.get("primary", false) else SECONDARY.new()
-		button.custom_minimum_size = Vector2(360, 58)
-		add_child(button)
+		var button := get_node_or_null(NodePath(str(item.id))) as Button if use_default_items else null
+		if not button:
+			button = PRIMARY.new() if item.get("primary", false) else SECONDARY.new()
+			button.custom_minimum_size = Vector2(360, 58)
+			add_child(button)
 		buttons[item.id] = button
 		button.set_meta("navigation_font", button.get_theme_font("font"))
 		button.pressed.connect(_on_button_pressed.bind(item.id))

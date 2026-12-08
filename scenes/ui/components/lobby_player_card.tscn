@@ -1,0 +1,165 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/components/lobby_player_card.gd" id="root"]
+[ext_resource type="PackedScene" path="res://scenes/ui/components/player_status_indicator.tscn" id="status"]
+[ext_resource type="Script" path="res://scripts/components/racing_avatar.gd" id="avatar"]
+[ext_resource type="FontFile" path="res://assets/fonts/Rajdhani-Bold.ttf" id="bold"]
+[ext_resource type="FontFile" path="res://assets/fonts/Rajdhani-SemiBold.ttf" id="medium"]
+[ext_resource type="Script" path="res://scripts/components/secondary_button.gd" id="secondary"]
+
+[sub_resource type="StyleBoxFlat" id="card"]
+bg_color = Color(0.066667, 0.082353, 0.133333, 0.929412)
+border_color = Color(0.160784, 0.505882, 0.596078, 1.000000)
+border_width_left = 1
+content_margin_left = 20
+border_width_right = 1
+content_margin_right = 20
+border_width_top = 4
+content_margin_top = 20
+border_width_bottom = 1
+content_margin_bottom = 20
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_left = 8
+corner_radius_bottom_right = 8
+
+[sub_resource type="Gradient" id="stand_gradient"]
+offsets = PackedFloat32Array(0, 0.54, 1)
+colors = PackedColorArray(0.396078, 0.478431, 0.584314, 1.000000, 0.207843, 0.274510, 0.376471, 1.000000, 0.066667, 0.082353, 0.133333, 0.000000)
+
+[sub_resource type="GradientTexture2D" id="stand_light"]
+gradient = SubResource("stand_gradient")
+fill = 1
+fill_from = Vector2(0.5, 0.56)
+fill_to = Vector2(0.98, 0.56)
+
+[sub_resource type="StyleBoxFlat" id="secondary_face"]
+bg_color = Color(0.078431, 0.098039, 0.137255, 1.000000)
+border_color = Color(0.266667, 0.317647, 0.423529, 1.000000)
+border_width_left = 1
+content_margin_left = 0
+border_width_right = 1
+content_margin_right = 0
+border_width_top = 1
+content_margin_top = 0
+border_width_bottom = 1
+content_margin_bottom = 0
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_left = 8
+corner_radius_bottom_right = 8
+
+[node name="LobbyPlayerCard" type="PanelContainer"]
+script = ExtResource("root")
+theme_override_styles/panel = SubResource("card")
+
+[node name="Content" type="VBoxContainer" parent="."]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="Header" type="HBoxContainer" parent="Content"]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="Avatar" type="Control" parent="Content/Header"]
+layout_mode = 2
+custom_minimum_size = Vector2(56, 56)
+mouse_filter = 2
+script = ExtResource("avatar")
+
+[node name="Identity" type="VBoxContainer" parent="Content/Header"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Driver" type="Label" parent="Content/Header/Identity"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.956863, 0.964706, 0.980392, 1.000000)
+theme_override_fonts/font = ExtResource("bold")
+theme_override_font_sizes/font_size = 34
+text = "WAITING FOR OPPONENT"
+
+[node name="Details" type="Label" parent="Content/Header/Identity"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.705882, 0.752941, 0.835294, 1.000000)
+theme_override_fonts/font = ExtResource("bold")
+theme_override_font_sizes/font_size = 17
+text = "OPEN SLOT  /  SHARE YOUR ROOM CODE"
+
+[node name="Vehicle" type="Control" parent="Content"]
+layout_mode = 2
+mouse_filter = 2
+custom_minimum_size = Vector2(0, 245)
+
+[node name="Light" type="TextureRect" parent="Content/Vehicle"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 0
+texture = SubResource("stand_light")
+visible = false
+
+[node name="Artwork" type="TextureRect" parent="Content/Vehicle"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+custom_minimum_size = Vector2(0, 245)
+
+[node name="SlotMark" type="Label" parent="Content/Vehicle"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.501961, 0.584314, 0.737255, 0.282353)
+theme_override_fonts/font = ExtResource("bold")
+theme_override_font_sizes/font_size = 104
+text = "01 ╱ 02"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Invite" type="Button" parent="Content/Vehicle"]
+layout_mode = 1
+anchor_left = 0.5
+anchor_top = 1
+anchor_right = 0.5
+anchor_bottom = 1
+offset_left = -180
+offset_top = -55
+offset_right = 180
+offset_bottom = 3
+theme_override_fonts/font = ExtResource("medium")
+theme_override_font_sizes/font_size = 20
+theme_override_colors/font_color = Color(0.956863, 0.964706, 0.980392, 1.000000)
+theme_override_styles/normal = SubResource("secondary_face")
+text = "INVITE FRIEND"
+script = ExtResource("secondary")
+default_minimum_size = Vector2(360, 58)
+
+[node name="VehicleName" type="Label" parent="Content"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.956863, 0.964706, 0.980392, 1.000000)
+theme_override_fonts/font = ExtResource("bold")
+theme_override_font_sizes/font_size = 22
+text = "AVAILABLE GRID SLOT"
+
+[node name="Status" parent="Content" instance=ExtResource("status")]
+layout_mode = 2
+visible = false
+
+[editable path="Content/Status"]

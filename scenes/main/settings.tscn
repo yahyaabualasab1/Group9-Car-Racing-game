@@ -1,15 +1,1581 @@
-[gd_scene load_steps=3 format=3]
+[gd_scene format=3]
 
-[ext_resource type="Script" path="res://scripts/screens/settings_screen.gd" id="1"]
-[ext_resource type="Theme" path="res://themes/race_fusion_theme.tres" id="2"]
+[ext_resource type="Theme" path="res://themes/race_fusion_theme.tres" id="theme"]
+[ext_resource type="Script" path="res://scripts/screens/settings_screen.gd" id="root"]
+[ext_resource type="PackedScene" path="res://scenes/ui/components/screen_chrome.tscn" id="chrome"]
+[ext_resource type="FontFile" path="res://assets/fonts/Rajdhani-SemiBold.ttf" id="medium"]
+[ext_resource type="Script" path="res://scripts/components/primary_button.gd" id="primary"]
+[ext_resource type="Script" path="res://scripts/components/secondary_button.gd" id="secondary"]
+[ext_resource type="FontFile" path="res://assets/fonts/Rajdhani-Bold.ttf" id="bold"]
+[ext_resource type="Script" path="res://scripts/components/settings_audio_icon.gd" id="audio_icon"]
+[ext_resource type="PackedScene" path="res://scenes/ui/components/race_modal.tscn" id="modal"]
+
+[sub_resource type="StyleBoxFlat" id="Categories_surface"]
+bg_color = Color(0.062745, 0.094118, 0.152941, 0.956863)
+border_color = Color(0.274510, 0.388235, 0.482353, 1.000000)
+border_width_left = 1
+content_margin_left = 0
+border_width_right = 1
+content_margin_right = 0
+border_width_top = 1
+content_margin_top = 0
+border_width_bottom = 1
+content_margin_bottom = 0
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_left = 5
+corner_radius_bottom_right = 5
+
+[sub_resource type="StyleBoxFlat" id="primary_face"]
+bg_color = Color(0.960784, 0.960784, 0.000000, 1.000000)
+border_color = Color(0.960784, 0.960784, 0.000000, 1.000000)
+border_width_left = 1
+content_margin_left = 0
+border_width_right = 1
+content_margin_right = 0
+border_width_top = 1
+content_margin_top = 0
+border_width_bottom = 1
+content_margin_bottom = 0
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_left = 8
+corner_radius_bottom_right = 8
+
+[sub_resource type="StyleBoxFlat" id="secondary_face"]
+bg_color = Color(0.078431, 0.098039, 0.137255, 1.000000)
+border_color = Color(0.266667, 0.317647, 0.423529, 1.000000)
+border_width_left = 1
+content_margin_left = 0
+border_width_right = 1
+content_margin_right = 0
+border_width_top = 1
+content_margin_top = 0
+border_width_bottom = 1
+content_margin_bottom = 0
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_left = 8
+corner_radius_bottom_right = 8
+
+[sub_resource type="StyleBoxFlat" id="Preferences_surface"]
+bg_color = Color(0.062745, 0.094118, 0.152941, 0.956863)
+border_color = Color(0.274510, 0.388235, 0.482353, 1.000000)
+border_width_left = 1
+content_margin_left = 0
+border_width_right = 1
+content_margin_right = 0
+border_width_top = 1
+content_margin_top = 0
+border_width_bottom = 1
+content_margin_bottom = 0
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_left = 5
+corner_radius_bottom_right = 5
+
+[sub_resource type="StyleBoxFlat" id="slider_0"]
+bg_color = Color(0.156863, 0.211765, 0.301961, 1.000000)
+border_color = Color(0.156863, 0.211765, 0.301961, 1.000000)
+border_width_left = 1
+content_margin_left = 0
+border_width_right = 1
+content_margin_right = 0
+border_width_top = 1
+content_margin_top = 4
+border_width_bottom = 1
+content_margin_bottom = 4
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_left = 4
+corner_radius_bottom_right = 4
+
+[sub_resource type="StyleBoxFlat" id="slider_1"]
+bg_color = Color(0.082353, 0.603922, 0.717647, 1.000000)
+border_color = Color(0.082353, 0.603922, 0.717647, 1.000000)
+border_width_left = 1
+content_margin_left = 0
+border_width_right = 1
+content_margin_right = 0
+border_width_top = 1
+content_margin_top = 4
+border_width_bottom = 1
+content_margin_bottom = 4
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_left = 4
+corner_radius_bottom_right = 4
+
+[sub_resource type="StyleBoxFlat" id="slider_2"]
+bg_color = Color(0.000000, 0.898039, 1.000000, 1.000000)
+border_color = Color(0.000000, 0.898039, 1.000000, 1.000000)
+border_width_left = 1
+content_margin_left = 0
+border_width_right = 1
+content_margin_right = 0
+border_width_top = 1
+content_margin_top = 4
+border_width_bottom = 1
+content_margin_bottom = 4
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_left = 4
+corner_radius_bottom_right = 4
+
+[sub_resource type="StyleBoxFlat" id="option_normal"]
+bg_color = Color(0.066667, 0.109804, 0.176471, 1.000000)
+border_color = Color(0.294118, 0.388235, 0.513725, 1.000000)
+border_width_left = 1
+content_margin_left = 0
+border_width_right = 1
+content_margin_right = 0
+border_width_top = 1
+content_margin_top = 0
+border_width_bottom = 1
+content_margin_bottom = 0
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_left = 5
+corner_radius_bottom_right = 5
+
+[sub_resource type="StyleBoxFlat" id="option_hover"]
+bg_color = Color(0.105882, 0.188235, 0.282353, 1.000000)
+border_color = Color(0.000000, 0.870588, 0.960784, 1.000000)
+border_width_left = 1
+content_margin_left = 0
+border_width_right = 1
+content_margin_right = 0
+border_width_top = 1
+content_margin_top = 0
+border_width_bottom = 1
+content_margin_bottom = 0
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_left = 5
+corner_radius_bottom_right = 5
+
+[sub_resource type="StyleBoxFlat" id="option_pressed"]
+bg_color = Color(0.094118, 0.192157, 0.254902, 1.000000)
+border_color = Color(0.000000, 0.870588, 0.960784, 1.000000)
+border_width_left = 1
+content_margin_left = 0
+border_width_right = 1
+content_margin_right = 0
+border_width_top = 1
+content_margin_top = 0
+border_width_bottom = 1
+content_margin_bottom = 0
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_left = 5
+corner_radius_bottom_right = 5
+
+[sub_resource type="StyleBoxFlat" id="option_row"]
+bg_color = Color(0.098039, 0.137255, 0.215686, 0.815686)
+border_color = Color(0.274510, 0.388235, 0.482353, 1.000000)
+border_width_left = 1
+content_margin_left = 0
+border_width_right = 1
+content_margin_right = 0
+border_width_top = 1
+content_margin_top = 0
+border_width_bottom = 1
+content_margin_bottom = 0
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_left = 5
+corner_radius_bottom_right = 5
 
 [node name="GameSettingsScreen" type="Control"]
 layout_mode = 3
 anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
+anchor_right = 1
+anchor_bottom = 1
 grow_horizontal = 2
 grow_vertical = 2
-theme = ExtResource("2")
-script = ExtResource("1")
+layout_direction = 2
+theme = ExtResource("theme")
+script = ExtResource("root")
 
+[node name="Content" type="Control" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Chrome" parent="Content" instance=ExtResource("chrome")]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Categories" type="Panel" parent="Content"]
+layout_mode = 0
+offset_left = 76
+offset_top = 211
+offset_right = 462
+offset_bottom = 897
+mouse_filter = 2
+theme_override_styles/panel = SubResource("Categories_surface")
+
+[node name="Audio" type="Button" parent="Content/Categories"]
+layout_mode = 0
+offset_left = 23
+offset_top = 24
+offset_right = 363
+offset_bottom = 85
+theme_override_fonts/font = ExtResource("medium")
+theme_override_font_sizes/font_size = 20
+theme_override_colors/font_color = Color(0.035294, 0.043137, 0.070588, 1.000000)
+theme_override_styles/normal = SubResource("primary_face")
+text = "AUDIO"
+script = ExtResource("primary")
+default_minimum_size = Vector2(0, 0)
+
+[node name="Graphics" type="Button" parent="Content/Categories"]
+layout_mode = 0
+offset_left = 23
+offset_top = 103
+offset_right = 363
+offset_bottom = 164
+theme_override_fonts/font = ExtResource("medium")
+theme_override_font_sizes/font_size = 20
+theme_override_colors/font_color = Color(0.956863, 0.964706, 0.980392, 1.000000)
+theme_override_styles/normal = SubResource("secondary_face")
+text = "GRAPHICS"
+script = ExtResource("secondary")
+default_minimum_size = Vector2(0, 0)
+
+[node name="Display" type="Button" parent="Content/Categories"]
+layout_mode = 0
+offset_left = 23
+offset_top = 182
+offset_right = 363
+offset_bottom = 243
+theme_override_fonts/font = ExtResource("medium")
+theme_override_font_sizes/font_size = 20
+theme_override_colors/font_color = Color(0.956863, 0.964706, 0.980392, 1.000000)
+theme_override_styles/normal = SubResource("secondary_face")
+text = "DISPLAY"
+script = ExtResource("secondary")
+default_minimum_size = Vector2(0, 0)
+
+[node name="Controls" type="Button" parent="Content/Categories"]
+layout_mode = 0
+offset_left = 23
+offset_top = 261
+offset_right = 363
+offset_bottom = 322
+theme_override_fonts/font = ExtResource("medium")
+theme_override_font_sizes/font_size = 20
+theme_override_colors/font_color = Color(0.956863, 0.964706, 0.980392, 1.000000)
+theme_override_styles/normal = SubResource("secondary_face")
+text = "CONTROLS"
+script = ExtResource("secondary")
+default_minimum_size = Vector2(0, 0)
+
+[node name="Language" type="Button" parent="Content/Categories"]
+layout_mode = 0
+offset_left = 23
+offset_top = 340
+offset_right = 363
+offset_bottom = 401
+theme_override_fonts/font = ExtResource("medium")
+theme_override_font_sizes/font_size = 20
+theme_override_colors/font_color = Color(0.956863, 0.964706, 0.980392, 1.000000)
+theme_override_styles/normal = SubResource("secondary_face")
+text = "LANGUAGE"
+script = ExtResource("secondary")
+default_minimum_size = Vector2(0, 0)
+
+[node name="TipTitle" type="Label" parent="Content/Categories"]
+layout_mode = 0
+offset_left = 24
+offset_top = 465
+offset_right = 362
+offset_bottom = 505
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.000000, 0.898039, 1.000000, 1.000000)
+theme_override_fonts/font = ExtResource("bold")
+theme_override_font_sizes/font_size = 22
+text = "AUDIO SIGNALS"
+
+[node name="Tip" type="Label" parent="Content/Categories"]
+layout_mode = 0
+offset_left = 24
+offset_top = 513
+offset_right = 362
+offset_bottom = 636
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.729412, 0.803922, 0.890196, 1.000000)
+theme_override_fonts/font = ExtResource("bold")
+theme_override_font_sizes/font_size = 20
+text = "Music and game effects have independent volume controls. Master affects both."
+autowrap_mode = 3
+clip_text = true
+
+[node name="Preferences" type="Panel" parent="Content"]
+layout_mode = 0
+offset_left = 487
+offset_top = 211
+offset_right = 1844
+offset_bottom = 897
+mouse_filter = 0
+theme_override_styles/panel = SubResource("Preferences_surface")
+
+[node name="CategoryTitle" type="Label" parent="Content/Preferences"]
+layout_mode = 0
+offset_left = 36
+offset_top = 24
+offset_right = 1316
+offset_bottom = 83
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.956863, 0.964706, 0.980392, 1.000000)
+theme_override_fonts/font = ExtResource("bold")
+theme_override_font_sizes/font_size = 39
+text = "AUDIO"
+
+[node name="CategoryNote" type="Label" parent="Content/Preferences"]
+layout_mode = 0
+offset_left = 36
+offset_top = 91
+offset_right = 1316
+offset_bottom = 131
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.729412, 0.803922, 0.890196, 1.000000)
+theme_override_fonts/font = ExtResource("bold")
+theme_override_font_sizes/font_size = 21
+text = "Preview level changes with two local test sounds."
+
+[node name="Audio" type="Control" parent="Content/Preferences"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Graphics" type="Control" parent="Content/Preferences"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+visible = false
+
+[node name="Display" type="Control" parent="Content/Preferences"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+visible = false
+
+[node name="Controls" type="Control" parent="Content/Preferences"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+visible = false
+
+[node name="Language" type="Control" parent="Content/Preferences"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+visible = false
+
+[node name="MasterVolume" type="Panel" parent="Content/Preferences/Audio"]
+layout_mode = 0
+offset_left = 35
+offset_top = 158
+offset_right = 1320
+offset_bottom = 216
+mouse_filter = 2
+theme_override_styles/panel = SubResource("option_row")
+metadata/setting_key = "master"
+
+[node name="Caption" type="Label" parent="Content/Preferences/Audio/MasterVolume"]
+layout_mode = 0
+offset_left = 55
+offset_top = 9
+offset_right = 645
+offset_bottom = 49
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.956863, 0.964706, 0.980392, 1.000000)
+theme_override_fonts/font = ExtResource("bold")
+theme_override_font_sizes/font_size = 25
+text = "MASTER VOLUME"
+
+[node name="Icon" type="Control" parent="Content/Preferences/Audio/MasterVolume"]
+layout_mode = 0
+offset_left = 17
+offset_top = 16
+offset_right = 45
+offset_bottom = 44
+mouse_filter = 2
+script = ExtResource("audio_icon")
+muted = false
+
+[node name="Field" type="Control" parent="Content/Preferences/Audio/MasterVolume"]
+layout_mode = 0
+offset_left = 800
+offset_top = 5
+offset_right = 1249
+offset_bottom = 52
+mouse_filter = 2
+
+[node name="Slider" type="HSlider" parent="Content/Preferences/Audio/MasterVolume/Field"]
+layout_mode = 0
+offset_left = 0
+offset_top = 7
+offset_right = 334
+offset_bottom = 41
+max_value = 100
+step = 1
+value = 80
+theme_override_styles/slider = SubResource("slider_0")
+theme_override_styles/grabber_area = SubResource("slider_1")
+theme_override_styles/grabber_area_highlight = SubResource("slider_2")
+
+[node name="Value" type="Label" parent="Content/Preferences/Audio/MasterVolume/Field"]
+layout_mode = 0
+offset_left = 360
+offset_top = 5
+offset_right = 440
+offset_bottom = 41
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.000000, 0.898039, 1.000000, 1.000000)
+theme_override_fonts/font = ExtResource("bold")
+theme_override_font_sizes/font_size = 23
+text = "80%"
+
+[node name="MusicVolume" type="Panel" parent="Content/Preferences/Audio"]
+layout_mode = 0
+offset_left = 35
+offset_top = 237
+offset_right = 1320
+offset_bottom = 295
+mouse_filter = 2
+theme_override_styles/panel = SubResource("option_row")
+metadata/setting_key = "music"
+
+[node name="Caption" type="Label" parent="Content/Preferences/Audio/MusicVolume"]
+layout_mode = 0
+offset_left = 55
+offset_top = 9
+offset_right = 645
+offset_bottom = 49
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.956863, 0.964706, 0.980392, 1.000000)
+theme_override_fonts/font = ExtResource("bold")
+theme_override_font_sizes/font_size = 25
+text = "MUSIC VOLUME"
+
+[node name="Icon" type="Control" parent="Content/Preferences/Audio/MusicVolume"]
+layout_mode = 0
+offset_left = 17
+offset_top = 16
+offset_right = 45
+offset_bottom = 44
+mouse_filter = 2
+script = ExtResource("audio_icon")
+muted = false
+
+[node name="Field" type="Control" parent="Content/Preferences/Audio/MusicVolume"]
+layout_mode = 0
+offset_left = 800
+offset_top = 5
+offset_right = 1249
+offset_bottom = 52
+mouse_filter = 2
+
+[node name="Slider" type="HSlider" parent="Content/Preferences/Audio/MusicVolume/Field"]
+layout_mode = 0
+offset_left = 0
+offset_top = 7
+offset_right = 334
+offset_bottom = 41
+max_value = 100
+step = 1
+value = 65
+theme_override_styles/slider = SubResource("slider_0")
+theme_override_styles/grabber_area = SubResource("slider_1")
+theme_override_styles/grabber_area_highlight = SubResource("slider_2")
+
+[node name="Value" type="Label" parent="Content/Preferences/Audio/MusicVolume/Field"]
+layout_mode = 0
+offset_left = 360
+offset_top = 5
+offset_right = 440
+offset_bottom = 41
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.000000, 0.898039, 1.000000, 1.000000)
+theme_override_fonts/font = ExtResource("bold")
+theme_override_font_sizes/font_size = 23
+text = "65%"
+
+[node name="SoundEffects" type="Panel" parent="Content/Preferences/Audio"]
+layout_mode = 0
+offset_left = 35
+offset_top = 316
+offset_right = 1320
+offset_bottom = 374
+mouse_filter = 2
+theme_override_styles/panel = SubResource("option_row")
+metadata/setting_key = "sfx"
+
+[node name="Caption" type="Label" parent="Content/Preferences/Audio/SoundEffects"]
+layout_mode = 0
+offset_left = 55
+offset_top = 9
+offset_right = 645
+offset_bottom = 49
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.956863, 0.964706, 0.980392, 1.000000)
+theme_override_fonts/font = ExtResource("bold")
+theme_override_font_sizes/font_size = 25
+text = "SOUND EFFECTS"
+
+[node name="Icon" type="Control" parent="Content/Preferences/Audio/SoundEffects"]
+layout_mode = 0
+offset_left = 17
+offset_top = 16
+offset_right = 45
+offset_bottom = 44
+mouse_filter = 2
+script = ExtResource("audio_icon")
+muted = false
+
+[node name="Field" type="Control" parent="Content/Preferences/Audio/SoundEffects"]
+layout_mode = 0
+offset_left = 800
+offset_top = 5
+offset_right = 1249
+offset_bottom = 52
+mouse_filter = 2
+
+[node name="Slider" type="HSlider" parent="Content/Preferences/Audio/SoundEffects/Field"]
+layout_mode = 0
+offset_left = 0
+offset_top = 7
+offset_right = 334
+offset_bottom = 41
+max_value = 100
+step = 1
+value = 70
+theme_override_styles/slider = SubResource("slider_0")
+theme_override_styles/grabber_area = SubResource("slider_1")
+theme_override_styles/grabber_area_highlight = SubResource("slider_2")
+
+[node name="Value" type="Label" parent="Content/Preferences/Audio/SoundEffects/Field"]
+layout_mode = 0
+offset_left = 360
+offset_top = 5
+offset_right = 440
+offset_bottom = 41
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.000000, 0.898039, 1.000000, 1.000000)
+theme_override_fonts/font = ExtResource("bold")
+theme_override_font_sizes/font_size = 23
+text = "70%"
+
+[node name="Mute" type="Panel" parent="Content/Preferences/Audio"]
+layout_mode = 0
+offset_left = 35
+offset_top = 395
+offset_right = 1320
+offset_bottom = 453
+mouse_filter = 2
+theme_override_styles/panel = SubResource("option_row")
+metadata/setting_key = "mute"
+
+[node name="Caption" type="Label" parent="Content/Preferences/Audio/Mute"]
+layout_mode = 0
+offset_left = 55
+offset_top = 9
+offset_right = 645
+offset_bottom = 49
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.956863, 0.964706, 0.980392, 1.000000)
+theme_override_fonts/font = ExtResource("bold")
+theme_override_font_sizes/font_size = 25
+text = "MUTE ALL AUDIO"
+
+[node name="Icon" type="Control" parent="Content/Preferences/Audio/Mute"]
+layout_mode = 0
+offset_left = 17
+offset_top = 16
+offset_right = 45
+offset_bottom = 44
+mouse_filter = 2
+script = ExtResource("audio_icon")
+muted = true
+
+[node name="Field" type="Control" parent="Content/Preferences/Audio/Mute"]
+layout_mode = 0
+offset_left = 800
+offset_top = 5
+offset_right = 1249
+offset_bottom = 52
+mouse_filter = 2
+
+[node name="Toggle" type="CheckButton" parent="Content/Preferences/Audio/Mute/Field"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 449
+offset_bottom = 47
+theme_override_fonts/font = ExtResource("bold")
+theme_override_font_sizes/font_size = 24
+theme_override_styles/normal = SubResource("option_normal")
+theme_override_styles/hover = SubResource("option_hover")
+theme_override_styles/pressed = SubResource("option_pressed")
+button_pressed = false
+text = "OFF"
+
+[node name="EffectsQuality" type="Panel" parent="Content/Preferences/Graphics"]
+layout_mode = 0
+offset_left = 35
+offset_top = 151
+offset_right = 1320
+offset_bottom = 209
+mouse_filter = 2
+theme_override_styles/panel = SubResource("option_row")
+metadata/setting_key = "quality"
+
+[node name="Caption" type="Label" parent="Content/Preferences/Graphics/EffectsQuality"]
+layout_mode = 0
+offset_left = 18
+offset_top = 9
+offset_right = 608
+offset_bottom = 49
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.956863, 0.964706, 0.980392, 1.000000)
+theme_override_fonts/font = ExtResource("bold")
+theme_override_font_sizes/font_size = 25
+text = "EFFECTS QUALITY"
+
+[node name="Field" type="Control" parent="Content/Preferences/Graphics/EffectsQuality"]
+layout_mode = 0
+offset_left = 800
+offset_top = 5
+offset_right = 1249
+offset_bottom = 52
+mouse_filter = 2
+
+[node name="Dropdown" type="OptionButton" parent="Content/Preferences/Graphics/EffectsQuality/Field"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 449
+offset_bottom = 47
+theme_override_fonts/font = ExtResource("bold")
+theme_override_font_sizes/font_size = 24
+theme_override_styles/normal = SubResource("option_normal")
+theme_override_styles/hover = SubResource("option_hover")
+theme_override_styles/pressed = SubResource("option_pressed")
+item_count = 4
+selected = 2
+popup/item_0/text = "Low"
+popup/item_0/id = 0
+popup/item_1/text = "Medium"
+popup/item_1/id = 1
+popup/item_2/text = "High"
+popup/item_2/id = 2
+popup/item_3/text = "Ultra"
+popup/item_3/id = 3
+
+[node name="Particles" type="Panel" parent="Content/Preferences/Graphics"]
+layout_mode = 0
+offset_left = 35
+offset_top = 221
+offset_right = 1320
+offset_bottom = 279
+mouse_filter = 2
+theme_override_styles/panel = SubResource("option_row")
+metadata/setting_key = "particles"
+
+[node name="Caption" type="Label" parent="Content/Preferences/Graphics/Particles"]
+layout_mode = 0
+offset_left = 18
+offset_top = 9
+offset_right = 608
+offset_bottom = 49
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.956863, 0.964706, 0.980392, 1.000000)
+theme_override_fonts/font = ExtResource("bold")
+theme_override_font_sizes/font_size = 25
+text = "PARTICLE DENSITY"
+
+[node name="Field" type="Control" parent="Content/Preferences/Graphics/Particles"]
+layout_mode = 0
+offset_left = 800
+offset_top = 5
+offset_right = 1249
+offset_bottom = 52
+mouse_filter = 2
+
+[node name="Dropdown" type="OptionButton" parent="Content/Preferences/Graphics/Particles/Field"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 449
+offset_bottom = 47
+theme_override_fonts/font = ExtResource("bold")
+theme_override_font_sizes/font_size = 24
+theme_override_styles/normal = SubResource("option_normal")
+theme_override_styles/hover = SubResource("option_hover")
+theme_override_styles/pressed = SubResource("option_pressed")
+item_count = 4
+selected = 2
+popup/item_0/text = "Off"
+popup/item_0/id = 0
+popup/item_1/text = "Low"
+popup/item_1/id = 1
+popup/item_2/text = "Medium"
+popup/item_2/id = 2
+popup/item_3/text = "High"
+popup/item_3/id = 3
+
+[node name="Neon" type="Panel" parent="Content/Preferences/Graphics"]
+layout_mode = 0
+offset_left = 35
+offset_top = 291
+offset_right = 1320
+offset_bottom = 349
+mouse_filter = 2
+theme_override_styles/panel = SubResource("option_row")
+metadata/setting_key = "glow"
+
+[node name="Caption" type="Label" parent="Content/Preferences/Graphics/Neon"]
+layout_mode = 0
+offset_left = 18
+offset_top = 9
+offset_right = 608
+offset_bottom = 49
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.956863, 0.964706, 0.980392, 1.000000)
+theme_override_fonts/font = ExtResource("bold")
+theme_override_font_sizes/font_size = 25
+text = "NEON INTENSITY"
+
+[node name="Field" type="Control" parent="Content/Preferences/Graphics/Neon"]
+layout_mode = 0
+offset_left = 800
+offset_top = 5
+offset_right = 1249
+offset_bottom = 52
+mouse_filter = 2
+
+[node name="Slider" type="HSlider" parent="Content/Preferences/Graphics/Neon/Field"]
+layout_mode = 0
+offset_left = 0
+offset_top = 7
+offset_right = 334
+offset_bottom = 41
+max_value = 100
+step = 1
+value = 75
+theme_override_styles/slider = SubResource("slider_0")
+theme_override_styles/grabber_area = SubResource("slider_1")
+theme_override_styles/grabber_area_highlight = SubResource("slider_2")
+
+[node name="Value" type="Label" parent="Content/Preferences/Graphics/Neon/Field"]
+layout_mode = 0
+offset_left = 360
+offset_top = 5
+offset_right = 440
+offset_bottom = 41
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.000000, 0.898039, 1.000000, 1.000000)
+theme_override_fonts/font = ExtResource("bold")
+theme_override_font_sizes/font_size = 23
+text = "75%"
+
+[node name="BackgroundMotion" type="Panel" parent="Content/Preferences/Graphics"]
+layout_mode = 0
+offset_left = 35
+offset_top = 361
+offset_right = 1320
+offset_bottom = 419
+mouse_filter = 2
+theme_override_styles/panel = SubResource("option_row")
+metadata/setting_key = "animate"
+
+[node name="Caption" type="Label" parent="Content/Preferences/Graphics/BackgroundMotion"]
+layout_mode = 0
+offset_left = 18
+offset_top = 9
+offset_right = 608
+offset_bottom = 49
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.956863, 0.964706, 0.980392, 1.000000)
+theme_override_fonts/font = ExtResource("bold")
+theme_override_font_sizes/font_size = 25
+text = "BACKGROUND MOTION"
+
+[node name="Field" type="Control" parent="Content/Preferences/Graphics/BackgroundMotion"]
+layout_mode = 0
+offset_left = 800
+offset_top = 5
+offset_right = 1249
+offset_bottom = 52
+mouse_filter = 2
+
+[node name="Toggle" type="CheckButton" parent="Content/Preferences/Graphics/BackgroundMotion/Field"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 449
+offset_bottom = 47
+theme_override_fonts/font = ExtResource("bold")
+theme_override_font_sizes/font_size = 24
+theme_override_styles/normal = SubResource("option_normal")
+theme_override_styles/hover = SubResource("option_hover")
+theme_override_styles/pressed = SubResource("option_pressed")
+button_pressed = true
+text = "ON"
+
+[node name="UiMotion" type="Panel" parent="Content/Preferences/Graphics"]
+layout_mode = 0
+offset_left = 35
+offset_top = 431
+offset_right = 1320
+offset_bottom = 489
+mouse_filter = 2
+theme_override_styles/panel = SubResource("option_row")
+metadata/setting_key = "motion"
+
+[node name="Caption" type="Label" parent="Content/Preferences/Graphics/UiMotion"]
+layout_mode = 0
+offset_left = 18
+offset_top = 9
+offset_right = 608
+offset_bottom = 49
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.956863, 0.964706, 0.980392, 1.000000)
+theme_override_fonts/font = ExtResource("bold")
+theme_override_font_sizes/font_size = 25
+text = "UI MOTION"
+
+[node name="Field" type="Control" parent="Content/Preferences/Graphics/UiMotion"]
+layout_mode = 0
+offset_left = 800
+offset_top = 5
+offset_right = 1249
+offset_bottom = 52
+mouse_filter = 2
+
+[node name="Toggle" type="CheckButton" parent="Content/Preferences/Graphics/UiMotion/Field"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 449
+offset_bottom = 47
+theme_override_fonts/font = ExtResource("bold")
+theme_override_font_sizes/font_size = 24
+theme_override_styles/normal = SubResource("option_normal")
+theme_override_styles/hover = SubResource("option_hover")
+theme_override_styles/pressed = SubResource("option_pressed")
+button_pressed = true
+text = "ON"
+
+[node name="VSync" type="Panel" parent="Content/Preferences/Graphics"]
+layout_mode = 0
+offset_left = 35
+offset_top = 501
+offset_right = 1320
+offset_bottom = 559
+mouse_filter = 2
+theme_override_styles/panel = SubResource("option_row")
+metadata/setting_key = "vsync"
+
+[node name="Caption" type="Label" parent="Content/Preferences/Graphics/VSync"]
+layout_mode = 0
+offset_left = 18
+offset_top = 9
+offset_right = 608
+offset_bottom = 49
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.956863, 0.964706, 0.980392, 1.000000)
+theme_override_fonts/font = ExtResource("bold")
+theme_override_font_sizes/font_size = 25
+text = "VSYNC"
+
+[node name="Field" type="Control" parent="Content/Preferences/Graphics/VSync"]
+layout_mode = 0
+offset_left = 800
+offset_top = 5
+offset_right = 1249
+offset_bottom = 52
+mouse_filter = 2
+
+[node name="Toggle" type="CheckButton" parent="Content/Preferences/Graphics/VSync/Field"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 449
+offset_bottom = 47
+theme_override_fonts/font = ExtResource("bold")
+theme_override_font_sizes/font_size = 24
+theme_override_styles/normal = SubResource("option_normal")
+theme_override_styles/hover = SubResource("option_hover")
+theme_override_styles/pressed = SubResource("option_pressed")
+button_pressed = true
+text = "ON"
+
+[node name="FrameLimit" type="Panel" parent="Content/Preferences/Graphics"]
+layout_mode = 0
+offset_left = 35
+offset_top = 571
+offset_right = 1320
+offset_bottom = 629
+mouse_filter = 2
+theme_override_styles/panel = SubResource("option_row")
+metadata/setting_key = "fps"
+
+[node name="Caption" type="Label" parent="Content/Preferences/Graphics/FrameLimit"]
+layout_mode = 0
+offset_left = 18
+offset_top = 9
+offset_right = 608
+offset_bottom = 49
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.956863, 0.964706, 0.980392, 1.000000)
+theme_override_fonts/font = ExtResource("bold")
+theme_override_font_sizes/font_size = 25
+text = "FRAME LIMIT"
+
+[node name="Field" type="Control" parent="Content/Preferences/Graphics/FrameLimit"]
+layout_mode = 0
+offset_left = 800
+offset_top = 5
+offset_right = 1249
+offset_bottom = 52
+mouse_filter = 2
+
+[node name="Dropdown" type="OptionButton" parent="Content/Preferences/Graphics/FrameLimit/Field"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 449
+offset_bottom = 47
+theme_override_fonts/font = ExtResource("bold")
+theme_override_font_sizes/font_size = 24
+theme_override_styles/normal = SubResource("option_normal")
+theme_override_styles/hover = SubResource("option_hover")
+theme_override_styles/pressed = SubResource("option_pressed")
+item_count = 5
+selected = 2
+popup/item_0/text = "Unlimited"
+popup/item_0/id = 0
+popup/item_1/text = "30"
+popup/item_1/id = 1
+popup/item_2/text = "60"
+popup/item_2/id = 2
+popup/item_3/text = "120"
+popup/item_3/id = 3
+popup/item_4/text = "144"
+popup/item_4/id = 4
+
+[node name="WindowMode" type="Panel" parent="Content/Preferences/Display"]
+layout_mode = 0
+offset_left = 35
+offset_top = 158
+offset_right = 1320
+offset_bottom = 216
+mouse_filter = 2
+theme_override_styles/panel = SubResource("option_row")
+metadata/setting_key = "fullscreen"
+
+[node name="Caption" type="Label" parent="Content/Preferences/Display/WindowMode"]
+layout_mode = 0
+offset_left = 18
+offset_top = 9
+offset_right = 608
+offset_bottom = 49
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.956863, 0.964706, 0.980392, 1.000000)
+theme_override_fonts/font = ExtResource("bold")
+theme_override_font_sizes/font_size = 25
+text = "DISPLAY MODE"
+
+[node name="Field" type="Control" parent="Content/Preferences/Display/WindowMode"]
+layout_mode = 0
+offset_left = 800
+offset_top = 5
+offset_right = 1249
+offset_bottom = 52
+mouse_filter = 2
+
+[node name="Dropdown" type="OptionButton" parent="Content/Preferences/Display/WindowMode/Field"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 449
+offset_bottom = 47
+theme_override_fonts/font = ExtResource("bold")
+theme_override_font_sizes/font_size = 24
+theme_override_styles/normal = SubResource("option_normal")
+theme_override_styles/hover = SubResource("option_hover")
+theme_override_styles/pressed = SubResource("option_pressed")
+item_count = 2
+selected = 0
+popup/item_0/text = "WINDOWED"
+popup/item_0/id = 0
+popup/item_1/text = "FULLSCREEN"
+popup/item_1/id = 1
+
+[node name="Resolution" type="Panel" parent="Content/Preferences/Display"]
+layout_mode = 0
+offset_left = 35
+offset_top = 238
+offset_right = 1320
+offset_bottom = 296
+mouse_filter = 2
+theme_override_styles/panel = SubResource("option_row")
+metadata/setting_key = "resolution"
+
+[node name="Caption" type="Label" parent="Content/Preferences/Display/Resolution"]
+layout_mode = 0
+offset_left = 18
+offset_top = 9
+offset_right = 608
+offset_bottom = 49
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.956863, 0.964706, 0.980392, 1.000000)
+theme_override_fonts/font = ExtResource("bold")
+theme_override_font_sizes/font_size = 25
+text = "WINDOW RESOLUTION"
+
+[node name="Field" type="Control" parent="Content/Preferences/Display/Resolution"]
+layout_mode = 0
+offset_left = 800
+offset_top = 5
+offset_right = 1249
+offset_bottom = 52
+mouse_filter = 2
+
+[node name="Dropdown" type="OptionButton" parent="Content/Preferences/Display/Resolution/Field"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 449
+offset_bottom = 47
+theme_override_fonts/font = ExtResource("bold")
+theme_override_font_sizes/font_size = 24
+theme_override_styles/normal = SubResource("option_normal")
+theme_override_styles/hover = SubResource("option_hover")
+theme_override_styles/pressed = SubResource("option_pressed")
+item_count = 3
+selected = 1
+popup/item_0/text = "1280 × 720"
+popup/item_0/id = 0
+popup/item_1/text = "1440 × 810"
+popup/item_1/id = 1
+popup/item_2/text = "1920 × 1080"
+popup/item_2/id = 2
+
+[node name="InterfaceLanguage" type="Panel" parent="Content/Preferences/Language"]
+layout_mode = 0
+offset_left = 35
+offset_top = 158
+offset_right = 1320
+offset_bottom = 216
+mouse_filter = 2
+theme_override_styles/panel = SubResource("option_row")
+metadata/setting_key = "language"
+
+[node name="Caption" type="Label" parent="Content/Preferences/Language/InterfaceLanguage"]
+layout_mode = 0
+offset_left = 18
+offset_top = 9
+offset_right = 608
+offset_bottom = 49
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.956863, 0.964706, 0.980392, 1.000000)
+theme_override_fonts/font = ExtResource("bold")
+theme_override_font_sizes/font_size = 25
+text = "INTERFACE LANGUAGE"
+
+[node name="Field" type="Control" parent="Content/Preferences/Language/InterfaceLanguage"]
+layout_mode = 0
+offset_left = 800
+offset_top = 5
+offset_right = 1249
+offset_bottom = 52
+mouse_filter = 2
+
+[node name="Dropdown" type="OptionButton" parent="Content/Preferences/Language/InterfaceLanguage/Field"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 449
+offset_bottom = 47
+theme_override_fonts/font = ExtResource("bold")
+theme_override_font_sizes/font_size = 24
+theme_override_styles/normal = SubResource("option_normal")
+theme_override_styles/hover = SubResource("option_hover")
+theme_override_styles/pressed = SubResource("option_pressed")
+item_count = 2
+selected = 0
+popup/item_0/text = "ENGLISH"
+popup/item_0/id = 0
+popup/item_1/text = "ARABIC"
+popup/item_1/id = 1
+
+[node name="Accelerate" type="Panel" parent="Content/Preferences/Controls"]
+layout_mode = 0
+offset_left = 35
+offset_top = 141
+offset_right = 1320
+offset_bottom = 199
+mouse_filter = 2
+theme_override_styles/panel = SubResource("option_row")
+metadata/setting_key = "0"
+
+[node name="Caption" type="Label" parent="Content/Preferences/Controls/Accelerate"]
+layout_mode = 0
+offset_left = 18
+offset_top = 9
+offset_right = 608
+offset_bottom = 49
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.956863, 0.964706, 0.980392, 1.000000)
+theme_override_fonts/font = ExtResource("bold")
+theme_override_font_sizes/font_size = 25
+text = "ACCELERATE"
+
+[node name="Field" type="Control" parent="Content/Preferences/Controls/Accelerate"]
+layout_mode = 0
+offset_left = 800
+offset_top = 5
+offset_right = 1249
+offset_bottom = 52
+mouse_filter = 2
+
+[node name="Binding" type="Button" parent="Content/Preferences/Controls/Accelerate/Field"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 449
+offset_bottom = 47
+theme_override_fonts/font = ExtResource("medium")
+theme_override_font_sizes/font_size = 20
+theme_override_colors/font_color = Color(0.956863, 0.964706, 0.980392, 1.000000)
+theme_override_styles/normal = SubResource("secondary_face")
+text = "W"
+script = ExtResource("secondary")
+default_minimum_size = Vector2(0, 0)
+
+[node name="Brake" type="Panel" parent="Content/Preferences/Controls"]
+layout_mode = 0
+offset_left = 35
+offset_top = 207
+offset_right = 1320
+offset_bottom = 265
+mouse_filter = 2
+theme_override_styles/panel = SubResource("option_row")
+metadata/setting_key = "1"
+
+[node name="Caption" type="Label" parent="Content/Preferences/Controls/Brake"]
+layout_mode = 0
+offset_left = 18
+offset_top = 9
+offset_right = 608
+offset_bottom = 49
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.956863, 0.964706, 0.980392, 1.000000)
+theme_override_fonts/font = ExtResource("bold")
+theme_override_font_sizes/font_size = 25
+text = "BRAKE / REVERSE"
+
+[node name="Field" type="Control" parent="Content/Preferences/Controls/Brake"]
+layout_mode = 0
+offset_left = 800
+offset_top = 5
+offset_right = 1249
+offset_bottom = 52
+mouse_filter = 2
+
+[node name="Binding" type="Button" parent="Content/Preferences/Controls/Brake/Field"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 449
+offset_bottom = 47
+theme_override_fonts/font = ExtResource("medium")
+theme_override_font_sizes/font_size = 20
+theme_override_colors/font_color = Color(0.956863, 0.964706, 0.980392, 1.000000)
+theme_override_styles/normal = SubResource("secondary_face")
+text = "S"
+script = ExtResource("secondary")
+default_minimum_size = Vector2(0, 0)
+
+[node name="SteerLeft" type="Panel" parent="Content/Preferences/Controls"]
+layout_mode = 0
+offset_left = 35
+offset_top = 273
+offset_right = 1320
+offset_bottom = 331
+mouse_filter = 2
+theme_override_styles/panel = SubResource("option_row")
+metadata/setting_key = "2"
+
+[node name="Caption" type="Label" parent="Content/Preferences/Controls/SteerLeft"]
+layout_mode = 0
+offset_left = 18
+offset_top = 9
+offset_right = 608
+offset_bottom = 49
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.956863, 0.964706, 0.980392, 1.000000)
+theme_override_fonts/font = ExtResource("bold")
+theme_override_font_sizes/font_size = 25
+text = "STEER LEFT"
+
+[node name="Field" type="Control" parent="Content/Preferences/Controls/SteerLeft"]
+layout_mode = 0
+offset_left = 800
+offset_top = 5
+offset_right = 1249
+offset_bottom = 52
+mouse_filter = 2
+
+[node name="Binding" type="Button" parent="Content/Preferences/Controls/SteerLeft/Field"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 449
+offset_bottom = 47
+theme_override_fonts/font = ExtResource("medium")
+theme_override_font_sizes/font_size = 20
+theme_override_colors/font_color = Color(0.956863, 0.964706, 0.980392, 1.000000)
+theme_override_styles/normal = SubResource("secondary_face")
+text = "A"
+script = ExtResource("secondary")
+default_minimum_size = Vector2(0, 0)
+
+[node name="SteerRight" type="Panel" parent="Content/Preferences/Controls"]
+layout_mode = 0
+offset_left = 35
+offset_top = 339
+offset_right = 1320
+offset_bottom = 397
+mouse_filter = 2
+theme_override_styles/panel = SubResource("option_row")
+metadata/setting_key = "3"
+
+[node name="Caption" type="Label" parent="Content/Preferences/Controls/SteerRight"]
+layout_mode = 0
+offset_left = 18
+offset_top = 9
+offset_right = 608
+offset_bottom = 49
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.956863, 0.964706, 0.980392, 1.000000)
+theme_override_fonts/font = ExtResource("bold")
+theme_override_font_sizes/font_size = 25
+text = "STEER RIGHT"
+
+[node name="Field" type="Control" parent="Content/Preferences/Controls/SteerRight"]
+layout_mode = 0
+offset_left = 800
+offset_top = 5
+offset_right = 1249
+offset_bottom = 52
+mouse_filter = 2
+
+[node name="Binding" type="Button" parent="Content/Preferences/Controls/SteerRight/Field"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 449
+offset_bottom = 47
+theme_override_fonts/font = ExtResource("medium")
+theme_override_font_sizes/font_size = 20
+theme_override_colors/font_color = Color(0.956863, 0.964706, 0.980392, 1.000000)
+theme_override_styles/normal = SubResource("secondary_face")
+text = "D"
+script = ExtResource("secondary")
+default_minimum_size = Vector2(0, 0)
+
+[node name="Nitro" type="Panel" parent="Content/Preferences/Controls"]
+layout_mode = 0
+offset_left = 35
+offset_top = 405
+offset_right = 1320
+offset_bottom = 463
+mouse_filter = 2
+theme_override_styles/panel = SubResource("option_row")
+metadata/setting_key = "4"
+
+[node name="Caption" type="Label" parent="Content/Preferences/Controls/Nitro"]
+layout_mode = 0
+offset_left = 18
+offset_top = 9
+offset_right = 608
+offset_bottom = 49
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.956863, 0.964706, 0.980392, 1.000000)
+theme_override_fonts/font = ExtResource("bold")
+theme_override_font_sizes/font_size = 25
+text = "NITRO"
+
+[node name="Field" type="Control" parent="Content/Preferences/Controls/Nitro"]
+layout_mode = 0
+offset_left = 800
+offset_top = 5
+offset_right = 1249
+offset_bottom = 52
+mouse_filter = 2
+
+[node name="Binding" type="Button" parent="Content/Preferences/Controls/Nitro/Field"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 449
+offset_bottom = 47
+theme_override_fonts/font = ExtResource("medium")
+theme_override_font_sizes/font_size = 20
+theme_override_colors/font_color = Color(0.956863, 0.964706, 0.980392, 1.000000)
+theme_override_styles/normal = SubResource("secondary_face")
+text = "Shift"
+script = ExtResource("secondary")
+default_minimum_size = Vector2(0, 0)
+
+[node name="Drift" type="Panel" parent="Content/Preferences/Controls"]
+layout_mode = 0
+offset_left = 35
+offset_top = 471
+offset_right = 1320
+offset_bottom = 529
+mouse_filter = 2
+theme_override_styles/panel = SubResource("option_row")
+metadata/setting_key = "5"
+
+[node name="Caption" type="Label" parent="Content/Preferences/Controls/Drift"]
+layout_mode = 0
+offset_left = 18
+offset_top = 9
+offset_right = 608
+offset_bottom = 49
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.956863, 0.964706, 0.980392, 1.000000)
+theme_override_fonts/font = ExtResource("bold")
+theme_override_font_sizes/font_size = 25
+text = "DRIFT / HANDBRAKE"
+
+[node name="Field" type="Control" parent="Content/Preferences/Controls/Drift"]
+layout_mode = 0
+offset_left = 800
+offset_top = 5
+offset_right = 1249
+offset_bottom = 52
+mouse_filter = 2
+
+[node name="Binding" type="Button" parent="Content/Preferences/Controls/Drift/Field"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 449
+offset_bottom = 47
+theme_override_fonts/font = ExtResource("medium")
+theme_override_font_sizes/font_size = 20
+theme_override_colors/font_color = Color(0.956863, 0.964706, 0.980392, 1.000000)
+theme_override_styles/normal = SubResource("secondary_face")
+text = "Space"
+script = ExtResource("secondary")
+default_minimum_size = Vector2(0, 0)
+
+[node name="Pause" type="Panel" parent="Content/Preferences/Controls"]
+layout_mode = 0
+offset_left = 35
+offset_top = 537
+offset_right = 1320
+offset_bottom = 595
+mouse_filter = 2
+theme_override_styles/panel = SubResource("option_row")
+metadata/setting_key = "6"
+
+[node name="Caption" type="Label" parent="Content/Preferences/Controls/Pause"]
+layout_mode = 0
+offset_left = 18
+offset_top = 9
+offset_right = 608
+offset_bottom = 49
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.956863, 0.964706, 0.980392, 1.000000)
+theme_override_fonts/font = ExtResource("bold")
+theme_override_font_sizes/font_size = 25
+text = "PAUSE"
+
+[node name="Field" type="Control" parent="Content/Preferences/Controls/Pause"]
+layout_mode = 0
+offset_left = 800
+offset_top = 5
+offset_right = 1249
+offset_bottom = 52
+mouse_filter = 2
+
+[node name="Binding" type="Button" parent="Content/Preferences/Controls/Pause/Field"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 449
+offset_bottom = 47
+theme_override_fonts/font = ExtResource("medium")
+theme_override_font_sizes/font_size = 20
+theme_override_colors/font_color = Color(0.956863, 0.964706, 0.980392, 1.000000)
+theme_override_styles/normal = SubResource("secondary_face")
+text = "Escape"
+script = ExtResource("secondary")
+default_minimum_size = Vector2(0, 0)
+
+[node name="TestMusic" type="Button" parent="Content/Preferences/Audio"]
+layout_mode = 0
+offset_left = 37
+offset_top = 525
+offset_right = 347
+offset_bottom = 579
+theme_override_fonts/font = ExtResource("medium")
+theme_override_font_sizes/font_size = 20
+theme_override_colors/font_color = Color(0.956863, 0.964706, 0.980392, 1.000000)
+theme_override_styles/normal = SubResource("secondary_face")
+text = "TEST MUSIC"
+script = ExtResource("secondary")
+default_minimum_size = Vector2(0, 0)
+
+[node name="TestSfx" type="Button" parent="Content/Preferences/Audio"]
+layout_mode = 0
+offset_left = 365
+offset_top = 525
+offset_right = 675
+offset_bottom = 579
+theme_override_fonts/font = ExtResource("medium")
+theme_override_font_sizes/font_size = 20
+theme_override_colors/font_color = Color(0.956863, 0.964706, 0.980392, 1.000000)
+theme_override_styles/normal = SubResource("secondary_face")
+text = "TEST SFX"
+script = ExtResource("secondary")
+default_minimum_size = Vector2(0, 0)
+
+[node name="Defaults" type="Button" parent="Content/Preferences/Controls"]
+layout_mode = 0
+offset_left = 38
+offset_top = 612
+offset_right = 383
+offset_bottom = 660
+theme_override_fonts/font = ExtResource("medium")
+theme_override_font_sizes/font_size = 20
+theme_override_colors/font_color = Color(0.956863, 0.964706, 0.980392, 1.000000)
+theme_override_styles/normal = SubResource("secondary_face")
+text = "DEFAULT CONTROLS"
+script = ExtResource("secondary")
+default_minimum_size = Vector2(0, 0)
+
+[node name="SaveStatus" type="Label" parent="Content"]
+layout_mode = 0
+offset_left = 76
+offset_top = 927
+offset_right = 496
+offset_bottom = 976
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.000000, 0.898039, 1.000000, 1.000000)
+theme_override_fonts/font = ExtResource("bold")
+theme_override_font_sizes/font_size = 20
+text = "ALL CHANGES SAVED"
+
+[node name="Reset" type="Button" parent="Content"]
+layout_mode = 0
+offset_left = 524
+offset_top = 934
+offset_right = 864
+offset_bottom = 990
+theme_override_fonts/font = ExtResource("medium")
+theme_override_font_sizes/font_size = 20
+theme_override_colors/font_color = Color(0.956863, 0.964706, 0.980392, 1.000000)
+theme_override_styles/normal = SubResource("secondary_face")
+text = "RESET TO DEFAULTS"
+script = ExtResource("secondary")
+default_minimum_size = Vector2(0, 0)
+
+[node name="Cancel" type="Button" parent="Content"]
+layout_mode = 0
+offset_left = 881
+offset_top = 934
+offset_right = 1221
+offset_bottom = 990
+theme_override_fonts/font = ExtResource("medium")
+theme_override_font_sizes/font_size = 20
+theme_override_colors/font_color = Color(0.956863, 0.964706, 0.980392, 1.000000)
+theme_override_styles/normal = SubResource("secondary_face")
+text = "CANCEL CHANGES"
+script = ExtResource("secondary")
+default_minimum_size = Vector2(0, 0)
+
+[node name="Apply" type="Button" parent="Content"]
+layout_mode = 0
+offset_left = 1440
+offset_top = 925
+offset_right = 1844
+offset_bottom = 990
+theme_override_fonts/font = ExtResource("medium")
+theme_override_font_sizes/font_size = 20
+theme_override_colors/font_color = Color(0.035294, 0.043137, 0.070588, 1.000000)
+theme_override_styles/normal = SubResource("primary_face")
+text = "APPLY SETTINGS"
+script = ExtResource("primary")
+default_minimum_size = Vector2(0, 0)
+
+[node name="Confirmation" parent="." instance=ExtResource("modal")]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+grow_vertical = 2
+localize = true
+
+[node name="DisplayCountdown" type="Label" parent="."]
+layout_mode = 0
+offset_left = 760
+offset_top = 690
+offset_right = 1160
+offset_bottom = 735
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.960784, 0.960784, 0.000000, 1.000000)
+theme_override_fonts/font = ExtResource("bold")
+theme_override_font_sizes/font_size = 24
+text = ""
+horizontal_alignment = 1
+visible = false
+z_index = 2
+
+[node name="TestAudio" type="AudioStreamPlayer" parent="."]
+
+[connection signal="pressed" from="Content/Cancel" to="." method="_discard"]
+[connection signal="pressed" from="Content/Apply" to="." method="apply"]
+[connection signal="pressed" from="Content/Reset" to="." method="_reset_prompt"]
+[connection signal="pressed" from="Content/Preferences/Controls/Defaults" to="." method="_reset_keys"]
+
+[editable path="Content/Chrome"]
+[editable path="Confirmation"]

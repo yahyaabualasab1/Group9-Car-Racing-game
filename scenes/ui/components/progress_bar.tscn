@@ -5,4 +5,5 @@
 [node name="ProgressBar" type="ProgressBar"]
 custom_minimum_size = Vector2(180, 8)
 layout_mode = 2
+value = 64.0
 script = ExtResource("1")

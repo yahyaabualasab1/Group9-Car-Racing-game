@@ -21,18 +21,10 @@ var previous_track := ""
 var shutting_down := false
 
 func _ready() -> void:
-	for index in range(2):
-		decks.append(_player(&"Music"))
-	for index in range(6):
-		voices.append(_player(&"SFX"))
+	decks.assign($Music.get_children())
+	voices.assign($Effects.get_children())
 	for cue in CUES:
 		streams[cue] = load("res://assets/audio/sfx/%s.wav" % cue)
-
-func _player(output: StringName) -> AudioStreamPlayer:
-	var channel := AudioStreamPlayer.new()
-	channel.bus = output
-	add_child(channel)
-	return channel
 
 func score(section: String) -> void:
 	if shutting_down or section == current or section not in MUSIC:
@@ -85,4 +77,3 @@ func quit_game() -> void:
 	if not shutting_down:
 		await stop_and_flush()
 		get_tree().quit()
-

@@ -1,8 +1,60 @@
-[gd_scene load_steps=2 format=3]
+[gd_scene format=3]
 
-[ext_resource type="Script" path="res://scripts/hud/race_readout.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/hud/race_readout.gd" id="root"]
+[ext_resource type="FontFile" path="res://assets/fonts/Rajdhani-Bold.ttf" id="bold"]
+
+[sub_resource type="StyleBoxFlat" id="readout"]
+bg_color = Color(0.039216, 0.062745, 0.129412, 0.909804)
+border_color = Color(0.333333, 0.447059, 0.549020, 1.000000)
+border_width_left = 1
+content_margin_left = 0
+border_width_right = 1
+content_margin_right = 0
+border_width_top = 1
+content_margin_top = 0
+border_width_bottom = 1
+content_margin_bottom = 0
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_left = 5
+corner_radius_bottom_right = 5
 
 [node name="RaceTimer" type="Panel"]
-script = ExtResource("1")
-centered = true
+script = ExtResource("root")
+theme_override_styles/panel = SubResource("readout")
+mouse_filter = 2
+custom_minimum_size = Vector2(100, 70)
 
+[node name="Caption" type="Label" parent="."]
+layout_mode = 1
+anchor_left = 0
+anchor_top = 0
+anchor_right = 1
+anchor_bottom = 0
+offset_left = 12
+offset_top = 7
+offset_right = -12
+offset_bottom = 28
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.000000, 0.898039, 1.000000, 1.000000)
+theme_override_fonts/font = ExtResource("bold")
+theme_override_font_sizes/font_size = 17
+text = "RACE TIMER"
+horizontal_alignment = 1
+
+[node name="Value" type="Label" parent="."]
+layout_mode = 1
+anchor_left = 0
+anchor_top = 0
+anchor_right = 1
+anchor_bottom = 0
+offset_left = 12
+offset_top = 24
+offset_right = -12
+offset_bottom = 72
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.956863, 0.964706, 0.980392, 1.000000)
+theme_override_fonts/font = ExtResource("bold")
+theme_override_font_sizes/font_size = 40
+text = "00:00.00"
+horizontal_alignment = 1

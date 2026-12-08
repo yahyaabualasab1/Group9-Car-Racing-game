@@ -228,6 +228,12 @@ git switch -c feature/gameplay
 | Interface | [Screen Flow](docs/SCREEN_FLOW.md) · [UI Guide](docs/UI_GUIDE.md) · [Design System](docs/DESIGN_SYSTEM.md) |
 | Assets and services | [TileSets](docs/TILESET_GUIDE.md) · [Audio](docs/AUDIO_GUIDE.md) · [Localization](docs/LOCALIZATION_GUIDE.md) |
 
+## Editor handover
+
+Open the named scenes in Godot 2D with the game stopped. Select authored controls, vehicles, route markers and visual layers in Scene → Local. Open an instanced component's source scene to edit the shared layout or attach behavior.
+
+[Editor guide](docs/EDITOR_COMPONENT_GUIDE.md) · [Acceptance checklist](docs/EDITOR_ACCEPTANCE_CHECKLIST.md) · [Editor QA](docs/QA_EDITOR_COMPONENTS.md) · [Component inventory](docs/EDITOR_COMPONENT_INVENTORY.md)
+
 ## Verification and limitations
 
 Final QA used Godot `4.7.2.stable.official.ed1daf0bf` on Windows. Graphical checks covered 1280 × 720, 1440 × 810, 1920 × 1080 fullscreen and a compact 1024 × 768 window. Regression checks covered navigation, preferences, local race and lobby flows, localization and TileSet metadata. See [Final QA](docs/QA_FINAL.md) for limits including subjective audio quality and non-Windows behavior. Some names and technical labels remain in Latin script.

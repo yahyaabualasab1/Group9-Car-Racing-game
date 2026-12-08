@@ -1,0 +1,19 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/vehicle_spec.gd" id="spec"]
+[ext_resource type="Texture2D" path="res://assets/cars/final/inferno_rs.png" id="art"]
+
+[resource]
+script = ExtResource("spec")
+id = "inferno_rs"
+display_name = "INFERNO RS"
+class_description = "S  /  TRACK SPEC  •  AWD / LAUNCH CONTROL"
+description = "A launch-focused track build with strong acceleration out of corners."
+tag = "RAPID ACCELERATION"
+showroom_art = ExtResource("art")
+source_hue = 0.02
+default_paint = "red"
+speed = 89
+acceleration = 97
+handling = 76
+nitro = 93

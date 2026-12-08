@@ -1,7 +1,7 @@
 extends Control
 
-const GARAGE := preload("res://scripts/screens/garage_screen.gd")
-const MENU := preload("res://scripts/screens/main_menu.gd")
+const GARAGE := preload("res://scenes/main/garage.tscn")
+const MENU := preload("res://scenes/main/main_menu.tscn")
 const CATALOG := preload("res://scripts/data/vehicle_catalog.gd")
 
 func _ready() -> void:
@@ -24,7 +24,7 @@ func _run_checks() -> void:
 	UIState.selected_color_id = "cyan"
 	var fixture_id := str(UIState.selected_vehicle_id)
 	var fixture_color := str(UIState.selected_color_id)
-	var garage := GARAGE.new()
+	var garage := GARAGE.instantiate()
 	garage.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	add_child(garage)
 	await get_tree().process_frame
@@ -76,7 +76,7 @@ func _run_checks() -> void:
 
 	UIState.selected_vehicle_id = "phantom_rx"
 	UIState.selected_color_id = "white"
-	var menu := MENU.new()
+	var menu := MENU.instantiate()
 	menu.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	add_child(menu)
 	await get_tree().process_frame

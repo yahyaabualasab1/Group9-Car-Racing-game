@@ -1,7 +1,84 @@
-[gd_scene load_steps=2 format=3]
+[gd_scene format=3]
 
-[ext_resource type="Script" path="res://scripts/components/navigation_bar.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/components/navigation_bar.gd" id="navigation"]
+[ext_resource type="Script" path="res://scripts/components/primary_button.gd" id="primary"]
+[ext_resource type="Script" path="res://scripts/components/secondary_button.gd" id="secondary"]
+[ext_resource type="FontFile" path="res://assets/fonts/Rajdhani-SemiBold.ttf" id="font"]
+
+[sub_resource type="StyleBoxFlat" id="primary"]
+bg_color = Color(0.960784, 0.960784, 0.000000, 1.000000)
+border_color = Color(0.960784, 0.960784, 0.000000, 1.000000)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_left = 8
+corner_radius_bottom_right = 8
+
+[sub_resource type="StyleBoxFlat" id="secondary"]
+bg_color = Color(0.062745, 0.094118, 0.149020, 1.000000)
+border_color = Color(0.223529, 0.278431, 0.372549, 1.000000)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_left = 8
+corner_radius_bottom_right = 8
 
 [node name="NavigationBar" type="VBoxContainer"]
+theme_override_constants/separation = 10
+script = ExtResource("navigation")
+
+[node name="race_configuration" type="Button" parent="."]
+custom_minimum_size = Vector2(360, 58)
 layout_mode = 2
-script = ExtResource("1")
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 20
+theme_override_colors/font_color = Color(0.035294, 0.043137, 0.070588, 1.000000)
+theme_override_styles/normal = SubResource("primary")
+text = "01     ▸    START RACING"
+script = ExtResource("primary")
+
+[node name="car_selection" type="Button" parent="."]
+custom_minimum_size = Vector2(360, 58)
+layout_mode = 2
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 20
+theme_override_colors/font_color = Color(0.956863, 0.964706, 0.980392, 1.000000)
+theme_override_styles/normal = SubResource("secondary")
+text = "02     ◈    GARAGE"
+script = ExtResource("secondary")
+
+[node name="multiplayer_lobby" type="Button" parent="."]
+custom_minimum_size = Vector2(360, 58)
+layout_mode = 2
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 20
+theme_override_colors/font_color = Color(0.956863, 0.964706, 0.980392, 1.000000)
+theme_override_styles/normal = SubResource("secondary")
+text = "03     ◎    MULTIPLAYER"
+script = ExtResource("secondary")
+
+[node name="settings" type="Button" parent="."]
+custom_minimum_size = Vector2(360, 58)
+layout_mode = 2
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 20
+theme_override_colors/font_color = Color(0.956863, 0.964706, 0.980392, 1.000000)
+theme_override_styles/normal = SubResource("secondary")
+text = "04     ⚙    SETTINGS"
+script = ExtResource("secondary")
+
+[node name="quit" type="Button" parent="."]
+custom_minimum_size = Vector2(360, 58)
+layout_mode = 2
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 20
+theme_override_colors/font_color = Color(0.956863, 0.964706, 0.980392, 1.000000)
+theme_override_styles/normal = SubResource("secondary")
+text = "05     ×    QUIT GAME"
+script = ExtResource("secondary")

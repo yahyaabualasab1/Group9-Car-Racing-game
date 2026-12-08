@@ -1,8 +1,16 @@
+@tool
 extends Control
 ## Draws the catalog's conceptual route, including start and finish markers.
 
+const TRACKS := preload("res://scripts/data/track_catalog.gd")
+
 var route: Array = []
 var accent := Color("#00e5ff")
+
+func _ready() -> void:
+	if Engine.is_editor_hint():
+		var track := TRACKS.by_id("neon_district")
+		set_route(track.route, track.accent)
 
 func set_route(points: Array, color: Color) -> void:
 	route = points

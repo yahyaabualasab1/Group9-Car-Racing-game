@@ -1,7 +1,45 @@
-[gd_scene load_steps=2 format=3]
+[gd_scene format=3]
 
-[ext_resource type="Script" path="res://scripts/hud/player_name_indicator.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/hud/player_name_indicator.gd" id="root"]
+[ext_resource type="FontFile" path="res://assets/fonts/Rajdhani-Bold.ttf" id="bold"]
+
+[sub_resource type="StyleBoxFlat" id="marker"]
+bg_color = Color(0.031373, 0.050980, 0.113725, 0.949020)
+border_color = Color(0.000000, 0.898039, 1.000000, 0.698039)
+border_width_left = 1
+content_margin_left = 8
+border_width_right = 1
+content_margin_right = 8
+border_width_top = 1
+content_margin_top = 4
+border_width_bottom = 1
+content_margin_bottom = 4
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_left = 5
+corner_radius_bottom_right = 5
 
 [node name="OpponentIndicator" type="PanelContainer"]
-script = ExtResource("1")
+script = ExtResource("root")
+theme_override_styles/panel = SubResource("marker")
+mouse_filter = 2
 
+[node name="Row" type="HBoxContainer" parent="."]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="Side" type="Label" parent="Row"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.000000, 0.898039, 1.000000, 1.000000)
+theme_override_fonts/font = ExtResource("bold")
+theme_override_font_sizes/font_size = 16
+text = "OPP"
+
+[node name="Name" type="Label" parent="Row"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.956863, 0.964706, 0.980392, 1.000000)
+theme_override_fonts/font = ExtResource("bold")
+theme_override_font_sizes/font_size = 21
+text = "GHOSTLINE"

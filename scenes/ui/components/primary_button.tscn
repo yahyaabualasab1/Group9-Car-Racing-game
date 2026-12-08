@@ -1,8 +1,29 @@
-[gd_scene load_steps=2 format=3]
+[gd_scene format=3]
 
-[ext_resource type="Script" path="res://scripts/components/primary_button.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/components/primary_button.gd" id="root"]
+[ext_resource type="FontFile" path="res://assets/fonts/Rajdhani-SemiBold.ttf" id="medium"]
+
+[sub_resource type="StyleBoxFlat" id="face"]
+bg_color = Color(0.960784, 0.960784, 0.000000, 1.000000)
+border_color = Color(0.960784, 0.960784, 0.000000, 1.000000)
+border_width_left = 1
+content_margin_left = 0
+border_width_right = 1
+content_margin_right = 0
+border_width_top = 1
+content_margin_top = 0
+border_width_bottom = 1
+content_margin_bottom = 0
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_left = 8
+corner_radius_bottom_right = 8
 
 [node name="PrimaryButton" type="Button"]
+script = ExtResource("root")
+theme_override_styles/normal = SubResource("face")
 custom_minimum_size = Vector2(360, 58)
-layout_mode = 2
-script = ExtResource("1")
+text = "PRIMARY ACTION"
+theme_override_fonts/font = ExtResource("medium")
+theme_override_font_sizes/font_size = 20
+theme_override_colors/font_color = Color(0.035294, 0.043137, 0.070588, 1.000000)

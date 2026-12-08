@@ -1,0 +1,209 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/hud/pause_menu.gd" id="pause_controller"]
+[ext_resource type="FontFile" path="res://assets/fonts/Rajdhani-Bold.ttf" id="bold"]
+[ext_resource type="FontFile" path="res://assets/fonts/Rajdhani-SemiBold.ttf" id="medium"]
+[ext_resource type="Script" path="res://scripts/components/primary_button.gd" id="primary"]
+[ext_resource type="Script" path="res://scripts/components/secondary_button.gd" id="secondary"]
+[ext_resource type="PackedScene" path="res://scenes/ui/components/race_modal.tscn" id="modal"]
+
+[sub_resource type="StyleBoxFlat" id="pause_panel"]
+bg_color = Color(0.050980, 0.090196, 0.160784, 0.968627)
+border_color = Color(0.000000, 0.898039, 1.000000, 1.000000)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_left = 5
+corner_radius_bottom_right = 5
+
+[sub_resource type="StyleBoxFlat" id="button_secondary"]
+bg_color = Color(0.062745, 0.094118, 0.149020, 1.000000)
+border_color = Color(0.223529, 0.278431, 0.372549, 1.000000)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_left = 5
+corner_radius_bottom_right = 5
+
+[sub_resource type="StyleBoxFlat" id="button_primary"]
+bg_color = Color(0.960784, 0.960784, 0.000000, 1.000000)
+border_color = Color(0.960784, 0.960784, 0.000000, 1.000000)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_left = 5
+corner_radius_bottom_right = 5
+
+[node name="PauseMenu" type="ColorRect"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("pause_controller")
+color = Color(0.027451, 0.039216, 0.094118, 0.701961)
+
+[node name="PausePanel" type="Panel" parent="."]
+layout_mode = 1
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = -540
+offset_top = -315
+offset_right = 540
+offset_bottom = 315
+mouse_filter = 2
+theme_override_styles/panel = SubResource("pause_panel")
+
+[node name="Brand" type="Label" parent="PausePanel"]
+layout_mode = 0
+offset_left = 42
+offset_top = 42
+offset_right = 542
+offset_bottom = 87
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.000000, 0.898039, 1.000000, 1.000000)
+theme_override_fonts/font = ExtResource("bold")
+theme_override_font_sizes/font_size = 27
+text = "RACE FUSION   ///"
+
+[node name="Title" type="Label" parent="PausePanel"]
+layout_mode = 0
+offset_left = 35
+offset_top = 100
+offset_right = 605
+offset_bottom = 205
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.960784, 0.960784, 0.000000, 1.000000)
+theme_override_fonts/font = ExtResource("bold")
+theme_override_font_sizes/font_size = 88
+text = "PAUSED"
+
+[node name="Summary" type="Label" parent="PausePanel"]
+layout_mode = 0
+offset_left = 42
+offset_top = 237
+offset_right = 599
+offset_bottom = 392
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.956863, 0.964706, 0.980392, 1.000000)
+theme_override_fonts/font = ExtResource("bold")
+theme_override_font_sizes/font_size = 31
+text = "NEON DISTRICT\nCIRCUIT RACE\nLAP 1 / 3   /   00:00.00"
+
+[node name="Vehicle" type="Label" parent="PausePanel"]
+layout_mode = 0
+offset_left = 42
+offset_top = 428
+offset_right = 599
+offset_bottom = 468
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.000000, 0.898039, 1.000000, 1.000000)
+theme_override_fonts/font = ExtResource("bold")
+theme_override_font_sizes/font_size = 22
+text = "VORTEX GT   /   ELECTRIC CYAN"
+
+[node name="Detail" type="Label" parent="PausePanel"]
+layout_mode = 0
+offset_left = 42
+offset_top = 488
+offset_right = 567
+offset_bottom = 580
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.956863, 0.964706, 0.980392, 1.000000)
+theme_override_fonts/font = ExtResource("bold")
+theme_override_font_sizes/font_size = 23
+text = "The race preview is paused."
+autowrap_mode = 3
+
+[node name="Resume" type="Button" parent="PausePanel"]
+layout_mode = 0
+offset_left = 631
+offset_top = 118
+offset_right = 1033
+offset_bottom = 184
+theme_override_colors/font_color = Color(0.035294, 0.043137, 0.070588, 1.000000)
+theme_override_fonts/font = ExtResource("medium")
+theme_override_font_sizes/font_size = 20
+theme_override_styles/normal = SubResource("button_primary")
+text = "RESUME RACE"
+script = ExtResource("primary")
+default_minimum_size = Vector2(0, 0)
+
+[node name="Restart" type="Button" parent="PausePanel"]
+layout_mode = 0
+offset_left = 631
+offset_top = 200
+offset_right = 1033
+offset_bottom = 264
+theme_override_colors/font_color = Color(0.956863, 0.964706, 0.980392, 1.000000)
+theme_override_fonts/font = ExtResource("medium")
+theme_override_font_sizes/font_size = 20
+theme_override_styles/normal = SubResource("button_secondary")
+text = "RESTART RACE"
+script = ExtResource("secondary")
+default_minimum_size = Vector2(0, 0)
+
+[node name="Settings" type="Button" parent="PausePanel"]
+layout_mode = 0
+offset_left = 631
+offset_top = 280
+offset_right = 1033
+offset_bottom = 344
+theme_override_colors/font_color = Color(0.956863, 0.964706, 0.980392, 1.000000)
+theme_override_fonts/font = ExtResource("medium")
+theme_override_font_sizes/font_size = 20
+theme_override_styles/normal = SubResource("button_secondary")
+text = "SETTINGS"
+script = ExtResource("secondary")
+default_minimum_size = Vector2(0, 0)
+
+[node name="Leave" type="Button" parent="PausePanel"]
+layout_mode = 0
+offset_left = 631
+offset_top = 360
+offset_right = 1033
+offset_bottom = 424
+theme_override_colors/font_color = Color(0.956863, 0.964706, 0.980392, 1.000000)
+theme_override_fonts/font = ExtResource("medium")
+theme_override_font_sizes/font_size = 20
+theme_override_styles/normal = SubResource("button_secondary")
+text = "LEAVE RACE"
+script = ExtResource("secondary")
+default_minimum_size = Vector2(0, 0)
+
+[node name="Return" type="Button" parent="PausePanel"]
+layout_mode = 0
+offset_left = 631
+offset_top = 440
+offset_right = 1033
+offset_bottom = 504
+theme_override_colors/font_color = Color(0.956863, 0.964706, 0.980392, 1.000000)
+theme_override_fonts/font = ExtResource("medium")
+theme_override_font_sizes/font_size = 20
+theme_override_styles/normal = SubResource("button_secondary")
+text = "RETURN TO MAIN MENU"
+script = ExtResource("secondary")
+default_minimum_size = Vector2(0, 0)
+
+[node name="Confirmation" parent="." instance=ExtResource("modal")]
+visible = false
+
+[connection signal="pressed" from="PausePanel/Resume" to="." method="_on_resume"]
+[connection signal="pressed" from="PausePanel/Restart" to="." method="_on_restart"]
+[connection signal="pressed" from="PausePanel/Settings" to="." method="_on_settings"]
+[connection signal="pressed" from="PausePanel/Leave" to="." method="_on_leave"]
+[connection signal="pressed" from="PausePanel/Return" to="." method="_on_return"]
+
+[editable path="Confirmation"]

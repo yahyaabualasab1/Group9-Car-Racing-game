@@ -18,7 +18,7 @@ config/features=PackedStringArray("4.7")
 
 UIState="*res://scripts/state/ui_state.gd"
 GameSettings="*res://scripts/state/game_settings.gd"
-GameAudio="*res://scripts/state/game_audio.gd"
+GameAudio="*res://scenes/services/game_audio.tscn"
 
 [display]
 

@@ -1,0 +1,19 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/vehicle_spec.gd" id="spec"]
+[ext_resource type="Texture2D" path="res://assets/cars/final/phantom_rx.png" id="art"]
+
+[resource]
+script = ExtResource("spec")
+id = "phantom_rx"
+display_name = "PHANTOM RX"
+class_description = "A  /  DRIFT SPEC  •  RWD / WIDE BODY"
+description = "A wide-body drift build that stays precise through tight corners."
+tag = "DRIFT SPECIALIST"
+showroom_art = ExtResource("art")
+source_hue = 0.78
+default_paint = "purple"
+speed = 84
+acceleration = 88
+handling = 96
+nitro = 80

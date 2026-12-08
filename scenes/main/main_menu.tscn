@@ -1,0 +1,507 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/screens/main_menu.gd" id="menu"]
+[ext_resource type="Script" path="res://scripts/components/ambient_fx.gd" id="fx"]
+[ext_resource type="Script" path="res://scripts/components/secondary_button.gd" id="assistant"]
+[ext_resource type="Theme" path="res://themes/race_fusion_theme.tres" id="theme"]
+[ext_resource type="Texture2D" path="res://assets/backgrounds/neon_garage.png" id="backdrop"]
+[ext_resource type="Texture2D" path="res://assets/cars/final/vortex_gt.png" id="car"]
+[ext_resource type="FontFile" path="res://assets/fonts/Rajdhani-Bold.ttf" id="bold"]
+[ext_resource type="FontFile" path="res://assets/fonts/Rajdhani-SemiBold.ttf" id="medium"]
+[ext_resource type="FontFile" path="res://assets/fonts/Rajdhani-Regular.ttf" id="regular"]
+[ext_resource type="PackedScene" path="res://scenes/ui/components/player_profile_card.tscn" id="profile"]
+[ext_resource type="PackedScene" path="res://scenes/ui/components/navigation_bar.tscn" id="navigation"]
+[ext_resource type="PackedScene" path="res://scenes/ui/components/car_stats_card.tscn" id="stats"]
+[ext_resource type="PackedScene" path="res://scenes/ui/components/popup_dialog.tscn" id="dialog"]
+
+[sub_resource type="StyleBoxFlat" id="floor_glow"]
+bg_color = Color(0, 0.8, 1, 0.02)
+shadow_color = Color(0, 0.75, 1, 0.48)
+shadow_size = 28
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_left = 8
+corner_radius_bottom_right = 8
+
+[sub_resource type="StyleBoxFlat" id="button"]
+bg_color = Color(0.062745, 0.094118, 0.149020, 1.000000)
+border_color = Color(0.223529, 0.278431, 0.372549, 1.000000)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+
+[node name="MainMenu" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+grow_vertical = 2
+layout_direction = 2
+theme = ExtResource("theme")
+script = ExtResource("menu")
+
+[node name="Backdrop" type="Control" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="GarageTexture" type="TextureRect" parent="Backdrop"]
+layout_mode = 1
+anchor_left = 0
+anchor_top = 0
+anchor_right = 1
+anchor_bottom = 1
+offset_left = -30
+offset_top = -20
+offset_right = 30
+offset_bottom = 20
+modulate = Color(0.92, 0.91, 1, 1)
+mouse_filter = 2
+texture = ExtResource("backdrop")
+expand_mode = 1
+
+[node name="CinematicTint" type="ColorRect" parent="Backdrop"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.025, 0.018, 0.055, 0.22)
+
+[node name="AmbientFX" type="Control" parent="Backdrop"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("fx")
+
+[node name="NavigationVeil" type="ColorRect" parent="Backdrop"]
+layout_mode = 1
+anchor_left = 0
+anchor_top = 0
+anchor_right = 0.43
+anchor_bottom = 1
+offset_left = 0
+offset_top = 0
+offset_right = 70
+offset_bottom = 0
+mouse_filter = 2
+color = Color(0.025, 0.025, 0.055, 0.58)
+
+[node name="FloorRule" type="ColorRect" parent="Backdrop"]
+layout_mode = 1
+anchor_left = 0.41
+anchor_top = 0.765
+anchor_right = 0.97
+anchor_bottom = 0.765
+offset_left = 0
+offset_top = 0
+offset_right = 0
+offset_bottom = 1
+mouse_filter = 2
+color = Color(0, 0.89, 1, 0.20)
+
+[node name="Header" type="Control" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="SpeedMark1" type="ColorRect" parent="Header"]
+layout_mode = 0
+offset_left = 78
+offset_top = 46
+offset_right = 108
+offset_bottom = 50
+mouse_filter = 2
+color = Color(0.960784, 0.960784, 0.000000, 1.000000)
+
+[node name="SpeedMark2" type="ColorRect" parent="Header"]
+layout_mode = 0
+offset_left = 84
+offset_top = 56
+offset_right = 108
+offset_bottom = 60
+mouse_filter = 2
+color = Color(0.000000, 0.898039, 1.000000, 1.000000)
+
+[node name="SpeedMark3" type="ColorRect" parent="Header"]
+layout_mode = 0
+offset_left = 90
+offset_top = 66
+offset_right = 108
+offset_bottom = 70
+mouse_filter = 2
+color = Color(1, 1, 1, 0.82)
+
+[node name="Race" type="Label" parent="Header"]
+layout_mode = 0
+offset_left = 118
+offset_top = 36
+offset_right = 263
+offset_bottom = 92
+mouse_filter = 2
+layout_direction = 2
+theme_override_colors/font_color = Color(0.956863, 0.964706, 0.980392, 1.000000)
+theme_override_fonts/font = ExtResource("bold")
+theme_override_font_sizes/font_size = 43
+text = "RACE"
+
+[node name="Fusion" type="Label" parent="Header"]
+layout_mode = 0
+offset_left = 260
+offset_top = 36
+offset_right = 475
+offset_bottom = 92
+mouse_filter = 2
+layout_direction = 2
+theme_override_colors/font_color = Color(0.960784, 0.960784, 0.000000, 1.000000)
+theme_override_fonts/font = ExtResource("bold")
+theme_override_font_sizes/font_size = 43
+text = "FUSION"
+
+[node name="SpeedSuffix" type="Label" parent="Header"]
+layout_mode = 0
+offset_left = 463
+offset_top = 43
+offset_right = 521
+offset_bottom = 87
+mouse_filter = 2
+layout_direction = 2
+theme_override_colors/font_color = Color(0.000000, 0.898039, 1.000000, 1.000000)
+theme_override_fonts/font = ExtResource("bold")
+theme_override_font_sizes/font_size = 30
+text = "///"
+
+[node name="BrandRule" type="ColorRect" parent="Header"]
+layout_mode = 0
+offset_left = 120
+offset_top = 93
+offset_right = 156
+offset_bottom = 96
+mouse_filter = 2
+color = Color(0.000000, 0.898039, 1.000000, 1.000000)
+
+[node name="Tagline" type="Label" parent="Header"]
+layout_mode = 0
+offset_left = 120
+offset_top = 100
+offset_right = 450
+offset_bottom = 123
+mouse_filter = 2
+layout_direction = 2
+theme_override_colors/font_color = Color(0.764706, 0.764706, 0.831373, 1.000000)
+theme_override_fonts/font = ExtResource("medium")
+theme_override_font_sizes/font_size = 14
+text = "NIGHT RUN  /  UNDERGROUND SERIES"
+
+[node name="Profile" parent="Header" instance=ExtResource("profile")]
+layout_mode = 1
+anchor_left = 1
+anchor_top = 0
+anchor_right = 1
+anchor_bottom = 0
+offset_left = -438
+offset_top = 36
+offset_right = -82
+offset_bottom = 132
+
+[node name="Menu" type="Control" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Eyebrow" type="Label" parent="Menu"]
+layout_mode = 0
+offset_left = 98
+offset_top = 266
+offset_right = 488
+offset_bottom = 294
+mouse_filter = 2
+layout_direction = 2
+theme_override_colors/font_color = Color(0.000000, 0.898039, 1.000000, 1.000000)
+theme_override_fonts/font = ExtResource("medium")
+theme_override_font_sizes/font_size = 16
+text = "YOUR CITY. YOUR RULES."
+
+[node name="Headline" type="Label" parent="Menu"]
+layout_mode = 0
+offset_left = 92
+offset_top = 286
+offset_right = 592
+offset_bottom = 353
+mouse_filter = 2
+layout_direction = 2
+theme_override_colors/font_color = Color(0.956863, 0.964706, 0.980392, 1.000000)
+theme_override_fonts/font = ExtResource("bold")
+theme_override_font_sizes/font_size = 66
+text = "OWN THE"
+
+[node name="HeadlineSecondLine" type="Label" parent="Menu"]
+layout_mode = 0
+offset_left = 92
+offset_top = 354
+offset_right = 592
+offset_bottom = 421
+mouse_filter = 2
+layout_direction = 2
+theme_override_colors/font_color = Color(0.956863, 0.964706, 0.980392, 1.000000)
+theme_override_fonts/font = ExtResource("bold")
+theme_override_font_sizes/font_size = 66
+text = "NIGHT."
+
+[node name="Underline" type="ColorRect" parent="Menu"]
+layout_mode = 0
+offset_left = 98
+offset_top = 454
+offset_right = 150
+offset_bottom = 458
+mouse_filter = 2
+color = Color(0.960784, 0.960784, 0.000000, 1.000000)
+
+[node name="Subtitle" type="Label" parent="Menu"]
+layout_mode = 0
+offset_left = 98
+offset_top = 470
+offset_right = 498
+offset_bottom = 502
+mouse_filter = 2
+layout_direction = 2
+theme_override_colors/font_color = Color(0.811765, 0.815686, 0.858824, 1.000000)
+theme_override_fonts/font = ExtResource("regular")
+theme_override_font_sizes/font_size = 17
+text = "OWN THE STREETS. WRITE YOUR LEGEND."
+
+[node name="NavigationTitle" type="Label" parent="Menu"]
+layout_mode = 0
+offset_left = 100
+offset_top = 517
+offset_right = 460
+offset_bottom = 537
+mouse_filter = 2
+layout_direction = 2
+theme_override_colors/font_color = Color(0.572549, 0.600000, 0.658824, 1.000000)
+theme_override_fonts/font = ExtResource("medium")
+theme_override_font_sizes/font_size = 13
+text = "SELECT YOUR NEXT MOVE"
+
+[node name="Navigation" parent="Menu" instance=ExtResource("navigation")]
+layout_mode = 0
+offset_left = 96
+offset_top = 544
+offset_right = 466
+offset_bottom = 892
+custom_minimum_size = Vector2(370, 348)
+
+[node name="VehicleShowcase" type="Control" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="ShowroomTag" type="Label" parent="VehicleShowcase"]
+layout_mode = 1
+anchor_left = 0.59
+anchor_top = 0.205
+anchor_right = 0.59
+anchor_bottom = 0.205
+offset_left = 0
+offset_top = 0
+offset_right = 320
+offset_bottom = 22
+mouse_filter = 2
+layout_direction = 2
+theme_override_colors/font_color = Color(0.000000, 0.898039, 1.000000, 1.000000)
+theme_override_fonts/font = ExtResource("medium")
+theme_override_font_sizes/font_size = 13
+text = "FEATURED MACHINE     /     001"
+
+[node name="VehicleName" type="Label" parent="VehicleShowcase"]
+layout_mode = 1
+anchor_left = 0.59
+anchor_top = 0.23
+anchor_right = 0.59
+anchor_bottom = 0.23
+offset_left = 0
+offset_top = 0
+offset_right = 420
+offset_bottom = 52
+mouse_filter = 2
+layout_direction = 2
+theme_override_colors/font_color = Color(0.956863, 0.964706, 0.980392, 1.000000)
+theme_override_fonts/font = ExtResource("bold")
+theme_override_font_sizes/font_size = 38
+text = "VORTEX GT"
+
+[node name="VehicleClass" type="Label" parent="VehicleShowcase"]
+layout_mode = 1
+anchor_left = 0.59
+anchor_top = 0.278
+anchor_right = 0.59
+anchor_bottom = 0.278
+offset_left = 0
+offset_top = 0
+offset_right = 510
+offset_bottom = 22
+mouse_filter = 2
+layout_direction = 2
+theme_override_colors/font_color = Color(0.960784, 0.960784, 0.000000, 1.000000)
+theme_override_fonts/font = ExtResource("medium")
+theme_override_font_sizes/font_size = 15
+text = "A  /  STREET SPEC  •  AWD / TWIN TURBO"
+
+[node name="FloorGlow" type="Panel" parent="VehicleShowcase"]
+layout_mode = 1
+anchor_left = 0.52
+anchor_top = 0.69
+anchor_right = 0.96
+anchor_bottom = 0.69
+offset_left = 0
+offset_top = -4
+offset_right = 0
+offset_bottom = 5
+mouse_filter = 2
+theme_override_styles/panel = SubResource("floor_glow")
+
+[node name="VehicleArtwork" type="TextureRect" parent="VehicleShowcase"]
+layout_mode = 1
+anchor_left = 0.47
+anchor_top = 0.3
+anchor_right = 0.975
+anchor_bottom = 0.755
+offset_left = 0
+offset_top = 0
+offset_right = 0
+offset_bottom = 0
+mouse_filter = 2
+texture = ExtResource("car")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Stats" parent="VehicleShowcase" instance=ExtResource("stats")]
+layout_mode = 1
+anchor_left = 0.64
+anchor_top = 0.765
+anchor_right = 0.975
+anchor_bottom = 0.96
+offset_left = 0
+offset_top = 0
+offset_right = 0
+offset_bottom = 0
+custom_minimum_size = Vector2(590, 205)
+
+[node name="Footer" type="Control" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Status" type="HBoxContainer" parent="Footer"]
+layout_mode = 0
+offset_left = 96
+offset_top = 1008
+offset_right = 696
+offset_bottom = 1042
+theme_override_constants/separation = 12
+
+[node name="Indicator" type="ColorRect" parent="Footer/Status"]
+layout_mode = 2
+custom_minimum_size = Vector2(8, 8)
+mouse_filter = 2
+color = Color(0.223529, 0.898039, 0.549020, 1.000000)
+
+[node name="SystemStatus" type="Label" parent="Footer/Status"]
+layout_mode = 2
+mouse_filter = 2
+layout_direction = 2
+theme_override_colors/font_color = Color(0.815686, 0.823529, 0.874510, 1.000000)
+theme_override_fonts/font = ExtResource("medium")
+theme_override_font_sizes/font_size = 13
+text = "SYSTEM ONLINE"
+
+[node name="Divider" type="Label" parent="Footer/Status"]
+layout_mode = 2
+mouse_filter = 2
+layout_direction = 2
+theme_override_colors/font_color = Color(0.333333, 0.349020, 0.419608, 1.000000)
+theme_override_fonts/font = ExtResource("regular")
+theme_override_font_sizes/font_size = 13
+text = "/"
+
+[node name="LocationAndTime" type="Label" parent="Footer/Status"]
+layout_mode = 2
+mouse_filter = 2
+layout_direction = 2
+theme_override_colors/font_color = Color(0.572549, 0.600000, 0.658824, 1.000000)
+theme_override_fonts/font = ExtResource("regular")
+theme_override_font_sizes/font_size = 13
+text = "NEON DISTRICT  •  04:27 AM"
+
+[node name="Assistant" type="Button" parent="Footer"]
+layout_mode = 1
+anchor_left = 0.05
+anchor_top = 0.86
+anchor_right = 0.05
+anchor_bottom = 0.86
+offset_left = 0
+offset_top = 0
+offset_right = 310
+offset_bottom = 50
+custom_minimum_size = Vector2(360, 58)
+theme_override_colors/font_color = Color(0.956863, 0.964706, 0.980392, 1.000000)
+theme_override_fonts/font = ExtResource("medium")
+theme_override_font_sizes/font_size = 20
+theme_override_styles/normal = SubResource("button")
+text = "◉   FUSION AI"
+tooltip_text = "Open AI Racing Assistant"
+script = ExtResource("assistant")
+
+[node name="ExitOverlay" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+grow_vertical = 2
+visible = false
+color = Color(0.015, 0.015, 0.04, 0.76)
+
+[node name="Dialog" parent="ExitOverlay" instance=ExtResource("dialog")]
+layout_mode = 1
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = 0
+offset_top = 0
+offset_right = 0
+offset_bottom = 0
+
+[connection signal="item_selected" from="Menu/Navigation" to="." method="_on_menu_selected"]
+[connection signal="pressed" from="Footer/Assistant" to="." method="_open_assistant"]
+[connection signal="cancelled" from="ExitOverlay/Dialog" to="." method="_cancel_exit"]
+[connection signal="confirmed" from="ExitOverlay/Dialog" to="." method="_confirm_exit"]

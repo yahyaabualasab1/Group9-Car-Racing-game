@@ -1,15 +1,332 @@
-[gd_scene load_steps=3 format=3]
+[gd_scene format=3]
 
-[ext_resource type="Script" path="res://scripts/demos/asset_workbench.gd" id="1"]
-[ext_resource type="Theme" path="res://themes/race_fusion_theme.tres" id="2"]
+[ext_resource type="Theme" path="res://themes/race_fusion_theme.tres" id="theme"]
+[ext_resource type="Script" path="res://scripts/demos/asset_workbench.gd" id="root"]
+[ext_resource type="PackedScene" path="res://scenes/ui/components/screen_chrome.tscn" id="chrome"]
+[ext_resource type="PackedScene" path="res://scenes/ui/components/player_status_indicator.tscn" id="status"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/racing_road/atlas.png" id="atlas"]
+[ext_resource type="FontFile" path="res://assets/fonts/Rajdhani-Bold.ttf" id="bold"]
+[ext_resource type="FontFile" path="res://assets/fonts/Rajdhani-SemiBold.ttf" id="medium"]
+[ext_resource type="Script" path="res://scripts/components/primary_button.gd" id="primary"]
+[ext_resource type="Script" path="res://scripts/components/secondary_button.gd" id="secondary"]
+[ext_resource type="PackedScene" path="res://scenes/ui/components/player_profile_card.tscn" id="profile"]
+
+[sub_resource type="StyleBoxFlat" id="AtlasPanel_surface"]
+bg_color = Color(0.062745, 0.094118, 0.152941, 0.956863)
+border_color = Color(0.274510, 0.388235, 0.482353, 1.000000)
+border_width_left = 1
+content_margin_left = 0
+border_width_right = 1
+content_margin_right = 0
+border_width_top = 1
+content_margin_top = 0
+border_width_bottom = 1
+content_margin_bottom = 0
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_left = 5
+corner_radius_bottom_right = 5
+
+[sub_resource type="StyleBoxFlat" id="DataPanel_surface"]
+bg_color = Color(0.062745, 0.094118, 0.152941, 0.956863)
+border_color = Color(0.274510, 0.388235, 0.482353, 1.000000)
+border_width_left = 1
+content_margin_left = 0
+border_width_right = 1
+content_margin_right = 0
+border_width_top = 1
+content_margin_top = 0
+border_width_bottom = 1
+content_margin_bottom = 0
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_left = 5
+corner_radius_bottom_right = 5
+
+[sub_resource type="StyleBoxFlat" id="selected_atlas_cell"]
+bg_color = Color(0.901961, 0.960784, 0.101961, 0.101961)
+border_color = Color(0.960784, 0.960784, 0.000000, 1.000000)
+border_width_left = 3
+content_margin_left = 0
+border_width_right = 3
+content_margin_right = 0
+border_width_top = 3
+content_margin_top = 0
+border_width_bottom = 3
+content_margin_bottom = 0
+corner_radius_top_left = 0
+corner_radius_top_right = 0
+corner_radius_bottom_left = 0
+corner_radius_bottom_right = 0
+
+[sub_resource type="StyleBoxFlat" id="primary_face"]
+bg_color = Color(0.960784, 0.960784, 0.000000, 1.000000)
+border_color = Color(0.960784, 0.960784, 0.000000, 1.000000)
+border_width_left = 1
+content_margin_left = 0
+border_width_right = 1
+content_margin_right = 0
+border_width_top = 1
+content_margin_top = 0
+border_width_bottom = 1
+content_margin_bottom = 0
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_left = 8
+corner_radius_bottom_right = 8
+
+[sub_resource type="StyleBoxFlat" id="secondary_face"]
+bg_color = Color(0.078431, 0.098039, 0.137255, 1.000000)
+border_color = Color(0.266667, 0.317647, 0.423529, 1.000000)
+border_width_left = 1
+content_margin_left = 0
+border_width_right = 1
+content_margin_right = 0
+border_width_top = 1
+content_margin_top = 0
+border_width_bottom = 1
+content_margin_bottom = 0
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_left = 8
+corner_radius_bottom_right = 8
 
 [node name="AssetWorkbench" type="Control"]
-layout_direction = 2
+layout_mode = 3
 anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
+anchor_right = 1
+anchor_bottom = 1
 grow_horizontal = 2
 grow_vertical = 2
-theme = ExtResource("2")
-script = ExtResource("1")
+layout_direction = 2
+theme = ExtResource("theme")
+script = ExtResource("root")
 
+[node name="Chrome" parent="." instance=ExtResource("chrome")]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Title" parent="Chrome" index="4"]
+text = "ASSET WORKBENCH"
+
+[node name="Subtitle" parent="Chrome" index="5"]
+text = "TILESET RESOURCES AND REUSABLE UI"
+
+[node name="AtlasPanel" type="Panel" parent="."]
+layout_mode = 0
+offset_left = 76
+offset_top = 207
+offset_right = 995
+offset_bottom = 965
+mouse_filter = 2
+theme_override_styles/panel = SubResource("AtlasPanel_surface")
+
+[node name="DataPanel" type="Panel" parent="."]
+layout_mode = 0
+offset_left = 1015
+offset_top = 207
+offset_right = 1845
+offset_bottom = 965
+mouse_filter = 2
+theme_override_styles/panel = SubResource("DataPanel_surface")
+
+[node name="TileSetChoice" type="OptionButton" parent="."]
+layout_mode = 0
+offset_left = 111
+offset_top = 232
+offset_right = 959
+offset_bottom = 284
+item_count = 4
+selected = 0
+popup/item_0/id = 0
+popup/item_0/text = "RACING ROAD"
+popup/item_1/id = 1
+popup/item_1/text = "NEON DISTRICT"
+popup/item_2/id = 2
+popup/item_2/text = "PORT AFTER DARK"
+popup/item_3/id = 3
+popup/item_3/text = "MIDNIGHT RIDGE"
+
+[node name="Atlas" type="TextureRect" parent="."]
+layout_mode = 0
+offset_left = 150
+offset_top = 307
+offset_right = 918
+offset_bottom = 883
+mouse_filter = 0
+expand_mode = 1
+stretch_mode = 0
+texture = ExtResource("atlas")
+texture_filter = 1
+
+[node name="Selection" type="Panel" parent="Atlas"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 96
+offset_bottom = 96
+mouse_filter = 2
+theme_override_styles/panel = SubResource("selected_atlas_cell")
+
+[node name="AtlasHint" type="Label" parent="."]
+layout_mode = 0
+offset_left = 150
+offset_top = 897
+offset_right = 918
+offset_bottom = 938
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.000000, 0.898039, 1.000000, 1.000000)
+theme_override_fonts/font = ExtResource("bold")
+theme_override_font_sizes/font_size = 20
+text = "SELECT AN ATLAS CELL TO INSPECT ITS TILE DATA"
+
+[node name="TerrainTitle" type="Label" parent="."]
+layout_mode = 0
+offset_left = 1052
+offset_top = 237
+offset_right = 1792
+offset_bottom = 277
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.956863, 0.964706, 0.980392, 1.000000)
+theme_override_fonts/font = ExtResource("bold")
+theme_override_font_sizes/font_size = 28
+text = "TERRAIN SETS  /  MATCH SIDES"
+
+[node name="Terrain" type="Label" parent="."]
+layout_mode = 0
+offset_left = 1052
+offset_top = 286
+offset_right = 1792
+offset_bottom = 349
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.000000, 0.898039, 1.000000, 1.000000)
+theme_override_fonts/font = ExtResource("bold")
+theme_override_font_sizes/font_size = 23
+text = "64 × 64 PX  /  512 × 384 ATLAS"
+
+[node name="DataTitle" type="Label" parent="."]
+layout_mode = 0
+offset_left = 1052
+offset_top = 379
+offset_right = 1792
+offset_bottom = 419
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.956863, 0.964706, 0.980392, 1.000000)
+theme_override_fonts/font = ExtResource("bold")
+theme_override_font_sizes/font_size = 28
+text = "CUSTOM DATA LAYERS"
+
+[node name="Details" type="VBoxContainer" parent="."]
+layout_mode = 0
+offset_left = 1052
+offset_top = 433
+offset_right = 1792
+offset_bottom = 723
+theme_override_constants/separation = 1
+
+[node name="Cell" type="Label" parent="Details"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.000000, 0.898039, 1.000000, 1.000000)
+theme_override_fonts/font = ExtResource("bold")
+theme_override_font_sizes/font_size = 20
+text = "ATLAS CELL (0, 0)"
+
+[node name="surface_type" type="Label" parent="Details"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.956863, 0.964706, 0.980392, 1.000000)
+theme_override_fonts/font = ExtResource("bold")
+theme_override_font_sizes/font_size = 19
+text = "surface_type   /   —"
+
+[node name="is_drivable" type="Label" parent="Details"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.956863, 0.964706, 0.980392, 1.000000)
+theme_override_fonts/font = ExtResource("bold")
+theme_override_font_sizes/font_size = 19
+text = "is_drivable   /   —"
+
+[node name="traction_multiplier" type="Label" parent="Details"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.956863, 0.964706, 0.980392, 1.000000)
+theme_override_fonts/font = ExtResource("bold")
+theme_override_font_sizes/font_size = 19
+text = "traction_multiplier   /   —"
+
+[node name="speed_multiplier" type="Label" parent="Details"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.956863, 0.964706, 0.980392, 1.000000)
+theme_override_fonts/font = ExtResource("bold")
+theme_override_font_sizes/font_size = 19
+text = "speed_multiplier   /   —"
+
+[node name="is_hazard" type="Label" parent="Details"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.956863, 0.964706, 0.980392, 1.000000)
+theme_override_fonts/font = ExtResource("bold")
+theme_override_font_sizes/font_size = 19
+text = "is_hazard   /   —"
+
+[node name="is_track_boundary" type="Label" parent="Details"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.956863, 0.964706, 0.980392, 1.000000)
+theme_override_fonts/font = ExtResource("bold")
+theme_override_font_sizes/font_size = 19
+text = "is_track_boundary   /   —"
+
+[node name="Asphalt" type="Button" parent="."]
+layout_mode = 0
+offset_left = 1052
+offset_top = 753
+offset_right = 1399
+offset_bottom = 805
+theme_override_fonts/font = ExtResource("medium")
+theme_override_font_sizes/font_size = 20
+theme_override_colors/font_color = Color(0.035294, 0.043137, 0.070588, 1.000000)
+theme_override_styles/normal = SubResource("primary_face")
+text = "ASPHALT SAMPLE"
+script = ExtResource("primary")
+default_minimum_size = Vector2(0, 0)
+
+[node name="Boundary" type="Button" parent="."]
+layout_mode = 0
+offset_left = 1420
+offset_top = 753
+offset_right = 1792
+offset_bottom = 805
+theme_override_fonts/font = ExtResource("medium")
+theme_override_font_sizes/font_size = 20
+theme_override_colors/font_color = Color(0.956863, 0.964706, 0.980392, 1.000000)
+theme_override_styles/normal = SubResource("secondary_face")
+text = "BOUNDARY SAMPLE"
+script = ExtResource("secondary")
+default_minimum_size = Vector2(0, 0)
+
+[node name="ProfileSample" parent="." instance=ExtResource("profile")]
+layout_mode = 0
+offset_left = 1052
+offset_top = 832
+offset_right = 1417
+offset_bottom = 926
+
+[node name="StatusSample" parent="." instance=ExtResource("status")]
+layout_mode = 0
+offset_left = 1437
+offset_top = 848
+offset_right = 1792
+offset_bottom = 910
+
+[connection signal="gui_input" from="Atlas" to="." method="_pick"]
+[connection signal="item_selected" from="TileSetChoice" to="." method="_show_atlas"]
+
+[editable path="Chrome"]

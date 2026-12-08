@@ -1,11 +1,858 @@
-[gd_scene load_steps=3 format=3]
-[ext_resource type="Script" path="res://scripts/screens/race_results.gd" id="1"]
-[ext_resource type="Theme" path="res://themes/race_fusion_theme.tres" id="2"]
+[gd_scene format=3]
+
+[ext_resource type="Theme" path="res://themes/race_fusion_theme.tres" id="theme"]
+[ext_resource type="Script" path="res://scripts/screens/race_results.gd" id="root"]
+[ext_resource type="Texture2D" path="res://assets/tracks/neon_district.png" id="track"]
+[ext_resource type="PackedScene" path="res://scenes/ui/components/leaderboard.tscn" id="leaderboard"]
+[ext_resource type="FontFile" path="res://assets/fonts/Rajdhani-Bold.ttf" id="bold"]
+[ext_resource type="Texture2D" path="res://assets/cars/final/vortex_gt.png" id="vortex"]
+[ext_resource type="FontFile" path="res://assets/fonts/Rajdhani-SemiBold.ttf" id="medium"]
+[ext_resource type="Script" path="res://scripts/components/secondary_button.gd" id="secondary"]
+[ext_resource type="Script" path="res://scripts/components/primary_button.gd" id="primary"]
+[ext_resource type="PackedScene" path="res://scenes/ui/components/race_modal.tscn" id="modal"]
+
+[sub_resource type="StyleBoxFlat" id="VehicleShowcase_surface"]
+bg_color = Color(0.062745, 0.094118, 0.152941, 0.960784)
+border_color = Color(0.298039, 0.392157, 0.501961, 1.000000)
+border_width_left = 1
+content_margin_left = 0
+border_width_right = 1
+content_margin_right = 0
+border_width_top = 1
+content_margin_top = 0
+border_width_bottom = 1
+content_margin_bottom = 0
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_left = 5
+corner_radius_bottom_right = 5
+
+[sub_resource type="Gradient" id="car_light"]
+offsets = PackedFloat32Array(0, 0.54, 1)
+colors = PackedColorArray(0.552941, 0.654902, 0.752941, 1.000000, 0.286275, 0.392157, 0.501961, 1.000000, 0.066667, 0.082353, 0.133333, 0.000000)
+
+[sub_resource type="GradientTexture2D" id="light_texture"]
+gradient = SubResource("car_light")
+fill = 1
+fill_from = Vector2(0.5, 0.56)
+fill_to = Vector2(0.98, 0.56)
+
+[sub_resource type="StyleBoxFlat" id="SoloTelemetry_surface"]
+bg_color = Color(0.062745, 0.094118, 0.152941, 0.960784)
+border_color = Color(0.298039, 0.392157, 0.501961, 1.000000)
+border_width_left = 1
+content_margin_left = 0
+border_width_right = 1
+content_margin_right = 0
+border_width_top = 1
+content_margin_top = 0
+border_width_bottom = 1
+content_margin_bottom = 0
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_left = 5
+corner_radius_bottom_right = 5
+
+[sub_resource type="StyleBoxFlat" id="RoomTelemetry_surface"]
+bg_color = Color(0.062745, 0.094118, 0.152941, 0.960784)
+border_color = Color(0.298039, 0.392157, 0.501961, 1.000000)
+border_width_left = 1
+content_margin_left = 0
+border_width_right = 1
+content_margin_right = 0
+border_width_top = 1
+content_margin_top = 0
+border_width_bottom = 1
+content_margin_bottom = 0
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_left = 5
+corner_radius_bottom_right = 5
+
+[sub_resource type="StyleBoxFlat" id="secondary_face"]
+bg_color = Color(0.078431, 0.098039, 0.137255, 1.000000)
+border_color = Color(0.266667, 0.317647, 0.423529, 1.000000)
+border_width_left = 1
+content_margin_left = 0
+border_width_right = 1
+content_margin_right = 0
+border_width_top = 1
+content_margin_top = 0
+border_width_bottom = 1
+content_margin_bottom = 0
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_left = 8
+corner_radius_bottom_right = 8
+
+[sub_resource type="StyleBoxFlat" id="primary_face"]
+bg_color = Color(0.960784, 0.960784, 0.000000, 1.000000)
+border_color = Color(0.960784, 0.960784, 0.000000, 1.000000)
+border_width_left = 1
+content_margin_left = 0
+border_width_right = 1
+content_margin_right = 0
+border_width_top = 1
+content_margin_top = 0
+border_width_bottom = 1
+content_margin_bottom = 0
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_left = 8
+corner_radius_bottom_right = 8
 
 [node name="RaceResults" type="Control"]
+layout_mode = 3
 anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-theme = ExtResource("2")
-script = ExtResource("1")
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+grow_vertical = 2
+layout_direction = 2
+theme = ExtResource("theme")
+script = ExtResource("root")
 
+[node name="Backdrop" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 6
+texture = ExtResource("track")
+
+[node name="Tint" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.035294, 0.047059, 0.098039, 0.792157)
+mouse_filter = 2
+
+[node name="Brand" type="Label" parent="."]
+layout_mode = 0
+offset_left = 78
+offset_top = 34
+offset_right = 898
+offset_bottom = 70
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.000000, 0.898039, 1.000000, 1.000000)
+theme_override_fonts/font = ExtResource("bold")
+theme_override_font_sizes/font_size = 24
+text = "RACE FUSION   ///   RESULTS"
+
+[node name="Heading" type="Label" parent="."]
+layout_mode = 0
+offset_left = 71
+offset_top = 61
+offset_right = 1741
+offset_bottom = 176
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.956863, 0.964706, 0.980392, 1.000000)
+theme_override_fonts/font = ExtResource("bold")
+theme_override_font_sizes/font_size = 88
+text = "RACE COMPLETE"
+
+[node name="TrackAndMode" type="Label" parent="."]
+layout_mode = 0
+offset_left = 78
+offset_top = 185
+offset_right = 1428
+offset_bottom = 223
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.000000, 0.898039, 1.000000, 1.000000)
+theme_override_fonts/font = ExtResource("bold")
+theme_override_font_sizes/font_size = 26
+text = "NEON DISTRICT   /   CIRCUIT RACE"
+
+[node name="VehicleShowcase" type="Panel" parent="."]
+layout_mode = 0
+offset_left = 76
+offset_top = 250
+offset_right = 1116
+offset_bottom = 813
+mouse_filter = 2
+theme_override_styles/panel = SubResource("VehicleShowcase_surface")
+
+[node name="Driver" type="Label" parent="VehicleShowcase"]
+layout_mode = 0
+offset_left = 38
+offset_top = 22
+offset_right = 968
+offset_bottom = 66
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.000000, 0.898039, 1.000000, 1.000000)
+theme_override_fonts/font = ExtResource("bold")
+theme_override_font_sizes/font_size = 34
+text = "LOADOUT  /  NIGHTDRIVER"
+
+[node name="Vehicle" type="Label" parent="VehicleShowcase"]
+layout_mode = 0
+offset_left = 40
+offset_top = 72
+offset_right = 960
+offset_bottom = 110
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.956863, 0.964706, 0.980392, 1.000000)
+theme_override_fonts/font = ExtResource("bold")
+theme_override_font_sizes/font_size = 24
+text = "VORTEX GT   /   ELECTRIC CYAN"
+
+[node name="Light" type="TextureRect" parent="VehicleShowcase"]
+layout_mode = 0
+offset_left = 25
+offset_top = 125
+offset_right = 1015
+offset_bottom = 529
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 0
+texture = SubResource("light_texture")
+
+[node name="Artwork" type="TextureRect" parent="VehicleShowcase"]
+layout_mode = 0
+offset_left = 38
+offset_top = 115
+offset_right = 998
+offset_bottom = 549
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+texture = ExtResource("vortex")
+
+[node name="Leaderboard" parent="." instance=ExtResource("leaderboard")]
+layout_mode = 0
+offset_left = 1140
+offset_top = 250
+offset_right = 1844
+offset_bottom = 562
+visible = false
+
+[node name="SoloTelemetry" type="Panel" parent="."]
+layout_mode = 0
+offset_left = 1140
+offset_top = 250
+offset_right = 1844
+offset_bottom = 813
+mouse_filter = 2
+theme_override_styles/panel = SubResource("SoloTelemetry_surface")
+
+[node name="Title" type="Label" parent="SoloTelemetry"]
+layout_mode = 0
+offset_left = 28
+offset_top = 30
+offset_right = 658
+offset_bottom = 74
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.000000, 0.898039, 1.000000, 1.000000)
+theme_override_fonts/font = ExtResource("bold")
+theme_override_font_sizes/font_size = 32
+text = "RACE TELEMETRY"
+
+[node name="Metrics" type="Control" parent="SoloTelemetry"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Metric1" type="Control" parent="SoloTelemetry/Metrics"]
+layout_mode = 0
+offset_left = 25
+offset_top = 102
+offset_right = 335
+offset_bottom = 186
+mouse_filter = 2
+
+[node name="Caption" type="Label" parent="SoloTelemetry/Metrics/Metric1"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 310
+offset_bottom = 29
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.654902, 0.788235, 0.913725, 1.000000)
+theme_override_fonts/font = ExtResource("bold")
+theme_override_font_sizes/font_size = 23
+text = "FINAL TIME"
+
+[node name="Value" type="Label" parent="SoloTelemetry/Metrics/Metric1"]
+layout_mode = 0
+offset_left = 0
+offset_top = 29
+offset_right = 310
+offset_bottom = 84
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.956863, 0.964706, 0.980392, 1.000000)
+theme_override_fonts/font = ExtResource("bold")
+theme_override_font_sizes/font_size = 48
+text = "00:42.00"
+
+[node name="Metric2" type="Control" parent="SoloTelemetry/Metrics"]
+layout_mode = 0
+offset_left = 368
+offset_top = 102
+offset_right = 678
+offset_bottom = 186
+mouse_filter = 2
+
+[node name="Caption" type="Label" parent="SoloTelemetry/Metrics/Metric2"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 310
+offset_bottom = 29
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.654902, 0.788235, 0.913725, 1.000000)
+theme_override_fonts/font = ExtResource("bold")
+theme_override_font_sizes/font_size = 23
+text = "LAPS COMPLETED"
+
+[node name="Value" type="Label" parent="SoloTelemetry/Metrics/Metric2"]
+layout_mode = 0
+offset_left = 0
+offset_top = 29
+offset_right = 310
+offset_bottom = 84
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.956863, 0.964706, 0.980392, 1.000000)
+theme_override_fonts/font = ExtResource("bold")
+theme_override_font_sizes/font_size = 48
+text = "3 / 3"
+
+[node name="Metric3" type="Control" parent="SoloTelemetry/Metrics"]
+layout_mode = 0
+offset_left = 25
+offset_top = 237
+offset_right = 335
+offset_bottom = 321
+mouse_filter = 2
+
+[node name="Caption" type="Label" parent="SoloTelemetry/Metrics/Metric3"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 310
+offset_bottom = 29
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.654902, 0.788235, 0.913725, 1.000000)
+theme_override_fonts/font = ExtResource("bold")
+theme_override_font_sizes/font_size = 23
+text = "BEST LAP"
+
+[node name="Value" type="Label" parent="SoloTelemetry/Metrics/Metric3"]
+layout_mode = 0
+offset_left = 0
+offset_top = 29
+offset_right = 310
+offset_bottom = 84
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.956863, 0.964706, 0.980392, 1.000000)
+theme_override_fonts/font = ExtResource("bold")
+theme_override_font_sizes/font_size = 48
+text = "00:14.00"
+
+[node name="Metric4" type="Control" parent="SoloTelemetry/Metrics"]
+layout_mode = 0
+offset_left = 368
+offset_top = 237
+offset_right = 678
+offset_bottom = 321
+mouse_filter = 2
+
+[node name="Caption" type="Label" parent="SoloTelemetry/Metrics/Metric4"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 310
+offset_bottom = 29
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.654902, 0.788235, 0.913725, 1.000000)
+theme_override_fonts/font = ExtResource("bold")
+theme_override_font_sizes/font_size = 23
+text = "TOP SPEED · YOU"
+
+[node name="Value" type="Label" parent="SoloTelemetry/Metrics/Metric4"]
+layout_mode = 0
+offset_left = 0
+offset_top = 29
+offset_right = 310
+offset_bottom = 84
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.956863, 0.964706, 0.980392, 1.000000)
+theme_override_fonts/font = ExtResource("bold")
+theme_override_font_sizes/font_size = 48
+text = "278 KM/H"
+
+[node name="Metric5" type="Control" parent="SoloTelemetry/Metrics"]
+layout_mode = 0
+offset_left = 25
+offset_top = 372
+offset_right = 335
+offset_bottom = 456
+mouse_filter = 2
+
+[node name="Caption" type="Label" parent="SoloTelemetry/Metrics/Metric5"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 310
+offset_bottom = 29
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.654902, 0.788235, 0.913725, 1.000000)
+theme_override_fonts/font = ExtResource("bold")
+theme_override_font_sizes/font_size = 23
+text = "RUN STATUS"
+
+[node name="Value" type="Label" parent="SoloTelemetry/Metrics/Metric5"]
+layout_mode = 0
+offset_left = 0
+offset_top = 29
+offset_right = 310
+offset_bottom = 84
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.956863, 0.964706, 0.980392, 1.000000)
+theme_override_fonts/font = ExtResource("bold")
+theme_override_font_sizes/font_size = 48
+text = "FINISHED"
+
+[node name="Metric6" type="Control" parent="SoloTelemetry/Metrics"]
+layout_mode = 0
+offset_left = 368
+offset_top = 372
+offset_right = 678
+offset_bottom = 456
+mouse_filter = 2
+visible = false
+
+[node name="Caption" type="Label" parent="SoloTelemetry/Metrics/Metric6"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 310
+offset_bottom = 29
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.654902, 0.788235, 0.913725, 1.000000)
+theme_override_fonts/font = ExtResource("bold")
+theme_override_font_sizes/font_size = 23
+text = "RACE METRIC"
+
+[node name="Value" type="Label" parent="SoloTelemetry/Metrics/Metric6"]
+layout_mode = 0
+offset_left = 0
+offset_top = 29
+offset_right = 310
+offset_bottom = 84
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.956863, 0.964706, 0.980392, 1.000000)
+theme_override_fonts/font = ExtResource("bold")
+theme_override_font_sizes/font_size = 48
+text = "—"
+
+[node name="RoomTelemetry" type="Panel" parent="."]
+layout_mode = 0
+offset_left = 1140
+offset_top = 568
+offset_right = 1844
+offset_bottom = 813
+mouse_filter = 2
+theme_override_styles/panel = SubResource("RoomTelemetry_surface")
+visible = false
+
+[node name="Metrics" type="Control" parent="RoomTelemetry"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Metric1" type="Control" parent="RoomTelemetry/Metrics"]
+layout_mode = 0
+offset_left = 25
+offset_top = 10
+offset_right = 335
+offset_bottom = 78
+mouse_filter = 2
+
+[node name="Caption" type="Label" parent="RoomTelemetry/Metrics/Metric1"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 310
+offset_bottom = 29
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.654902, 0.788235, 0.913725, 1.000000)
+theme_override_fonts/font = ExtResource("bold")
+theme_override_font_sizes/font_size = 21
+text = "FINAL TIME"
+
+[node name="Value" type="Label" parent="RoomTelemetry/Metrics/Metric1"]
+layout_mode = 0
+offset_left = 0
+offset_top = 29
+offset_right = 310
+offset_bottom = 68
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.956863, 0.964706, 0.980392, 1.000000)
+theme_override_fonts/font = ExtResource("bold")
+theme_override_font_sizes/font_size = 32
+text = "00:42.00"
+
+[node name="Metric2" type="Control" parent="RoomTelemetry/Metrics"]
+layout_mode = 0
+offset_left = 368
+offset_top = 10
+offset_right = 678
+offset_bottom = 78
+mouse_filter = 2
+
+[node name="Caption" type="Label" parent="RoomTelemetry/Metrics/Metric2"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 310
+offset_bottom = 29
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.654902, 0.788235, 0.913725, 1.000000)
+theme_override_fonts/font = ExtResource("bold")
+theme_override_font_sizes/font_size = 21
+text = "LAPS COMPLETED"
+
+[node name="Value" type="Label" parent="RoomTelemetry/Metrics/Metric2"]
+layout_mode = 0
+offset_left = 0
+offset_top = 29
+offset_right = 310
+offset_bottom = 68
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.956863, 0.964706, 0.980392, 1.000000)
+theme_override_fonts/font = ExtResource("bold")
+theme_override_font_sizes/font_size = 32
+text = "3 / 3"
+
+[node name="Metric3" type="Control" parent="RoomTelemetry/Metrics"]
+layout_mode = 0
+offset_left = 25
+offset_top = 86
+offset_right = 335
+offset_bottom = 154
+mouse_filter = 2
+
+[node name="Caption" type="Label" parent="RoomTelemetry/Metrics/Metric3"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 310
+offset_bottom = 29
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.654902, 0.788235, 0.913725, 1.000000)
+theme_override_fonts/font = ExtResource("bold")
+theme_override_font_sizes/font_size = 21
+text = "BEST LAP"
+
+[node name="Value" type="Label" parent="RoomTelemetry/Metrics/Metric3"]
+layout_mode = 0
+offset_left = 0
+offset_top = 29
+offset_right = 310
+offset_bottom = 68
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.956863, 0.964706, 0.980392, 1.000000)
+theme_override_fonts/font = ExtResource("bold")
+theme_override_font_sizes/font_size = 32
+text = "00:14.00"
+
+[node name="Metric4" type="Control" parent="RoomTelemetry/Metrics"]
+layout_mode = 0
+offset_left = 368
+offset_top = 86
+offset_right = 678
+offset_bottom = 154
+mouse_filter = 2
+
+[node name="Caption" type="Label" parent="RoomTelemetry/Metrics/Metric4"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 310
+offset_bottom = 29
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.654902, 0.788235, 0.913725, 1.000000)
+theme_override_fonts/font = ExtResource("bold")
+theme_override_font_sizes/font_size = 21
+text = "TOP SPEED · YOU"
+
+[node name="Value" type="Label" parent="RoomTelemetry/Metrics/Metric4"]
+layout_mode = 0
+offset_left = 0
+offset_top = 29
+offset_right = 310
+offset_bottom = 68
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.956863, 0.964706, 0.980392, 1.000000)
+theme_override_fonts/font = ExtResource("bold")
+theme_override_font_sizes/font_size = 32
+text = "278 KM/H"
+
+[node name="Metric5" type="Control" parent="RoomTelemetry/Metrics"]
+layout_mode = 0
+offset_left = 25
+offset_top = 162
+offset_right = 335
+offset_bottom = 230
+mouse_filter = 2
+
+[node name="Caption" type="Label" parent="RoomTelemetry/Metrics/Metric5"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 310
+offset_bottom = 29
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.654902, 0.788235, 0.913725, 1.000000)
+theme_override_fonts/font = ExtResource("bold")
+theme_override_font_sizes/font_size = 21
+text = "RUN STATUS"
+
+[node name="Value" type="Label" parent="RoomTelemetry/Metrics/Metric5"]
+layout_mode = 0
+offset_left = 0
+offset_top = 29
+offset_right = 310
+offset_bottom = 68
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.956863, 0.964706, 0.980392, 1.000000)
+theme_override_fonts/font = ExtResource("bold")
+theme_override_font_sizes/font_size = 32
+text = "FINISHED"
+
+[node name="Metric6" type="Control" parent="RoomTelemetry/Metrics"]
+layout_mode = 0
+offset_left = 368
+offset_top = 162
+offset_right = 678
+offset_bottom = 230
+mouse_filter = 2
+visible = false
+
+[node name="Caption" type="Label" parent="RoomTelemetry/Metrics/Metric6"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 310
+offset_bottom = 29
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.654902, 0.788235, 0.913725, 1.000000)
+theme_override_fonts/font = ExtResource("bold")
+theme_override_font_sizes/font_size = 21
+text = "RACE METRIC"
+
+[node name="Value" type="Label" parent="RoomTelemetry/Metrics/Metric6"]
+layout_mode = 0
+offset_left = 0
+offset_top = 29
+offset_right = 310
+offset_bottom = 68
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.956863, 0.964706, 0.980392, 1.000000)
+theme_override_fonts/font = ExtResource("bold")
+theme_override_font_sizes/font_size = 32
+text = "—"
+
+[node name="Actions" type="Control" parent="."]
+layout_mode = 0
+offset_left = 76
+offset_top = 837
+offset_right = 1844
+offset_bottom = 1032
+mouse_filter = 2
+
+[node name="MainMenu" type="Button" parent="Actions"]
+layout_mode = 0
+offset_left = 1352
+offset_top = 107
+offset_right = 1768
+offset_bottom = 165
+theme_override_fonts/font = ExtResource("medium")
+theme_override_font_sizes/font_size = 20
+theme_override_colors/font_color = Color(0.956863, 0.964706, 0.980392, 1.000000)
+theme_override_styles/normal = SubResource("secondary_face")
+text = "RETURN TO MAIN MENU"
+script = ExtResource("secondary")
+default_minimum_size = Vector2(0, 0)
+
+[node name="Solo" type="Control" parent="Actions"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="RaceAgain" type="Button" parent="Actions/Solo"]
+layout_mode = 0
+offset_left = 0
+offset_top = 107
+offset_right = 374
+offset_bottom = 165
+theme_override_fonts/font = ExtResource("medium")
+theme_override_font_sizes/font_size = 20
+theme_override_colors/font_color = Color(0.035294, 0.043137, 0.070588, 1.000000)
+theme_override_styles/normal = SubResource("primary_face")
+text = "RACE AGAIN"
+script = ExtResource("primary")
+default_minimum_size = Vector2(0, 0)
+
+[node name="RaceSettings" type="Button" parent="Actions/Solo"]
+layout_mode = 0
+offset_left = 396
+offset_top = 107
+offset_right = 802
+offset_bottom = 165
+theme_override_fonts/font = ExtResource("medium")
+theme_override_font_sizes/font_size = 20
+theme_override_colors/font_color = Color(0.956863, 0.964706, 0.980392, 1.000000)
+theme_override_styles/normal = SubResource("secondary_face")
+text = "CHANGE RACE SETTINGS"
+script = ExtResource("secondary")
+default_minimum_size = Vector2(0, 0)
+
+[node name="Room" type="Control" parent="Actions"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+visible = false
+
+[node name="Lobby" type="Button" parent="Actions/Room"]
+layout_mode = 0
+offset_left = 964
+offset_top = 107
+offset_right = 1329
+offset_bottom = 165
+theme_override_fonts/font = ExtResource("medium")
+theme_override_font_sizes/font_size = 20
+theme_override_colors/font_color = Color(0.956863, 0.964706, 0.980392, 1.000000)
+theme_override_styles/normal = SubResource("secondary_face")
+text = "BACK TO LOBBY"
+script = ExtResource("secondary")
+default_minimum_size = Vector2(0, 0)
+
+[node name="RematchStatus" type="Label" parent="Actions/Room"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 1260
+offset_bottom = 48
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.000000, 0.898039, 1.000000, 1.000000)
+theme_override_fonts/font = ExtResource("bold")
+theme_override_font_sizes/font_size = 25
+text = "REQUEST A REMATCH"
+
+[node name="Rematch" type="Button" parent="Actions/Room"]
+layout_mode = 0
+offset_left = 0
+offset_top = 107
+offset_right = 310
+offset_bottom = 165
+theme_override_fonts/font = ExtResource("medium")
+theme_override_font_sizes/font_size = 20
+theme_override_colors/font_color = Color(0.035294, 0.043137, 0.070588, 1.000000)
+theme_override_styles/normal = SubResource("primary_face")
+text = "REQUEST REMATCH"
+script = ExtResource("primary")
+default_minimum_size = Vector2(0, 0)
+
+[node name="Launch" type="Button" parent="Actions/Room"]
+layout_mode = 0
+offset_left = 330
+offset_top = 107
+offset_right = 623
+offset_bottom = 165
+theme_override_fonts/font = ExtResource("medium")
+theme_override_font_sizes/font_size = 20
+theme_override_colors/font_color = Color(0.035294, 0.043137, 0.070588, 1.000000)
+theme_override_styles/normal = SubResource("primary_face")
+text = "START REMATCH"
+script = ExtResource("primary")
+default_minimum_size = Vector2(0, 0)
+visible = false
+
+[node name="Decline" type="Button" parent="Actions/Room"]
+layout_mode = 0
+offset_left = 330
+offset_top = 107
+offset_right = 565
+offset_bottom = 165
+theme_override_fonts/font = ExtResource("medium")
+theme_override_font_sizes/font_size = 20
+theme_override_colors/font_color = Color(0.956863, 0.964706, 0.980392, 1.000000)
+theme_override_styles/normal = SubResource("secondary_face")
+text = "DECLINE"
+script = ExtResource("secondary")
+default_minimum_size = Vector2(0, 0)
+visible = false
+
+[node name="DevAccept" type="Button" parent="Actions/Room"]
+layout_mode = 0
+offset_left = 1170
+offset_top = 0
+offset_right = 1354
+offset_bottom = 43
+theme_override_fonts/font = ExtResource("medium")
+theme_override_font_sizes/font_size = 20
+theme_override_colors/font_color = Color(0.956863, 0.964706, 0.980392, 1.000000)
+theme_override_styles/normal = SubResource("secondary_face")
+text = "DEV · ACCEPT"
+script = ExtResource("secondary")
+default_minimum_size = Vector2(0, 0)
+visible = false
+
+[node name="DevDecline" type="Button" parent="Actions/Room"]
+layout_mode = 0
+offset_left = 1364
+offset_top = 0
+offset_right = 1559
+offset_bottom = 43
+theme_override_fonts/font = ExtResource("medium")
+theme_override_font_sizes/font_size = 20
+theme_override_colors/font_color = Color(0.956863, 0.964706, 0.980392, 1.000000)
+theme_override_styles/normal = SubResource("secondary_face")
+text = "DEV · DECLINE"
+script = ExtResource("secondary")
+default_minimum_size = Vector2(0, 0)
+visible = false
+
+[node name="Confirmation" parent="." instance=ExtResource("modal")]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+grow_vertical = 2
+
+[connection signal="pressed" from="Actions/MainMenu" to="." method="_return_to_menu"]
+[connection signal="pressed" from="Actions/Solo/RaceAgain" to="." method="_race_again"]
+[connection signal="pressed" from="Actions/Solo/RaceSettings" to="." method="_change_settings"]
+[connection signal="pressed" from="Actions/Room/Lobby" to="." method="_return_to_lobby"]
+[connection signal="pressed" from="Actions/Room/Rematch" to="." method="_toggle_rematch"]
+[connection signal="pressed" from="Actions/Room/Launch" to="." method="_start_rematch"]
+[connection signal="pressed" from="Actions/Room/Decline" to="." method="_decline_rematch"]
+
+[editable path="Leaderboard"]
+[editable path="Confirmation"]

@@ -1,0 +1,19 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/race/race_gate.gd" id="gate"]
+
+[sub_resource type="RectangleShape2D" id="crossing"]
+size = Vector2(16, 108)
+resource_local_to_scene = true
+
+[node name="RaceGate" type="Area2D"]
+collision_layer = 0
+collision_mask = 1
+monitoring = false
+monitorable = false
+script = ExtResource("gate")
+
+[node name="Crossing" type="CollisionShape2D" parent="."]
+shape = SubResource("crossing")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

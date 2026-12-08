@@ -1,0 +1,14 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/race/vehicles/race_car.tscn" id="base"]
+[ext_resource type="Texture2D" path="res://assets/race_cars/inferno_rs.png" id="art"]
+[ext_resource type="Resource" path="res://resources/paints/red.tres" id="paint"]
+
+[node name="InfernoRs" instance=ExtResource("base")]
+vehicle_id = "inferno_rs"
+editor_paint = ExtResource("paint")
+
+[node name="Body" parent="." index="0"]
+texture = ExtResource("art")
+region_rect = Rect2(33, 45, 1201, 1209)
+scale = Vector2(0.07692307692307693, 0.07692307692307693)

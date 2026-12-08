@@ -2,7 +2,6 @@ extends Control
 signal back_requested
 
 const UI := preload("res://scripts/components/phase8_ui.gd")
-const WIDGETS := preload("res://scripts/components/settings_widgets.gd")
 const CATEGORIES := ["AUDIO","GRAPHICS","DISPLAY","CONTROLS","LANGUAGE"]
 const NOTES := {
 	"AUDIO": "Preview level changes with two local test sounds.",
@@ -20,131 +19,160 @@ const HELP := {
 }
 const ACTION_NAMES := ["ACCELERATE","BRAKE / REVERSE","STEER LEFT","STEER RIGHT","NITRO","DRIFT / HANDBRAKE","PAUSE"]
 
-var content: Control
-var root: Control
-var modal: ColorRect
 var draft: Dictionary
 var category := "AUDIO"
-var status: Label
-var apply_button: Button
-var cancel_button: Button
 var listening := ""
 var display_snapshot: Dictionary = {}
 var display_epoch := 0
 var display_timeout_seconds := 12
-var display_counter: Label
 var rtl := false
 var race_mode := ""
-var player := AudioStreamPlayer.new()
 var binding_buttons: Dictionary = {}
+var fields: Dictionary = {}
+var option_titles: Dictionary = {}
+var original_fonts: Dictionary = {}
+
+@onready var root: Control = $Content
+@onready var content: Control = $Content/Preferences
+@onready var modal: ColorRect = $Confirmation
+@onready var status: Label = $Content/SaveStatus
+@onready var apply_button: Button = $Content/Apply
+@onready var cancel_button: Button = $Content/Cancel
+@onready var display_counter: Label = $DisplayCountdown
+@onready var player: AudioStreamPlayer = $TestAudio
 
 func _ready() -> void:
 	draft = GameSettings.saved.duplicate(true)
-	add_child(player)
-	_build()
-
-func _build() -> void:
-	if is_instance_valid(root):
-		remove_child(root)
-		root.queue_free()
-	rtl = GameSettings.saved.language == "ar"
-	layout_direction = LAYOUT_DIRECTION_LTR
-	root = Control.new()
-	add_child(root)
-	root.set_anchors_and_offsets_preset(PRESET_FULL_RECT)
-	UI.chrome(root, _t("SETTINGS"), _t("RACE CONTINUES IN MULTIPLAYER" if race_mode == "multiplayer" else ("RACE PAUSED" if race_mode == "solo" else "PLAYER PREFERENCES")), _back, rtl)
-	var side := UI.panel(root, Rect2(76, 211, 386, 686))
-	for index in range(CATEGORIES.size()):
-		var name: String = CATEGORIES[index]
-		var button := UI.button(side, _t(name), Rect2(23, 24 + index * 79, 340, 61), _select.bind(name), name == category, rtl)
-		if name == category:
-			button.grab_focus()
-	var tip: Array = HELP[category]
-	UI.caption(side, _t(tip[0]), 22, Rect2(24, 465, 338, 40), UI.DESIGN.CYAN, rtl)
-	UI.caption(side, _t(tip[1]), 20, Rect2(24, 513, 338, 123), Color("#bacde3"), rtl, true)
-	content = UI.panel(root, Rect2(487, 211, 1357, 686))
-	_populate()
-	status = UI.caption(root, "", 20, Rect2(76, 927, 420, 49), UI.DESIGN.CYAN, rtl)
-	UI.button(root, _t("RESET TO DEFAULTS"), Rect2(524, 934, 340, 56), _reset_prompt, false, rtl)
-	cancel_button = UI.button(root, _t("CANCEL CHANGES"), Rect2(881, 934, 340, 56), _discard, false, rtl)
-	apply_button = UI.button(root, _t("APPLY SETTINGS"), Rect2(1440, 925, 404, 65), apply, true, rtl)
-	modal = preload("res://scripts/components/race_modal.gd").new()
-	modal.localize = true
-	add_child(modal)
-	display_counter = UI.caption(modal, "", 24, Rect2(760, 690, 400, 45), UI.DESIGN.PRIMARY, rtl)
-	display_counter.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	$Content/Chrome/Back.pressed.connect(_back)
+	$Content/Preferences/Audio/TestMusic.pressed.connect(_sample.bind("Music"))
+	$Content/Preferences/Audio/TestSfx.pressed.connect(_sample.bind("SFX"))
 	modal.dialog.cancelled.connect(_revert_display)
-	_dirty()
+	for name: String in CATEGORIES:
+		$Content/Categories.get_node(name.capitalize()).pressed.connect(_select.bind(name))
+		var page := content.get_node(name.capitalize())
+		for row: Control in page.get_children():
+			if row.has_meta("setting_key"):
+				_bind_row(row, name == "CONTROLS")
+	for layer: Control in [$Content/Chrome/Back, $Content/Chrome/Title, $Content/Chrome/Subtitle,
+			$Content/Categories, content, status, $Content/Reset, cancel_button, apply_button, display_counter]:
+		_record_fonts(layer)
+	_refresh()
+	if GameSettings.saved.motion:
+		root.modulate.a = 0.0
+		create_tween().tween_property(root, "modulate:a", 1.0, 0.32)
+
+func _bind_row(row: Control, is_binding: bool) -> void:
+	var key := str(row.get_meta("setting_key"))
+	var field := row.get_node("Field")
+	if is_binding:
+		var action: String = GameSettings.KEYS.keys()[int(key)]
+		var button: Button = field.get_node("Binding")
+		binding_buttons[action] = button
+		button.pressed.connect(_listen.bind(action))
+		return
+	var control: Control = field.get_child(0)
+	fields[key] = control
+	if control is HSlider:
+		control.value_changed.connect(_on_slider_changed.bind(key, field.get_node("Value")))
+	elif control is CheckButton:
+		control.toggled.connect(_on_toggle_changed.bind(key, control))
+	elif control is OptionButton:
+		var titles: Array[String] = []
+		for i in range(control.item_count):
+			titles.append(control.get_item_text(i))
+		option_titles[key] = titles
+		control.item_selected.connect(_on_option_changed.bind(key))
+
+func _record_fonts(node: Control) -> void:
+	if node is Label or node is Button:
+		original_fonts[node] = node.get_theme_font("font")
+	for child in node.get_children():
+		if child is Control:
+			_record_fonts(child)
 
 func _select(name: String) -> void:
 	if category != name:
 		category = name
-		listening = ""
-		_retire_modal()
-		_build()
+		_select_rebuild()
 
-func _retire_modal() -> void:
-	if is_instance_valid(modal):
-		remove_child(modal)
-		modal.queue_free()
+func _refresh() -> void:
+	rtl = GameSettings.saved.language == "ar"
+	var title: Label = $Content/Chrome/Title
+	title.add_theme_font_size_override("font_size", 55 if rtl else 69)
+	$Content/Chrome/Subtitle.text = _t("RACE CONTINUES IN MULTIPLAYER" if race_mode == "multiplayer"
+		else ("RACE PAUSED" if race_mode == "solo" else "PLAYER PREFERENCES"))
+	$Content/Chrome/Back.text = _t("BACK") if rtl else "‹  BACK"
+	$Content/Categories/TipTitle.text = _t(HELP[category][0])
+	$Content/Categories/Tip.text = _t(HELP[category][1])
+	$Content/Preferences/CategoryTitle.text = _t(category)
+	$Content/Preferences/CategoryNote.text = _t(category + "_NOTE") if rtl else NOTES[category]
+	for control: Control in original_fonts:
+		control.add_theme_font_override("font", GameSettings.arabic_font if rtl else original_fonts[control])
+		control.text_direction = TEXT_DIRECTION_RTL if rtl else TEXT_DIRECTION_AUTO
+		if control is Label and control != display_counter:
+			control.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT if rtl else HORIZONTAL_ALIGNMENT_LEFT
+	for name: String in CATEGORIES:
+		var node_name := name.capitalize()
+		var tab: Button = $Content/Categories.get_node(node_name)
+		var active := name == category
+		_style_tab(tab, active)
+		var page: Control = content.get_node(node_name)
+		page.visible = active
+		if active and is_visible_in_tree():
+			tab.grab_focus.call_deferred()
+		for row: Control in page.get_children():
+			if row.has_meta("setting_key"):
+				row.get_node("Caption").position.x = (630 if rtl else 55) if name == "AUDIO" else (665 if rtl else 18)
+				row.get_node("Field").position.x = 25 if rtl else 800
+				if row.has_node("Icon"):
+					row.get_node("Icon").position.x = 1235 if rtl else 17
+	for key: String in fields:
+		var control: Control = fields[key]
+		if control is HSlider:
+			control.set_value_no_signal(draft[key])
+			control.get_node("../Value").text = "%d%%" % control.value
+		elif control is CheckButton:
+			control.set_pressed_no_signal(draft[key])
+			control.text = _t("ON" if draft[key] else "OFF")
+		elif control is OptionButton:
+			for i in range(control.item_count):
+				control.set_item_text(i, _t(option_titles[key][i]))
+			control.select(_option_values(key).find(draft[key]))
+			control.get_popup().add_theme_font_override("font", GameSettings.arabic_font if rtl else original_fonts[control])
+	for action: String in binding_buttons:
+		_update_binding(action)
+	display_counter.hide()
+	_dirty()
 
-func _populate() -> void:
-	UI.caption(content, _t(category), 39, Rect2(36, 24, 1280, 59), UI.DESIGN.TEXT, rtl)
-	UI.caption(content, _t(category + "_NOTE") if rtl else NOTES[category], 21, Rect2(36, 91, 1280, 40), Color("#bacde3"), rtl)
-	match category:
-		"AUDIO":
-			_slider("MASTER VOLUME","master",158)
-			_slider("MUSIC VOLUME","music",237)
-			_slider("SOUND EFFECTS","sfx",316)
-			_toggle("MUTE ALL AUDIO","mute",395)
-			UI.button(content,_t("TEST MUSIC"),Rect2(37,525,310,54),_sample.bind("Music"),false,rtl)
-			UI.button(content,_t("TEST SFX"),Rect2(365,525,310,54),_sample.bind("SFX"),false,rtl)
-		"GRAPHICS":
-			_option("EFFECTS QUALITY","quality",["Low","Medium","High","Ultra"],[0,1,2,3],151)
-			_option("PARTICLE DENSITY","particles",["Off","Low","Medium","High"],[0,1,2,3],221)
-			_slider("NEON INTENSITY","glow",291)
-			_toggle("BACKGROUND MOTION","animate",361)
-			_toggle("UI MOTION","motion",431)
-			_toggle("VSYNC","vsync",501)
-			_option("FRAME LIMIT","fps",["Unlimited","30","60","120","144"],GameSettings.LIMITS,571)
-		"DISPLAY":
-			_option("DISPLAY MODE","fullscreen",["WINDOWED","FULLSCREEN"],[false,true],158)
-			_option("WINDOW RESOLUTION","resolution",["1280 × 720","1440 × 810","1920 × 1080"],GameSettings.SIZES,238)
-		"CONTROLS":
-			binding_buttons.clear()
-			var index := 0
-			for action: String in GameSettings.KEYS:
-				var y := 141 + index * 66
-				_row(ACTION_NAMES[index], y)
-				binding_buttons[action] = UI.button(content,OS.get_keycode_string(draft.keys[action]),_field(y),_listen.bind(action),false,rtl)
-				index += 1
-			UI.button(content,_t("DEFAULT CONTROLS"),Rect2(38,612,345,48),_reset_keys,false,rtl)
-		"LANGUAGE":
-			_option("INTERFACE LANGUAGE","language",["ENGLISH","ARABIC"],["en","ar"],158)
+func _style_tab(tab: Button, active: bool) -> void:
+	var variant: StringName = &"primary" if active else &"secondary"
+	tab.variant = variant
+	var color := UI.DESIGN.BACKGROUND if active else UI.DESIGN.TEXT
+	for state in [&"normal", &"hover", &"pressed"]:
+		tab.add_theme_stylebox_override(state, UI.DESIGN.button_style(variant, state))
+	for setting in [&"font_color", &"font_focus_color", &"font_hover_color", &"font_pressed_color"]:
+		tab.add_theme_color_override(setting, color)
+	tab.queue_redraw()
 
-func _row(title: String, y: int) -> void:
-	UI.panel(content, Rect2(35, y, 1285, 58), Color("#192337d0"))
-	var audio_row := category == "AUDIO"
-	var x := (665 if audio_row else 700) if rtl else (90 if audio_row else 53)
-	UI.caption(content,_t(title),25,Rect2(x,y+9,590,40),UI.DESIGN.TEXT,rtl)
-	if audio_row:
-		WIDGETS.audio_icon(content, Vector2(1270 if rtl else 52, y + 16), title == "MUTE ALL AUDIO")
+func _option_values(key: String) -> Array:
+	match key:
+		"quality", "particles": return [0, 1, 2, 3]
+		"fps": return GameSettings.LIMITS
+		"fullscreen": return [false, true]
+		"resolution": return GameSettings.SIZES
+		"language": return ["en", "ar"]
+	return []
 
-func _field(y: int) -> Rect2:
-	return Rect2(835 if not rtl else 60,y+5,449,47)
+func _on_slider_changed(value: float, key: String, value_label: Label) -> void:
+	value_label.text = "%d%%" % value
+	_change(key, int(value))
 
-func _slider(title: String, key: String, y: int) -> void:
-	_row(title,y)
-	WIDGETS.slider(content, _field(y), draft[key], func(value: int): _change(key,value))
+func _on_toggle_changed(value: bool, key: String, control: CheckButton) -> void:
+	control.text = _t("ON" if value else "OFF")
+	_change(key, value)
 
-func _toggle(title: String, key: String, y: int) -> void:
-	_row(title,y)
-	WIDGETS.toggle(content, _field(y), draft[key], func(value: bool): _change(key,value), rtl)
-
-func _option(title: String, key: String, labels: Array, values: Array, y: int) -> void:
-	_row(title,y)
-	WIDGETS.dropdown(content, _field(y), labels, values.find(draft[key]),
-		func(index: int): _change(key,values[index]), rtl)
+func _on_option_changed(index: int, key: String) -> void:
+	_change(key, _option_values(key)[index])
 
 func _change(key: String, value: Variant) -> void:
 	draft[key] = value
@@ -206,8 +234,7 @@ func _discard() -> void:
 
 func _select_rebuild() -> void:
 	listening = ""
-	_retire_modal()
-	_build()
+	_refresh()
 
 func _reset_prompt() -> void:
 	modal.ask("RESET TO DEFAULTS?", "Defaults will be staged. Apply to save them.", "RESET", func():
@@ -234,6 +261,7 @@ func apply() -> void:
 
 func _confirm_display(epoch: int) -> void:
 	modal.ask("KEEP DISPLAY SETTINGS?", "Confirm this display mode before the countdown expires.", "KEEP", _save, root)
+	display_counter.show()
 	for seconds in range(display_timeout_seconds, 0, -1):
 		if epoch != display_epoch:
 			return
@@ -298,4 +326,3 @@ func _sample(bus: String) -> void:
 
 func _t(copy: String) -> String:
 	return TranslationServer.translate(copy)
-

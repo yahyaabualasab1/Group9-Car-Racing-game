@@ -5,12 +5,13 @@ const DESIGN := preload("res://themes/race_fusion_design.gd")
 const FONT := preload("res://assets/fonts/Rajdhani-SemiBold.ttf")
 @export_enum("primary", "secondary") var variant := "secondary"
 @export var motion_enabled := true
+@export var default_minimum_size := Vector2(360, 58)
 var _motion: Tween
 
 func _ready() -> void:
 	layout_direction = Control.LAYOUT_DIRECTION_LTR
 	focus_mode = Control.FOCUS_ALL
-	custom_minimum_size = Vector2(360, 58)
+	custom_minimum_size = default_minimum_size
 	pivot_offset = custom_minimum_size * 0.5
 	add_theme_font_override("font", FONT)
 	add_theme_font_size_override("font_size", 20)

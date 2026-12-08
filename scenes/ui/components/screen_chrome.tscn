@@ -1,0 +1,113 @@
+[gd_scene format=3]
+
+[ext_resource type="Theme" path="res://themes/race_fusion_theme.tres" id="theme"]
+[ext_resource type="Texture2D" path="res://assets/backgrounds/neon_garage.png" id="garage"]
+[ext_resource type="FontFile" path="res://assets/fonts/Rajdhani-Bold.ttf" id="bold"]
+[ext_resource type="FontFile" path="res://assets/fonts/Rajdhani-SemiBold.ttf" id="medium"]
+[ext_resource type="Script" path="res://scripts/components/secondary_button.gd" id="secondary"]
+[ext_resource type="PackedScene" path="res://scenes/ui/components/player_profile_card.tscn" id="profile"]
+
+[sub_resource type="StyleBoxFlat" id="secondary_face"]
+bg_color = Color(0.078431, 0.098039, 0.137255, 1.000000)
+border_color = Color(0.266667, 0.317647, 0.423529, 1.000000)
+border_width_left = 1
+content_margin_left = 0
+border_width_right = 1
+content_margin_right = 0
+border_width_top = 1
+content_margin_top = 0
+border_width_bottom = 1
+content_margin_bottom = 0
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_left = 8
+corner_radius_bottom_right = 8
+
+[node name="ScreenChrome" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+grow_vertical = 2
+layout_direction = 2
+theme = ExtResource("theme")
+
+[node name="GarageTexture" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 6
+texture = ExtResource("garage")
+
+[node name="BackdropWash" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.031373, 0.043137, 0.090196, 0.741176)
+mouse_filter = 2
+
+[node name="Brand" type="Label" parent="."]
+layout_mode = 0
+offset_left = 76
+offset_top = 37
+offset_right = 436
+offset_bottom = 76
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.000000, 0.898039, 1.000000, 1.000000)
+theme_override_fonts/font = ExtResource("bold")
+theme_override_font_sizes/font_size = 26
+text = "RACE FUSION   ///"
+
+[node name="Back" type="Button" parent="."]
+layout_mode = 0
+offset_left = 75
+offset_top = 97
+offset_right = 240
+offset_bottom = 147
+theme_override_fonts/font = ExtResource("medium")
+theme_override_font_sizes/font_size = 20
+theme_override_colors/font_color = Color(0.956863, 0.964706, 0.980392, 1.000000)
+theme_override_styles/normal = SubResource("secondary_face")
+text = "‹  BACK"
+script = ExtResource("secondary")
+default_minimum_size = Vector2(0, 0)
+
+[node name="Title" type="Label" parent="."]
+layout_mode = 0
+offset_left = 284
+offset_top = 48
+offset_right = 979
+offset_bottom = 139
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.956863, 0.964706, 0.980392, 1.000000)
+theme_override_fonts/font = ExtResource("bold")
+theme_override_font_sizes/font_size = 69
+text = "SETTINGS"
+
+[node name="Subtitle" type="Label" parent="."]
+layout_mode = 0
+offset_left = 284
+offset_top = 146
+offset_right = 979
+offset_bottom = 186
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.000000, 0.898039, 1.000000, 1.000000)
+theme_override_fonts/font = ExtResource("bold")
+theme_override_font_sizes/font_size = 21
+text = "PLAYER PREFERENCES"
+
+[node name="Profile" parent="." instance=ExtResource("profile")]
+layout_mode = 0
+offset_left = 1482
+offset_top = 37
+offset_right = 1845
+offset_bottom = 135

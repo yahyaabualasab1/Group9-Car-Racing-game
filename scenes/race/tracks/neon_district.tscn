@@ -1,0 +1,82 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/race/preview_environment.gd" id="environment"]
+[ext_resource type="Curve2D" path="res://scenes/race/tracks/neon_district_route.tres" id="route"]
+
+[ext_resource type="PackedScene" path="res://scenes/race/tracks/race_gate.tscn" id="gate"]
+
+[ext_resource type="PackedScene" path="res://scenes/race/vehicles/vortex_gt.tscn" id="vortex"]
+[ext_resource type="PackedScene" path="res://scenes/race/vehicles/phantom_rx.tscn" id="phantom"]
+
+[node name="NeonDistrict" type="Node2D"]
+script = ExtResource("environment")
+track_id = "neon_district"
+editor_mode = "circuit"
+
+[node name="Ground" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 1920, 0, 1920, 1080, 0, 1080)
+color = Color(0.086275, 0.113725, 0.192157, 1.000000)
+
+[node name="Scenery" type="Node2D" parent="."]
+
+[node name="Road" type="Node2D" parent="."]
+
+[node name="Markings" type="Node2D" parent="Road"]
+
+[node name="Lights" type="Node2D" parent="Road"]
+
+[node name="StartAndFinish" type="Node2D" parent="Road"]
+
+[node name="Route" type="Path2D" parent="."]
+curve = ExtResource("route")
+
+[node name="PlayerSpawn" type="Marker2D" parent="."]
+position = Vector2(373.213, 733.250)
+rotation = -0.57154
+
+[node name="OpponentSpawn" type="Marker2D" parent="."]
+position = Vector2(332.842, 759.214)
+rotation = -0.57154
+
+[node name="Gates" type="Node2D" parent="."]
+
+[node name="StartFinish" parent="Gates" instance=ExtResource("gate")]
+position = Vector2(336.800, 721.000)
+rotation = -2.14233
+gate_id = &"StartFinish"
+gate_role = 0
+
+[node name="Checkpoint1" parent="Gates" instance=ExtResource("gate")]
+position = Vector2(800.875, 281.783)
+rotation = -0.07278
+gate_id = &"Checkpoint1"
+gate_role = 1
+
+[node name="Checkpoint2" parent="Gates" instance=ExtResource("gate")]
+position = Vector2(1537.675, 360.733)
+rotation = 0.65513
+gate_id = &"Checkpoint2"
+gate_role = 1
+
+[node name="Checkpoint3" parent="Gates" instance=ExtResource("gate")]
+position = Vector2(996.448, 601.216)
+rotation = -3.13815
+gate_id = &"Checkpoint3"
+gate_role = 1
+
+[node name="PreviewVehicles" type="Node2D" parent="."]
+
+[node name="Player" parent="PreviewVehicles" instance=ExtResource("vortex")]
+position = Vector2(373.213, 733.250)
+rotation = -0.57154
+
+[node name="Opponent" parent="PreviewVehicles" instance=ExtResource("phantom")]
+position = Vector2(332.842, 759.214)
+rotation = -0.57154
+
+[connection signal="draw" from="Scenery" to="." method="_draw_scenery"]
+[connection signal="draw" from="Road" to="." method="_draw_road"]
+
+[connection signal="draw" from="Road/Markings" to="." method="_draw_markings"]
+[connection signal="draw" from="Road/Lights" to="." method="_draw_lights"]
+[connection signal="draw" from="Road/StartAndFinish" to="." method="_draw_grid"]

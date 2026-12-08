@@ -1,5 +1,6 @@
 extends RefCounted
 
+const PROFILE_CARD := preload("res://scenes/ui/components/player_profile_card.tscn")
 const UI := preload("res://scripts/hud/hud_theme.gd")
 const DESIGN := UI.DESIGN
 
@@ -48,7 +49,7 @@ static func chrome(root: Control, title: String, sub: String, back: Callable, rt
 	button(root, TranslationServer.translate("BACK") if rtl else "‹  BACK", Rect2(75, 97, 165, 50), back, false, rtl)
 	caption(root, title, 55 if rtl else 69, Rect2(284, 48, 695, 91), DESIGN.TEXT, rtl)
 	caption(root, sub, 21, Rect2(284, 146, 695, 40), DESIGN.CYAN, rtl)
-	UI.place(root, PlayerProfileCard.new(), Rect2(1482, 37, 363, 98))
+	UI.place(root, PROFILE_CARD.instantiate(), Rect2(1482, 37, 363, 98))
 	if GameSettings.saved.motion:
 		root.modulate.a = 0.0
 		root.create_tween().tween_property(root, "modulate:a", 1.0, 0.32)

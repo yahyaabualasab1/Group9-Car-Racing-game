@@ -1,0 +1,14 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/race/vehicles/race_car.tscn" id="base"]
+[ext_resource type="Texture2D" path="res://assets/race_cars/vortex_gt.png" id="art"]
+[ext_resource type="Resource" path="res://resources/paints/cyan.tres" id="paint"]
+
+[node name="VortexGt" instance=ExtResource("base")]
+vehicle_id = "vortex_gt"
+editor_paint = ExtResource("paint")
+
+[node name="Body" parent="." index="0"]
+texture = ExtResource("art")
+region_rect = Rect2(0, 0, 1214, 1205)
+scale = Vector2(0.07717842323651453, 0.07717842323651453)

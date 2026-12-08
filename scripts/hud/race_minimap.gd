@@ -1,12 +1,19 @@
+@tool
 extends Control
 
 const UI := preload("res://scripts/hud/hud_theme.gd")
 const DESIGN := UI.DESIGN
+const TRACKS := preload("res://scripts/data/track_catalog.gd")
 @export var local_color := Color("#f5f500")
 @export var opponent_color := Color("#00e5ff")
 var layout := PackedVector2Array()
 var markers: Dictionary = {}
 var own_id := ""
+
+func _ready() -> void:
+	resized.connect(queue_redraw)
+	if Engine.is_editor_hint():
+		set_layout(PackedVector2Array(TRACKS.by_id("neon_district").route))
 
 func set_layout(points: PackedVector2Array) -> void:
 	layout = points.duplicate()

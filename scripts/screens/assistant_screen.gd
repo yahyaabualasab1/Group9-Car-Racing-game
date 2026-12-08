@@ -6,7 +6,9 @@ signal retry_requested(message: String)
 signal conversation_cleared
 signal context_updated(context: Dictionary)
 
-const UI := preload("res://scripts/components/phase8_ui.gd")
+const FONT := preload("res://assets/fonts/Rajdhani-Bold.ttf")
+const REPLY := preload("res://scenes/ui/components/coach_reply.tscn")
+const DRIVER_MESSAGE := preload("res://scenes/ui/components/driver_message.tscn")
 const CONTEXT := preload("res://scripts/assistant/racing_context.gd")
 const MAX_LENGTH := 480
 const QUESTIONS := ["Which car has the highest top speed?", "Which car is best for drifting?", "What is the best car for Neon District?",
@@ -16,17 +18,20 @@ const QUESTIONS := ["Which car has the highest top speed?", "Which car is best f
 var provider: Node
 var history: Array[Dictionary] = []
 var context: Dictionary
-var scroll: ScrollContainer
-var messages: VBoxContainer
-var editor: TextEdit
-var send: Button
-var retry: Button
-var status: Label
-var notice: Label
-var modal: ColorRect
 var pending := 0
 var last_prompt := ""
 var tick := 0.0
+
+@onready var scroll: ScrollContainer = $Conversation/Scroll
+@onready var messages: VBoxContainer = $Conversation/Scroll/Messages
+@onready var editor: TextEdit = $Conversation/Editor
+@onready var send: Button = $Conversation/Send
+@onready var retry: Button = $Conversation/Retry
+@onready var status: Label = $Conversation/Status
+@onready var notice: Label = $Conversation/Notice
+@onready var modal: ColorRect = $Confirmation
+@onready var welcome: HBoxContainer = $Conversation/Scroll/Messages/Welcome
+@onready var welcome_message: String = welcome.get_node("Card/Content/Message").text
 
 func _ready() -> void:
 	layout_direction = LAYOUT_DIRECTION_LTR
@@ -40,51 +45,25 @@ func _ready() -> void:
 	provider.request_cancelled.connect(func(id: int):
 		if id == pending:
 			_idle())
-	_build()
+	_prepare_controls()
 	_welcome()
 	context_updated.emit(context.duplicate(true))
 
-func _build() -> void:
-	UI.chrome(self,"FUSION AI","YOUR PERSONAL RACING COACH",_back)
-	var side := UI.panel(self,Rect2(76,206,485,797))
-	var avatar := preload("res://scripts/components/coach_avatar.gd").new()
-	UI.UI.place(side,avatar,Rect2(106,5,273,230))
-	var heading := UI.caption(side,"LOCAL COACH  /  DEMO",27,Rect2(23,235,439,38),UI.DESIGN.CYAN)
-	heading.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	UI.caption(side,"SUGGESTED QUESTIONS",20,Rect2(22,277,439,35),UI.DESIGN.TEXT)
-	for index in range(QUESTIONS.size()):
-		var question: String = QUESTIONS[index]
-		var suggestion := UI.button(side,question,Rect2(21,320+index*46,441,41),submit.bind(question))
+func _prepare_controls() -> void:
+	$Chrome/Title.text = "FUSION AI"
+	$Chrome/Subtitle.text = "YOUR PERSONAL RACING COACH"
+	editor.add_theme_font_override("font", GameSettings.localized_font(FONT))
+	for suggestion: Button in $Coach/Suggestions.get_children():
+		suggestion.pressed.connect(submit.bind(suggestion.text))
 		suggestion.add_theme_font_size_override("font_size", 18 if GameSettings.saved.language == "ar" else 21)
 		for state in [&"normal", &"hover", &"pressed"]:
 			var style: StyleBox = suggestion.get_theme_stylebox(state).duplicate()
 			style.content_margin_top = 3.0
 			style.content_margin_bottom = 3.0
 			suggestion.add_theme_stylebox_override(state, style)
-	var deck := UI.panel(self,Rect2(585,206,1259,797))
-	status = UI.caption(deck,"●  DEMO READY",21,Rect2(25,14,765,44),UI.DESIGN.CYAN)
-	UI.button(deck,"CLEAR CONVERSATION",Rect2(932,13,295,45),_clear_prompt)
-	scroll = ScrollContainer.new()
-	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
-	UI.UI.place(deck,scroll,Rect2(24,78,1212,520))
-	messages = VBoxContainer.new()
-	messages.size_flags_horizontal = SIZE_EXPAND_FILL
-	messages.add_theme_constant_override("separation",12)
-	scroll.add_child(messages)
-	notice = UI.caption(deck,"",20,Rect2(27,607,958,43),Color("#ffc48b"))
-	retry = UI.button(deck,"RETRY",Rect2(1036,605,190,44),_retry)
-	retry.hide()
-	editor = preload("res://scripts/components/coach_input.gd").new()
-	editor.placeholder_text = "Ask about a car, track, or race mode…"
-	editor.wrap_mode = TextEdit.LINE_WRAPPING_BOUNDARY
-	editor.add_theme_font_override("font", GameSettings.localized_font(UI.UI.FONT))
-	editor.add_theme_font_size_override("font_size",23)
-	UI.UI.place(deck,editor,Rect2(24,662,972,90))
-	editor.submitted.connect(_send_editor)
-	send = UI.button(deck,"SEND",Rect2(1014,674,212,59),_send_editor,true)
-	UI.caption(deck,"ENTER TO SEND   /   SHIFT + ENTER FOR A NEW LINE   /   480 CHARACTERS",16,Rect2(26,758,1190,27),Color("#adc2da"))
-	modal = preload("res://scripts/components/race_modal.gd").new()
-	add_child(modal)
+	if GameSettings.saved.motion:
+		modulate.a = 0.0
+		create_tween().tween_property(self, "modulate:a", 1.0, 0.32)
 
 func activate() -> void:
 	context = CONTEXT.build()
@@ -93,7 +72,7 @@ func activate() -> void:
 	editor.grab_focus()
 
 func _welcome() -> void:
-	_add("assistant","Welcome to FUSION AI. Ask me about your Garage loadout, track selection or the 1v1 lobby. This coach runs locally with demonstration replies.")
+	_add("assistant", welcome_message)
 
 func _send_editor() -> void:
 	if submit(editor.text):
@@ -145,31 +124,14 @@ func _retry() -> void:
 		_request(last_prompt)
 
 func _add(speaker: String, message: String) -> void:
-	history.append({"speaker":speaker,"message":message})
-	var align := HBoxContainer.new()
-	align.alignment = BoxContainer.ALIGNMENT_END if speaker == "user" else BoxContainer.ALIGNMENT_BEGIN
-	messages.add_child(align)
-	var card := PanelContainer.new()
-	card.custom_minimum_size.x = 960
-	var style := UI.UI.surface(Color("#192c43") if speaker == "user" else Color("#0e2432"),Color("#638bb0") if speaker == "user" else UI.DESIGN.CYAN)
-	style.set_content_margin_all(15)
-	card.add_theme_stylebox_override("panel",style)
-	align.add_child(card)
-	var stack := VBoxContainer.new()
-	card.add_child(stack)
-	stack.add_child(UI.UI.label("YOU" if speaker == "user" else "FUSION AI · DEMO",18,UI.DESIGN.CYAN))
-	var text := UI.UI.label(message,23)
-	text.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	text.add_theme_font_override("font", GameSettings.localized_font(UI.UI.FONT))
-	text.text_direction = TEXT_DIRECTION_AUTO
-	if GameSettings.saved.language == "ar":
-		text.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
-	stack.add_child(text)
-	if GameSettings.saved.motion:
-		card.modulate.a = 0.2
-		card.create_tween().tween_property(card,"modulate:a",1.0,0.24)
+	var bubble: HBoxContainer = welcome
+	if not history.is_empty() or speaker != "assistant":
+		bubble = (DRIVER_MESSAGE if speaker == "user" else REPLY).instantiate()
+		messages.add_child(bubble)
+	history.append({"speaker": speaker, "message": message})
+	bubble.present(message)
 	await get_tree().process_frame
-	scroll.set_deferred("scroll_vertical",int(scroll.get_v_scroll_bar().max_value))
+	scroll.set_deferred("scroll_vertical", int(scroll.get_v_scroll_bar().max_value))
 
 func _clear_prompt() -> void:
 	modal.ask("CLEAR CONVERSATION?", "Remove the current session's messages?", "CLEAR", _clear, scroll.get_parent())
@@ -181,8 +143,9 @@ func _clear() -> void:
 	last_prompt = ""
 	history.clear()
 	for child in messages.get_children():
-		messages.remove_child(child)
-		child.queue_free()
+		if child != welcome:
+			messages.remove_child(child)
+			child.queue_free()
 	_welcome()
 	conversation_cleared.emit()
 
@@ -205,4 +168,3 @@ func _process(delta: float) -> void:
 	if pending:
 		tick += delta
 		status.text = tr("●  TYPING") + (".".repeat(1+int(tick*5.0)%3) if GameSettings.saved.motion else "…")
-

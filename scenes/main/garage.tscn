@@ -1,12 +1,1009 @@
-[gd_scene load_steps=2 format=3]
+[gd_scene format=3]
 
-[ext_resource type="Script" path="res://scripts/screens/garage_screen.gd" id="1_garage"]
+[ext_resource type="Script" path="res://scripts/screens/garage_screen.gd" id="garage"]
+[ext_resource type="Theme" path="res://themes/race_fusion_theme.tres" id="theme"]
+[ext_resource type="Script" path="res://scripts/components/primary_button.gd" id="primary"]
+[ext_resource type="Script" path="res://scripts/components/secondary_button.gd" id="secondary"]
+[ext_resource type="PackedScene" path="res://scenes/ui/components/player_profile_card.tscn" id="profile"]
+[ext_resource type="PackedScene" path="res://scenes/ui/components/car_stats_card.tscn" id="stats"]
+[ext_resource type="FontFile" path="res://assets/fonts/Rajdhani-Bold.ttf" id="bold"]
+[ext_resource type="FontFile" path="res://assets/fonts/Rajdhani-SemiBold.ttf" id="medium"]
+[ext_resource type="FontFile" path="res://assets/fonts/Rajdhani-Regular.ttf" id="regular"]
+[ext_resource type="Texture2D" path="res://assets/backgrounds/neon_garage.png" id="back"]
+[ext_resource type="Texture2D" path="res://assets/cars/final/vortex_gt.png" id="vortex_gt"]
+[ext_resource type="Texture2D" path="res://assets/cars/final/phantom_rx.png" id="phantom_rx"]
+[ext_resource type="Texture2D" path="res://assets/cars/final/inferno_rs.png" id="inferno_rs"]
+[ext_resource type="Script" path="res://scripts/components/paint_swatch.gd" id="paint_swatch"]
+[ext_resource type="Resource" path="res://resources/paints/cyan.tres" id="paint_cyan"]
+[ext_resource type="Resource" path="res://resources/paints/yellow.tres" id="paint_yellow"]
+[ext_resource type="Resource" path="res://resources/paints/red.tres" id="paint_red"]
+[ext_resource type="Resource" path="res://resources/paints/purple.tres" id="paint_purple"]
+[ext_resource type="Resource" path="res://resources/paints/white.tres" id="paint_white"]
+[ext_resource type="Resource" path="res://resources/paints/black.tres" id="paint_black"]
+
+[sub_resource type="StyleBoxFlat" id="panel"]
+bg_color = Color(0.025, 0.03, 0.06, 0.92)
+border_color = Color(0, 0.89, 1, 0.34)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_left = 6
+corner_radius_bottom_right = 6
+content_margin_left = 10.0
+content_margin_top = 10.0
+content_margin_right = 10.0
+content_margin_bottom = 10.0
+
+[sub_resource type="StyleBoxFlat" id="normal"]
+bg_color = Color(0.045, 0.055, 0.08, 0.92)
+border_color = Color(0.5, 0.6, 0.8, 0.30)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_left = 6
+corner_radius_bottom_right = 6
+content_margin_left = 10.0
+content_margin_top = 10.0
+content_margin_right = 10.0
+content_margin_bottom = 10.0
+
+[sub_resource type="StyleBoxFlat" id="selected"]
+bg_color = Color(0.045, 0.055, 0.08, 0.94)
+border_color = Color(0.000000, 0.898039, 1.000000, 1.000000)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_left = 6
+corner_radius_bottom_right = 6
+content_margin_left = 10.0
+content_margin_top = 10.0
+content_margin_right = 10.0
+content_margin_bottom = 10.0
+
+[sub_resource type="StyleBoxFlat" id="arrow"]
+bg_color = Color(0.045, 0.055, 0.08, 0.92)
+border_color = Color(0, 0.89, 1, 0.44)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_left = 6
+corner_radius_bottom_right = 6
+content_margin_left = 10.0
+content_margin_top = 10.0
+content_margin_right = 10.0
+content_margin_bottom = 10.0
+
+[sub_resource type="StyleBoxFlat" id="hover"]
+bg_color = Color(0.08, 0.11, 0.15, 0.98)
+border_color = Color(0.000000, 0.898039, 1.000000, 1.000000)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_left = 6
+corner_radius_bottom_right = 6
+content_margin_left = 10.0
+content_margin_top = 10.0
+content_margin_right = 10.0
+content_margin_bottom = 10.0
+
+[sub_resource type="StyleBoxFlat" id="pressed"]
+bg_color = Color(0.07, 0.10, 0.14, 0.98)
+border_color = Color(0.000000, 0.898039, 1.000000, 1.000000)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_left = 6
+corner_radius_bottom_right = 6
+content_margin_left = 10.0
+content_margin_top = 10.0
+content_margin_right = 10.0
+content_margin_bottom = 10.0
+
+[sub_resource type="StyleBoxFlat" id="focus"]
+bg_color = Color(0, 0, 0, 0)
+border_color = Color(0.000000, 0.898039, 1.000000, 1.000000)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_left = 6
+corner_radius_bottom_right = 6
+content_margin_left = 10.0
+content_margin_top = 10.0
+content_margin_right = 10.0
+content_margin_bottom = 10.0
+
+[sub_resource type="StyleBoxFlat" id="paint"]
+bg_color = Color(0.035, 0.04, 0.07, 0.90)
+border_color = Color(0.48, 0.54, 0.68, 0.24)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_left = 6
+corner_radius_bottom_right = 6
+content_margin_left = 10.0
+content_margin_top = 10.0
+content_margin_right = 10.0
+content_margin_bottom = 10.0
+
+[sub_resource type="StyleBoxFlat" id="Cyan"]
+bg_color = Color(0.09, 0.11, 0.15, 0.96)
+border_color = Color(0.000000, 0.898039, 1.000000, 1.000000)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_left = 6
+corner_radius_bottom_right = 6
+content_margin_left = 10.0
+content_margin_top = 10.0
+content_margin_right = 10.0
+content_margin_bottom = 10.0
+
+[sub_resource type="StyleBoxFlat" id="Yellow"]
+bg_color = Color(0.09, 0.11, 0.15, 0.96)
+border_color = Color(0.960784, 0.960784, 0.000000, 1.000000)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_left = 6
+corner_radius_bottom_right = 6
+content_margin_left = 10.0
+content_margin_top = 10.0
+content_margin_right = 10.0
+content_margin_bottom = 10.0
+
+[sub_resource type="StyleBoxFlat" id="Red"]
+bg_color = Color(0.09, 0.11, 0.15, 0.96)
+border_color = Color(0.960784, 0.172549, 0.313725, 1.000000)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_left = 6
+corner_radius_bottom_right = 6
+content_margin_left = 10.0
+content_margin_top = 10.0
+content_margin_right = 10.0
+content_margin_bottom = 10.0
+
+[sub_resource type="StyleBoxFlat" id="Purple"]
+bg_color = Color(0.09, 0.11, 0.15, 0.96)
+border_color = Color(0.443137, 0.227451, 0.913725, 1.000000)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_left = 6
+corner_radius_bottom_right = 6
+content_margin_left = 10.0
+content_margin_top = 10.0
+content_margin_right = 10.0
+content_margin_bottom = 10.0
+
+[sub_resource type="StyleBoxFlat" id="White"]
+bg_color = Color(0.09, 0.11, 0.15, 0.96)
+border_color = Color(0.933333, 0.952941, 0.980392, 1.000000)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_left = 6
+corner_radius_bottom_right = 6
+content_margin_left = 10.0
+content_margin_top = 10.0
+content_margin_right = 10.0
+content_margin_bottom = 10.0
+
+[sub_resource type="StyleBoxFlat" id="Black"]
+bg_color = Color(0.09, 0.11, 0.15, 0.96)
+border_color = Color(0.141176, 0.152941, 0.200000, 1.000000)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_left = 6
+corner_radius_bottom_right = 6
+content_margin_left = 10.0
+content_margin_top = 10.0
+content_margin_right = 10.0
+content_margin_bottom = 10.0
+
+[sub_resource type="StyleBoxFlat" id="primary"]
+bg_color = Color(0.960784, 0.960784, 0.000000, 1.000000)
+border_color = Color(0.960784, 0.960784, 0.000000, 1.000000)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_left = 6
+corner_radius_bottom_right = 6
+content_margin_left = 10.0
+content_margin_top = 10.0
+content_margin_right = 10.0
+content_margin_bottom = 10.0
+
+[sub_resource type="StyleBoxFlat" id="discard"]
+bg_color = Color(0.066667, 0.074510, 0.113725, 1.000000)
+border_color = Color(0.000000, 0.898039, 1.000000, 1.000000)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_left = 6
+corner_radius_bottom_right = 6
+content_margin_left = 10.0
+content_margin_top = 10.0
+content_margin_right = 10.0
+content_margin_bottom = 10.0
 
 [node name="Garage" type="Control"]
 layout_mode = 3
 anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
+anchor_right = 1
+anchor_bottom = 1
 grow_horizontal = 2
 grow_vertical = 2
-script = ExtResource("1_garage")
+layout_direction = 2
+theme = ExtResource("theme")
+script = ExtResource("garage")
+
+[node name="Backdrop" type="Control" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="GarageTexture" type="TextureRect" parent="Backdrop"]
+layout_mode = 1
+anchor_left = 0
+anchor_top = 0
+anchor_right = 1
+anchor_bottom = 1
+offset_left = -24
+offset_top = -12
+offset_right = 24
+offset_bottom = 12
+modulate = Color(0.76, 0.78, 0.92, 0.88)
+texture = ExtResource("back")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="Shade" type="ColorRect" parent="Backdrop"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.025, 0.025, 0.06, 0.36)
+mouse_filter = 2
+
+[node name="LeftVeil" type="ColorRect" parent="Backdrop"]
+layout_mode = 1
+anchor_left = 0
+anchor_top = 0
+anchor_right = 0.36
+anchor_bottom = 1
+offset_left = 0
+offset_top = 0
+offset_right = 0
+offset_bottom = 0
+color = Color(0.025, 0.025, 0.06, 0.60)
+mouse_filter = 2
+
+[node name="Header" type="Control" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Slashes" type="Label" parent="Header"]
+layout_mode = 0
+offset_left = 86
+offset_top = 36
+offset_right = 162
+offset_bottom = 74
+mouse_filter = 2
+theme_override_fonts/font = ExtResource("bold")
+theme_override_font_sizes/font_size = 28
+theme_override_colors/font_color = Color(0.000000, 0.898039, 1.000000, 1.000000)
+text = "///"
+
+[node name="Race" type="Label" parent="Header"]
+layout_mode = 0
+offset_left = 86
+offset_top = 55
+offset_right = 224
+offset_bottom = 103
+mouse_filter = 2
+theme_override_fonts/font = ExtResource("bold")
+theme_override_font_sizes/font_size = 42
+theme_override_colors/font_color = Color(0.956863, 0.964706, 0.980392, 1.000000)
+text = "RACE"
+
+[node name="Fusion" type="Label" parent="Header"]
+layout_mode = 0
+offset_left = 221
+offset_top = 55
+offset_right = 407
+offset_bottom = 103
+mouse_filter = 2
+theme_override_fonts/font = ExtResource("bold")
+theme_override_font_sizes/font_size = 42
+theme_override_colors/font_color = Color(0.960784, 0.960784, 0.000000, 1.000000)
+text = "FUSION"
+
+[node name="Back" type="Button" parent="Header"]
+layout_mode = 0
+offset_left = 86
+offset_top = 126
+offset_right = 326
+offset_bottom = 174
+theme_override_fonts/font = ExtResource("medium")
+theme_override_font_sizes/font_size = 20
+theme_override_colors/font_color = Color(0.956863, 0.964706, 0.980392, 1.000000)
+theme_override_styles/normal = SubResource("normal")
+theme_override_styles/hover = SubResource("hover")
+theme_override_styles/pressed = SubResource("pressed")
+theme_override_styles/focus = SubResource("focus")
+text = "‹   BACK TO MENU"
+script = ExtResource("secondary")
+default_minimum_size = Vector2(0, 0)
+
+[node name="Profile" parent="Header" instance=ExtResource("profile")]
+layout_mode = 1
+anchor_left = 1
+anchor_top = 0
+anchor_right = 1
+anchor_bottom = 0
+offset_left = -438
+offset_top = 30
+offset_right = -82
+offset_bottom = 126
+
+[node name="Showcase" type="Control" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="VehicleBrief" type="Label" parent="Showcase"]
+layout_mode = 1
+anchor_left = 0.055
+anchor_top = 0.335
+anchor_right = 0.28
+anchor_bottom = 0.65
+offset_left = 0
+offset_top = 0
+offset_right = 0
+offset_bottom = 0
+mouse_filter = 2
+theme_override_fonts/font = ExtResource("medium")
+theme_override_font_sizes/font_size = 23
+theme_override_colors/font_color = Color(0.839216, 0.870588, 0.945098, 1.000000)
+text = "HIGH SPEED\n\nA twin-turbo street build designed to hold speed on long straights.\n\nA  /  STREET SPEC  •  AWD / TWIN TURBO"
+autowrap_mode = 3
+
+[node name="Collection" type="Label" parent="Showcase"]
+layout_mode = 1
+anchor_left = 0.055
+anchor_top = 0.205
+anchor_right = 0.45
+anchor_bottom = 0.205
+offset_left = 0
+offset_top = 0
+offset_right = 0
+offset_bottom = 24
+mouse_filter = 2
+theme_override_fonts/font = ExtResource("medium")
+theme_override_font_sizes/font_size = 16
+theme_override_colors/font_color = Color(0.000000, 0.898039, 1.000000, 1.000000)
+text = "YOUR COLLECTION   /   03 VEHICLES"
+
+[node name="Title" type="Label" parent="Showcase"]
+layout_mode = 1
+anchor_left = 0.055
+anchor_top = 0.23
+anchor_right = 0.43
+anchor_bottom = 0.23
+offset_left = 0
+offset_top = 0
+offset_right = 0
+offset_bottom = 63
+mouse_filter = 2
+theme_override_fonts/font = ExtResource("bold")
+theme_override_font_sizes/font_size = 50
+theme_override_colors/font_color = Color(0.956863, 0.964706, 0.980392, 1.000000)
+text = "THE GARAGE"
+
+[node name="VehicleName" type="Label" parent="Showcase"]
+layout_mode = 1
+anchor_left = 0.36
+anchor_top = 0.175
+anchor_right = 0.72
+anchor_bottom = 0.175
+offset_left = 0
+offset_top = 0
+offset_right = 0
+offset_bottom = 48
+mouse_filter = 2
+theme_override_fonts/font = ExtResource("bold")
+theme_override_font_sizes/font_size = 37
+theme_override_colors/font_color = Color(0.956863, 0.964706, 0.980392, 1.000000)
+text = "VORTEX GT"
+
+[node name="VehicleClass" type="Label" parent="Showcase"]
+layout_mode = 1
+anchor_left = 0.36
+anchor_top = 0.225
+anchor_right = 0.75
+anchor_bottom = 0.225
+offset_left = 0
+offset_top = 0
+offset_right = 0
+offset_bottom = 25
+mouse_filter = 2
+theme_override_fonts/font = ExtResource("medium")
+theme_override_font_sizes/font_size = 16
+theme_override_colors/font_color = Color(0.960784, 0.960784, 0.000000, 1.000000)
+text = "A  /  STREET SPEC  •  AWD / TWIN TURBO"
+
+[node name="VehicleArtwork" type="TextureRect" parent="Showcase"]
+layout_mode = 1
+anchor_left = 0.31
+anchor_top = 0.27
+anchor_right = 0.96
+anchor_bottom = 0.705
+offset_left = 12
+offset_top = 2
+offset_right = -26
+offset_bottom = -4
+mouse_filter = 2
+texture = ExtResource("vortex_gt")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Previous" type="Button" parent="Showcase"]
+layout_mode = 1
+anchor_left = 0.3
+anchor_top = 0.45
+anchor_right = 0.3
+anchor_bottom = 0.45
+offset_left = -8
+offset_top = -30
+offset_right = 48
+offset_bottom = 30
+theme_override_fonts/font = ExtResource("medium")
+theme_override_font_sizes/font_size = 30
+theme_override_colors/font_color = Color(0.956863, 0.964706, 0.980392, 1.000000)
+theme_override_styles/normal = SubResource("arrow")
+theme_override_styles/hover = SubResource("hover")
+theme_override_styles/pressed = SubResource("pressed")
+theme_override_styles/focus = SubResource("focus")
+text = "←"
+tooltip_text = "Previous vehicle"
+custom_minimum_size = Vector2(56, 56)
+
+[node name="Next" type="Button" parent="Showcase"]
+layout_mode = 1
+anchor_left = 0.96
+anchor_top = 0.45
+anchor_right = 0.96
+anchor_bottom = 0.45
+offset_left = -52
+offset_top = -30
+offset_right = 4
+offset_bottom = 30
+theme_override_fonts/font = ExtResource("medium")
+theme_override_font_sizes/font_size = 30
+theme_override_colors/font_color = Color(0.956863, 0.964706, 0.980392, 1.000000)
+theme_override_styles/normal = SubResource("arrow")
+theme_override_styles/hover = SubResource("hover")
+theme_override_styles/pressed = SubResource("pressed")
+theme_override_styles/focus = SubResource("focus")
+text = "→"
+tooltip_text = "Next vehicle"
+custom_minimum_size = Vector2(56, 56)
+
+[node name="ShowcaseHint" type="Label" parent="Showcase"]
+layout_mode = 1
+anchor_left = 0.58
+anchor_top = 0.685
+anchor_right = 0.97
+anchor_bottom = 0.685
+offset_left = 0
+offset_top = 0
+offset_right = 0
+offset_bottom = 22
+mouse_filter = 2
+theme_override_fonts/font = ExtResource("medium")
+theme_override_font_sizes/font_size = 13
+theme_override_colors/font_color = Color(0.768627, 0.788235, 0.839216, 1.000000)
+text = "SELECT A MACHINE TO VIEW ITS SPECIFICATION"
+horizontal_alignment = 2
+
+[node name="VehicleSelection" type="Control" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Surface" type="Panel" parent="VehicleSelection"]
+layout_mode = 1
+anchor_left = 0.035
+anchor_top = 0.735
+anchor_right = 0.35
+anchor_bottom = 0.945
+offset_left = 0
+offset_top = 0
+offset_right = 0
+offset_bottom = 0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("panel")
+
+[node name="Heading" type="Label" parent="VehicleSelection"]
+layout_mode = 1
+anchor_left = 0.043
+anchor_top = 0.744
+anchor_right = 0.2
+anchor_bottom = 0.768
+offset_left = 0
+offset_top = 0
+offset_right = 0
+offset_bottom = 0
+mouse_filter = 2
+theme_override_fonts/font = ExtResource("medium")
+theme_override_font_sizes/font_size = 15
+theme_override_colors/font_color = Color(0.956863, 0.964706, 0.980392, 1.000000)
+text = "YOUR VEHICLES"
+
+[node name="Cards" type="Control" parent="VehicleSelection"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="VortexGT" type="Button" parent="VehicleSelection/Cards"]
+layout_mode = 1
+anchor_left = 0.04125
+anchor_top = 0.774
+anchor_right = 0.13625
+anchor_bottom = 0.867
+offset_left = 0
+offset_top = 0
+offset_right = 0
+offset_bottom = 0
+theme_override_fonts/font = ExtResource("medium")
+theme_override_font_sizes/font_size = 15
+theme_override_colors/font_color = Color(0.956863, 0.964706, 0.980392, 1.000000)
+theme_override_styles/normal = SubResource("selected")
+theme_override_styles/hover = SubResource("hover")
+theme_override_styles/pressed = SubResource("pressed")
+theme_override_styles/focus = SubResource("focus")
+text = "VORTEX GT"
+icon = ExtResource("vortex_gt")
+alignment = 0
+icon_alignment = 1
+vertical_icon_alignment = 0
+expand_icon = true
+theme_override_constants/icon_max_width = 123
+theme_override_colors/font_hover_color = Color(0.956863, 0.964706, 0.980392, 1.000000)
+
+[node name="PhantomRX" type="Button" parent="VehicleSelection/Cards"]
+layout_mode = 1
+anchor_left = 0.14125
+anchor_top = 0.774
+anchor_right = 0.23625
+anchor_bottom = 0.867
+offset_left = 0
+offset_top = 0
+offset_right = 0
+offset_bottom = 0
+theme_override_fonts/font = ExtResource("medium")
+theme_override_font_sizes/font_size = 15
+theme_override_colors/font_color = Color(0.956863, 0.964706, 0.980392, 1.000000)
+theme_override_styles/normal = SubResource("normal")
+theme_override_styles/hover = SubResource("hover")
+theme_override_styles/pressed = SubResource("pressed")
+theme_override_styles/focus = SubResource("focus")
+text = "PHANTOM RX"
+icon = ExtResource("phantom_rx")
+alignment = 0
+icon_alignment = 1
+vertical_icon_alignment = 0
+expand_icon = true
+theme_override_constants/icon_max_width = 123
+theme_override_colors/font_hover_color = Color(0.956863, 0.964706, 0.980392, 1.000000)
+
+[node name="InfernoRS" type="Button" parent="VehicleSelection/Cards"]
+layout_mode = 1
+anchor_left = 0.24125
+anchor_top = 0.774
+anchor_right = 0.33625
+anchor_bottom = 0.867
+offset_left = 0
+offset_top = 0
+offset_right = 0
+offset_bottom = 0
+theme_override_fonts/font = ExtResource("medium")
+theme_override_font_sizes/font_size = 15
+theme_override_colors/font_color = Color(0.956863, 0.964706, 0.980392, 1.000000)
+theme_override_styles/normal = SubResource("normal")
+theme_override_styles/hover = SubResource("hover")
+theme_override_styles/pressed = SubResource("pressed")
+theme_override_styles/focus = SubResource("focus")
+text = "INFERNO RS"
+icon = ExtResource("inferno_rs")
+alignment = 0
+icon_alignment = 1
+vertical_icon_alignment = 0
+expand_icon = true
+theme_override_constants/icon_max_width = 123
+theme_override_colors/font_hover_color = Color(0.956863, 0.964706, 0.980392, 1.000000)
+
+[node name="PaintSelection" type="Control" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Surface" type="Panel" parent="PaintSelection"]
+layout_mode = 1
+anchor_left = 0.365
+anchor_top = 0.735
+anchor_right = 0.635
+anchor_bottom = 0.945
+offset_left = 0
+offset_top = 0
+offset_right = 0
+offset_bottom = 0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("panel")
+
+[node name="Title" type="Label" parent="PaintSelection"]
+layout_mode = 1
+anchor_left = 0.374
+anchor_top = 0.744
+anchor_right = 0.53
+anchor_bottom = 0.768
+offset_left = 0
+offset_top = 0
+offset_right = 0
+offset_bottom = 0
+mouse_filter = 2
+theme_override_fonts/font = ExtResource("medium")
+theme_override_font_sizes/font_size = 15
+theme_override_colors/font_color = Color(0.956863, 0.964706, 0.980392, 1.000000)
+text = "BODY FINISH"
+
+[node name="Swatches" type="Control" parent="PaintSelection"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Cyan" type="Button" parent="PaintSelection/Swatches"]
+layout_mode = 1
+anchor_left = 0.37229166666666663
+anchor_top = 0.7738888888888888
+anchor_right = 0.44829166666666664
+anchor_bottom = 0.8088888888888889
+offset_left = 0
+offset_top = 0
+offset_right = 0
+offset_bottom = 0
+theme_override_fonts/font = ExtResource("medium")
+theme_override_font_sizes/font_size = 15
+theme_override_colors/font_color = Color(0.200000, 0.918431, 1.000000, 1)
+theme_override_styles/normal = SubResource("Cyan")
+theme_override_styles/hover = SubResource("Cyan")
+theme_override_styles/pressed = SubResource("Cyan")
+theme_override_styles/focus = SubResource("focus")
+text = "●   ELECTRIC CYAN"
+alignment = 0
+script = ExtResource("paint_swatch")
+paint = ExtResource("paint_cyan")
+
+[node name="Yellow" type="Button" parent="PaintSelection/Swatches"]
+layout_mode = 1
+anchor_left = 0.45458333333333334
+anchor_top = 0.7738888888888888
+anchor_right = 0.5305833333333333
+anchor_bottom = 0.8088888888888889
+offset_left = 0
+offset_top = 0
+offset_right = 0
+offset_bottom = 0
+theme_override_fonts/font = ExtResource("medium")
+theme_override_font_sizes/font_size = 15
+theme_override_colors/font_color = Color(0.968627, 0.968627, 0.200000, 1)
+theme_override_styles/normal = SubResource("paint")
+theme_override_styles/hover = SubResource("Yellow")
+theme_override_styles/pressed = SubResource("Yellow")
+theme_override_styles/focus = SubResource("focus")
+text = "●   NEON YELLOW"
+alignment = 0
+script = ExtResource("paint_swatch")
+paint = ExtResource("paint_yellow")
+
+[node name="Red" type="Button" parent="PaintSelection/Swatches"]
+layout_mode = 1
+anchor_left = 0.536875
+anchor_top = 0.7738888888888888
+anchor_right = 0.612875
+anchor_bottom = 0.8088888888888889
+offset_left = 0
+offset_top = 0
+offset_right = 0
+offset_bottom = 0
+theme_override_fonts/font = ExtResource("medium")
+theme_override_font_sizes/font_size = 15
+theme_override_colors/font_color = Color(0.968627, 0.338039, 0.450980, 1)
+theme_override_styles/normal = SubResource("paint")
+theme_override_styles/hover = SubResource("Red")
+theme_override_styles/pressed = SubResource("Red")
+theme_override_styles/focus = SubResource("focus")
+text = "●   CRIMSON RED"
+alignment = 0
+script = ExtResource("paint_swatch")
+paint = ExtResource("paint_red")
+
+[node name="Purple" type="Button" parent="PaintSelection/Swatches"]
+layout_mode = 1
+anchor_left = 0.37229166666666663
+anchor_top = 0.8155555555555556
+anchor_right = 0.44829166666666664
+anchor_bottom = 0.8505555555555556
+offset_left = 0
+offset_top = 0
+offset_right = 0
+offset_bottom = 0
+theme_override_fonts/font = ExtResource("medium")
+theme_override_font_sizes/font_size = 15
+theme_override_colors/font_color = Color(0.554510, 0.381961, 0.930980, 1)
+theme_override_styles/normal = SubResource("paint")
+theme_override_styles/hover = SubResource("Purple")
+theme_override_styles/pressed = SubResource("Purple")
+theme_override_styles/focus = SubResource("focus")
+text = "●   MIDNIGHT PURPLE"
+alignment = 0
+script = ExtResource("paint_swatch")
+paint = ExtResource("paint_purple")
+
+[node name="White" type="Button" parent="PaintSelection/Swatches"]
+layout_mode = 1
+anchor_left = 0.45458333333333334
+anchor_top = 0.8155555555555556
+anchor_right = 0.5305833333333333
+anchor_bottom = 0.8505555555555556
+offset_left = 0
+offset_top = 0
+offset_right = 0
+offset_bottom = 0
+theme_override_fonts/font = ExtResource("medium")
+theme_override_font_sizes/font_size = 15
+theme_override_colors/font_color = Color(0.946667, 0.962353, 0.984314, 1)
+theme_override_styles/normal = SubResource("paint")
+theme_override_styles/hover = SubResource("White")
+theme_override_styles/pressed = SubResource("White")
+theme_override_styles/focus = SubResource("focus")
+text = "●   ARCTIC WHITE"
+alignment = 0
+script = ExtResource("paint_swatch")
+paint = ExtResource("paint_white")
+
+[node name="Black" type="Button" parent="PaintSelection/Swatches"]
+layout_mode = 1
+anchor_left = 0.536875
+anchor_top = 0.8155555555555556
+anchor_right = 0.612875
+anchor_bottom = 0.8505555555555556
+offset_left = 0
+offset_top = 0
+offset_right = 0
+offset_bottom = 0
+theme_override_fonts/font = ExtResource("medium")
+theme_override_font_sizes/font_size = 15
+theme_override_colors/font_color = Color(0.737255, 0.776471, 0.858824, 1.000000)
+theme_override_styles/normal = SubResource("paint")
+theme_override_styles/hover = SubResource("Black")
+theme_override_styles/pressed = SubResource("Black")
+theme_override_styles/focus = SubResource("focus")
+text = "●   MATTE BLACK"
+alignment = 0
+script = ExtResource("paint_swatch")
+paint = ExtResource("paint_black")
+
+[node name="Confirm" type="Button" parent="PaintSelection"]
+layout_mode = 1
+anchor_left = 0.447
+anchor_top = 0.864
+anchor_right = 0.572
+anchor_bottom = 0.907
+offset_left = 0
+offset_top = 0
+offset_right = 0
+offset_bottom = 0
+theme_override_fonts/font = ExtResource("medium")
+theme_override_font_sizes/font_size = 20
+theme_override_colors/font_color = Color(0.035294, 0.043137, 0.070588, 1.000000)
+theme_override_styles/normal = SubResource("primary")
+theme_override_styles/hover = SubResource("primary")
+theme_override_styles/pressed = SubResource("primary")
+theme_override_styles/focus = SubResource("focus")
+text = "CONFIRM VEHICLE"
+script = ExtResource("primary")
+default_minimum_size = Vector2(0, 0)
+
+[node name="Status" type="Label" parent="PaintSelection"]
+layout_mode = 1
+anchor_left = 0.374
+anchor_top = 0.869
+anchor_right = 0.445
+anchor_bottom = 0.891
+offset_left = 0
+offset_top = 0
+offset_right = 0
+offset_bottom = 0
+mouse_filter = 2
+theme_override_fonts/font = ExtResource("medium")
+theme_override_font_sizes/font_size = 12
+theme_override_colors/font_color = Color(0.223529, 0.898039, 0.549020, 1.000000)
+text = "SAVED LOADOUT"
+
+[node name="VehicleStats" parent="." instance=ExtResource("stats")]
+layout_mode = 1
+anchor_left = 0.655
+anchor_top = 0.735
+anchor_right = 0.97
+anchor_bottom = 0.945
+offset_left = 0
+offset_top = 0
+offset_right = 0
+offset_bottom = 0
+custom_minimum_size = Vector2(580, 210)
+
+[node name="DiscardOverlay" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+grow_vertical = 2
+visible = false
+color = Color(0.01, 0.015, 0.03, 0.78)
+
+[node name="Dialog" type="PanelContainer" parent="DiscardOverlay"]
+layout_mode = 1
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -380
+offset_top = -105
+offset_right = 380
+offset_bottom = 105
+theme_override_styles/panel = SubResource("discard")
+
+[node name="Body" type="VBoxContainer" parent="DiscardOverlay/Dialog"]
+layout_mode = 2
+alignment = 1
+theme_override_constants/separation = 16
+
+[node name="Title" type="Label" parent="DiscardOverlay/Dialog/Body"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_fonts/font = ExtResource("bold")
+theme_override_font_sizes/font_size = 28
+theme_override_colors/font_color = Color(0.960784, 0.960784, 0.000000, 1.000000)
+text = "DISCARD YOUR CHANGES?"
+horizontal_alignment = 1
+
+[node name="Detail" type="Label" parent="DiscardOverlay/Dialog/Body"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_fonts/font = ExtResource("regular")
+theme_override_font_sizes/font_size = 17
+theme_override_colors/font_color = Color(0.956863, 0.964706, 0.980392, 1.000000)
+text = "Your current garage selection has not been saved."
+horizontal_alignment = 1
+
+[node name="Actions" type="HBoxContainer" parent="DiscardOverlay/Dialog/Body"]
+layout_mode = 2
+alignment = 1
+theme_override_constants/separation = 14
+
+[node name="Discard" type="Button" parent="DiscardOverlay/Dialog/Body/Actions"]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("medium")
+theme_override_font_sizes/font_size = 20
+theme_override_colors/font_color = Color(0.956863, 0.964706, 0.980392, 1.000000)
+theme_override_styles/normal = SubResource("normal")
+theme_override_styles/hover = SubResource("hover")
+theme_override_styles/pressed = SubResource("pressed")
+theme_override_styles/focus = SubResource("focus")
+text = "DISCARD"
+script = ExtResource("secondary")
+custom_minimum_size = Vector2(150, 46)
+default_minimum_size = Vector2(150, 46)
+
+[node name="KeepEditing" type="Button" parent="DiscardOverlay/Dialog/Body/Actions"]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("medium")
+theme_override_font_sizes/font_size = 20
+theme_override_colors/font_color = Color(0.035294, 0.043137, 0.070588, 1.000000)
+theme_override_styles/normal = SubResource("primary")
+theme_override_styles/hover = SubResource("primary")
+theme_override_styles/pressed = SubResource("primary")
+theme_override_styles/focus = SubResource("focus")
+text = "KEEP EDITING"
+script = ExtResource("primary")
+custom_minimum_size = Vector2(170, 46)
+default_minimum_size = Vector2(170, 46)
+
+[connection signal="pressed" from="Header/Back" to="." method="_on_back_pressed"]
+[connection signal="pressed" from="PaintSelection/Confirm" to="." method="_confirm_selection"]
+[connection signal="pressed" from="DiscardOverlay/Dialog/Body/Actions/Discard" to="." method="_discard_and_back"]
+[connection signal="pressed" from="DiscardOverlay/Dialog/Body/Actions/KeepEditing" to="." method="_hide_discard"]

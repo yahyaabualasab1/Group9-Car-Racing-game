@@ -1,8 +1,257 @@
-[gd_scene load_steps=2 format=3]
+[gd_scene format=3]
 
-[ext_resource type="Script" path="res://scripts/hud/gameplay_hud.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/hud/gameplay_hud.gd" id="hud"]
+[ext_resource type="Theme" path="res://themes/race_fusion_theme.tres" id="theme"]
+[ext_resource type="FontFile" path="res://assets/fonts/Rajdhani-Bold.ttf" id="bold"]
+[ext_resource type="FontFile" path="res://assets/fonts/Rajdhani-SemiBold.ttf" id="medium"]
+[ext_resource type="PackedScene" path="res://scenes/ui/hud/race_position_indicator.tscn" id="position"]
+[ext_resource type="PackedScene" path="res://scenes/ui/hud/race_timer.tscn" id="clock"]
+[ext_resource type="PackedScene" path="res://scenes/ui/hud/lap_counter.tscn" id="laps"]
+[ext_resource type="PackedScene" path="res://scenes/ui/hud/race_progress_indicator.tscn" id="progress"]
+[ext_resource type="PackedScene" path="res://scenes/ui/hud/pause_button.tscn" id="pause"]
+[ext_resource type="PackedScene" path="res://scenes/ui/hud/mini_map.tscn" id="map"]
+[ext_resource type="PackedScene" path="res://scenes/ui/hud/speedometer.tscn" id="speed"]
+[ext_resource type="PackedScene" path="res://scenes/ui/hud/nitro_bar.tscn" id="nitro"]
+[ext_resource type="PackedScene" path="res://scenes/ui/hud/race_countdown.tscn" id="countdown"]
+[ext_resource type="PackedScene" path="res://scenes/ui/hud/race_notification.tscn" id="notice"]
+
+[ext_resource type="PackedScene" path="res://scenes/ui/hud/pause_menu.tscn" id="pause_menu"]
+[ext_resource type="PackedScene" path="res://scenes/ui/hud/developer_race_controls.tscn" id="dev"]
+
+[sub_resource type="StyleBoxFlat" id="panel"]
+bg_color = Color(0.039216, 0.062745, 0.129412, 0.909804)
+border_color = Color(0.333333, 0.447059, 0.549020, 1.000000)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_left = 5
+corner_radius_bottom_right = 5
+
+[sub_resource type="StyleBoxFlat" id="button_secondary"]
+bg_color = Color(0.062745, 0.094118, 0.149020, 1.000000)
+border_color = Color(0.223529, 0.278431, 0.372549, 1.000000)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_left = 5
+corner_radius_bottom_right = 5
 
 [node name="GameplayHUD" type="CanvasLayer"]
 layer = 10
-script = ExtResource("1")
+script = ExtResource("hud")
 
+[node name="Surface" type="Control" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+grow_vertical = 2
+layout_direction = 2
+mouse_filter = 2
+theme = ExtResource("theme")
+
+[node name="DriverMarkers" type="Control" parent="Surface"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="RacePosition" parent="Surface" instance=ExtResource("position")]
+layout_mode = 1
+anchor_left = 0
+anchor_right = 0
+anchor_top = 0
+anchor_bottom = 0
+offset_left = 42
+offset_top = 32
+offset_right = 224
+offset_bottom = 118
+
+[node name="RaceTimer" parent="Surface" instance=ExtResource("clock")]
+layout_mode = 1
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0
+anchor_bottom = 0
+offset_left = -137
+offset_top = 29
+offset_right = 137
+offset_bottom = 117
+
+[node name="LapCounter" parent="Surface" instance=ExtResource("laps")]
+layout_mode = 1
+anchor_left = 1
+anchor_right = 1
+anchor_top = 0
+anchor_bottom = 0
+offset_left = -321
+offset_top = 32
+offset_right = -160
+offset_bottom = 118
+
+[node name="RaceProgress" parent="Surface" instance=ExtResource("progress")]
+layout_mode = 1
+anchor_left = 1
+anchor_right = 1
+anchor_top = 0
+anchor_bottom = 0
+offset_left = -321
+offset_top = 32
+offset_right = -160
+offset_bottom = 118
+visible = false
+
+[node name="Pause" parent="Surface" instance=ExtResource("pause")]
+layout_mode = 1
+anchor_left = 1
+anchor_right = 1
+anchor_top = 0
+anchor_bottom = 0
+offset_left = -149
+offset_top = 32
+offset_right = -42
+offset_bottom = 82
+theme_override_colors/font_color = Color(0.956863, 0.964706, 0.980392, 1.000000)
+theme_override_fonts/font = ExtResource("medium")
+theme_override_font_sizes/font_size = 20
+theme_override_styles/normal = SubResource("button_secondary")
+text = "Ⅱ  PAUSE"
+default_minimum_size = Vector2(0, 0)
+
+[node name="Context" type="Label" parent="Surface"]
+layout_mode = 1
+anchor_left = 1
+anchor_right = 1
+anchor_top = 0
+anchor_bottom = 0
+offset_left = -630
+offset_top = 120
+offset_right = -42
+offset_bottom = 150
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.960784, 0.960784, 0.000000, 1.000000)
+theme_override_fonts/font = ExtResource("bold")
+theme_override_font_sizes/font_size = 17
+text = "RACE UI PREVIEW"
+horizontal_alignment = 2
+
+[node name="TrackMap" type="Panel" parent="Surface"]
+layout_mode = 1
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = 42
+offset_top = -237
+offset_right = 314
+offset_bottom = -36
+mouse_filter = 2
+theme_override_styles/panel = SubResource("panel")
+
+[node name="Caption" type="Label" parent="Surface/TrackMap"]
+layout_mode = 0
+offset_left = 12
+offset_top = 7
+offset_right = 255
+offset_bottom = 32
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.000000, 0.898039, 1.000000, 1.000000)
+theme_override_fonts/font = ExtResource("bold")
+theme_override_font_sizes/font_size = 16
+text = "TRACK MAP"
+
+[node name="Minimap" parent="Surface/TrackMap" instance=ExtResource("map")]
+layout_mode = 0
+offset_left = 11
+offset_top = 38
+offset_right = 261
+offset_bottom = 157
+
+[node name="TrackName" type="Label" parent="Surface/TrackMap"]
+layout_mode = 0
+offset_left = 12
+offset_top = 162
+offset_right = 259
+offset_bottom = 191
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.956863, 0.964706, 0.980392, 1.000000)
+theme_override_fonts/font = ExtResource("bold")
+theme_override_font_sizes/font_size = 20
+text = "NEON DISTRICT"
+
+[node name="SpeedAndNitro" type="Panel" parent="Surface"]
+layout_mode = 1
+anchor_left = 1
+anchor_right = 1
+anchor_top = 1
+anchor_bottom = 1
+offset_left = -348
+offset_top = -246
+offset_right = -42
+offset_bottom = -36
+mouse_filter = 2
+theme_override_styles/panel = SubResource("panel")
+
+[node name="Speedometer" parent="Surface/SpeedAndNitro" instance=ExtResource("speed")]
+layout_mode = 0
+offset_left = 9
+offset_top = 9
+offset_right = 297
+offset_bottom = 164
+
+[node name="NitroBar" parent="Surface/SpeedAndNitro" instance=ExtResource("nitro")]
+layout_mode = 0
+offset_left = 16
+offset_top = 163
+offset_right = 290
+offset_bottom = 205
+
+[node name="Countdown" parent="Surface" instance=ExtResource("countdown")]
+layout_mode = 1
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = -116
+offset_top = -105
+offset_right = 116
+offset_bottom = 72
+visible = false
+
+[node name="Notifications" parent="Surface" instance=ExtResource("notice")]
+layout_mode = 1
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0
+anchor_bottom = 0
+offset_left = -234
+offset_top = 143
+offset_right = 234
+offset_bottom = 226
+visible = false
+
+[node name="DevControls" parent="Surface" instance=ExtResource("dev")]
+visible = false
+
+[node name="PauseOverlay" parent="Surface" instance=ExtResource("pause_menu")]
+visible = false
+
+[connection signal="pressed" from="Surface/Pause" to="." method="toggle_pause"]
+
+[connection signal="resume_requested" from="Surface/PauseOverlay" to="." method="toggle_pause"]
+[connection signal="restart_requested" from="Surface/PauseOverlay" to="." method="_request_restart"]
+[connection signal="settings_requested" from="Surface/PauseOverlay" to="." method="_request_settings"]
+[connection signal="leave_requested" from="Surface/PauseOverlay" to="." method="_request_leave"]
+[connection signal="return_requested" from="Surface/PauseOverlay" to="." method="_request_return"]
+
+[editable path="Surface/PauseOverlay"]

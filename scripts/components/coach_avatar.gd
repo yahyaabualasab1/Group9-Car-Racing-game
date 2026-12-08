@@ -1,13 +1,15 @@
+@tool
 extends Control
 var angle := 0.0:
 	set(value):
 		angle = value
 		queue_redraw()
-var animation := AnimationPlayer.new()
+@onready var animation: AnimationPlayer = $ScanAnimation
 
 func _ready() -> void:
-	add_child(animation)
-	animation.add_animation_library(&"", preload("res://resources/animations/coach_scan.tres"))
+	resized.connect(queue_redraw)
+	if Engine.is_editor_hint():
+		return
 	visibility_changed.connect(_sync_animation)
 	GameSettings.changed.connect(_sync_animation)
 	_sync_animation()
@@ -36,4 +38,3 @@ func _draw() -> void:
 	for x in [-31,13]:
 		draw_line(c+Vector2(x,-4),c+Vector2(x+18,-4),cyan,5,true)
 	draw_line(c+Vector2(-12,34),c+Vector2(12,34),Color("#f5f500"),4,true)
-

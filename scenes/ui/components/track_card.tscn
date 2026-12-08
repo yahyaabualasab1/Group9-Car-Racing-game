@@ -1,8 +1,69 @@
-[gd_scene load_steps=2 format=3]
+[gd_scene format=3]
 
-[ext_resource type="Script" path="res://scripts/components/track_card.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/components/track_card.gd" id="card"]
+[ext_resource type="FontFile" path="res://assets/fonts/Rajdhani-Bold.ttf" id="bold"]
 
 [node name="TrackCard" type="Button"]
+clip_contents = true
 flat = true
-script = ExtResource("1")
+script = ExtResource("card")
 
+[node name="Artwork" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 6
+
+[node name="Wash" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+color = Color(0.031373, 0.05098, 0.101961, 0.027451)
+
+[node name="Caption" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -53.0
+mouse_filter = 2
+color = Color(0.031373, 0.047059, 0.090196, 0.909804)
+
+[node name="TrackName" type="Label" parent="Caption"]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_left = 15.0
+offset_top = 6.0
+offset_right = -120.0
+offset_bottom = 43.0
+mouse_filter = 2
+theme_override_fonts/font = ExtResource("bold")
+theme_override_font_sizes/font_size = 24
+vertical_alignment = 1
+
+[node name="Difficulty" type="Label" parent="Caption"]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -119.0
+offset_top = 11.0
+offset_right = -15.0
+mouse_filter = 2
+theme_override_fonts/font = ExtResource("bold")
+theme_override_font_sizes/font_size = 16
+horizontal_alignment = 2
+
+[node name="Border" type="Panel" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2

@@ -5,8 +5,8 @@ enum Status { READY, NOT_READY, HOST, CONNECTED, DISCONNECTED }
 const DESIGN := preload("res://themes/race_fusion_design.gd")
 const FONT := preload("res://assets/fonts/Rajdhani-Bold.ttf")
 @export var status := Status.CONNECTED
-var _lamp: Panel
-var _text: Label
+@onready var _lamp: Panel = $Lamp
+@onready var _text: Label = $Text
 const STATUS_DATA := {
 	Status.READY: ["READY", Color("#86ffc4")], Status.NOT_READY: ["NOT READY", Color("#ffd091")],
 	Status.HOST: ["HOST", DESIGN.PRIMARY], Status.CONNECTED: ["CONNECTED", DESIGN.CYAN],
@@ -14,19 +14,6 @@ const STATUS_DATA := {
 }
 
 func _ready() -> void:
-	add_theme_constant_override("separation", 8)
-	_lamp = Panel.new()
-	_lamp.custom_minimum_size = Vector2(8, 8)
-	_lamp.size = Vector2(8, 8)
-	_lamp.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	var lamp_style := StyleBoxFlat.new()
-	lamp_style.set_corner_radius_all(4)
-	_lamp.add_theme_stylebox_override("panel", lamp_style)
-	add_child(_lamp)
-	_text = Label.new()
-	_text.add_theme_font_override("font", FONT)
-	_text.add_theme_font_size_override("font_size", 23)
-	add_child(_text)
 	set_status(status)
 
 func set_status(next_status: Status) -> void:

@@ -1,0 +1,94 @@
+# Godot editor component QA
+
+Validated with the Windows Godot 4.7.2 editor. The game was stopped for these checks. An isolated copy of the project was opened in the graphical editor so temporary edits did not propagate to the team source.
+
+## Method and results
+
+- Used the editor scene tree, native Inspector and GDScript workspace. For 34 cases, changed an authored node's `self_modulate` alpha, saved, reopened, verified the saved value, restored the original and saved again. Nested routed instances were opened and selected in the containing page. Their authored children were also checked in the standalone source scenes.
+- In 35 cases the editor displayed the expected scene and exposed a selectable node. The script-only case opened the attached script and did not require saving an edit. The table identifies representative edit targets, with an owning scene root used for the save probe when indicated. Signal names are derived from the control type or attached script. Layout screenshots use the English editor preview.
+- Captured 56 JPEGs from the actual editor window, including all 18 vehicle and finish combinations. The `observations.jsonl` log records the editor checks. Captures and the log live in the working project under `qa_screens/component_verification/`. The team repository excludes this QA evidence directory.
+- Programmatic scene reload occasionally logged an internal Godot editor message. Save, reopen and restore values still matched. The Race Configuration editor capture predates a style correction to restore the yellow fill on Confirm. The code and regression runs include that correction.
+
+## Editor verification
+
+| Case | Godot scene | Local tree selection | Inspector probe | Attached script | Signal | Save/reopen/restore | Evidence | Status |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Main Menu | `res://scenes/main/main_menu.tscn` | `Footer/Assistant` | Button | `components/secondary_button.gd` | pressed | Pass | `01_main_menu.jpg` | Pass |
+| Garage | `res://scenes/main/garage.tscn` | `Showcase/VehicleArtwork` | TextureRect | — | — | Pass | `02_garage.jpg` | Pass |
+| Routed Entry | `res://scenes/main/multiplayer.tscn` | `Entry/RoomAccess/Code` | Owning scene root | `components/input_field.gd` | text_submitted | Pass | `03_multiplayer_entry.jpg` | Pass |
+| Routed 1v1 Lobby | `res://scenes/main/multiplayer.tscn` | `Lobby/RaceTray/Ready` | Owning scene root | `components/secondary_button.gd` | pressed | Pass | `04_multiplayer_lobby.jpg` | Pass |
+| Race Configuration | `res://scenes/main/race_configuration.tscn` | `Content/RaceSummary/Confirm` | Button | `components/primary_button.gd` | pressed | Pass | `05_race_configuration.jpg` | Pass |
+| Gameplay Hud | `res://scenes/ui/hud/gameplay_hud.tscn` | `Surface/SpeedAndNitro/Speedometer` | Control | `hud/speedometer.gd` | — | Pass | `06_gameplay_hud.jpg` | Pass |
+| Pause | `res://scenes/ui/hud/pause_menu.tscn` | `PausePanel/Resume` | Button | `components/primary_button.gd` | pressed | Pass | `07_pause.jpg` | Pass |
+| Race Results | `res://scenes/main/race_results.tscn` | `Actions/Solo/RaceAgain` | Button | `components/primary_button.gd` | pressed | Pass | `08_race_results.jpg` | Pass |
+| Audio | `res://scenes/main/settings.tscn` | `Content/Preferences/Audio/MasterVolume/Field/Slider` | HSlider | — | value_changed | Pass | `09_audio.jpg` | Pass |
+| Graphics | `res://scenes/main/settings.tscn` | `Content/Preferences/Graphics/EffectsQuality/Field/Dropdown` | OptionButton | — | pressed | Pass | `10_graphics.jpg` | Pass |
+| Display | `res://scenes/main/settings.tscn` | `Content/Preferences/Display/WindowMode/Field/Dropdown` | OptionButton | — | pressed | Pass | `11_display.jpg` | Pass |
+| Controls | `res://scenes/main/settings.tscn` | `Content/Preferences/Controls/Pause/Field/Binding` | Button | `components/secondary_button.gd` | pressed | Pass | `12_controls.jpg` | Pass |
+| Language | `res://scenes/main/settings.tscn` | `Content/Preferences/Language/InterfaceLanguage/Field/Dropdown` | OptionButton | — | pressed | Pass | `13_language.jpg` | Pass |
+| Fusion Ai | `res://scenes/main/fusion_ai.tscn` | `Conversation/Editor` | TextEdit | `components/coach_input.gd` | submitted | Pass | `14_fusion_ai.jpg` | Pass |
+| Vortex Gt | `res://scenes/race/vehicles/vortex_gt.tscn` | `.` | CharacterBody2D | `race/preview_car.gd` | — | Pass | `15_vortex_gt.jpg` | Pass |
+| Phantom Rx | `res://scenes/race/vehicles/phantom_rx.tscn` | `.` | CharacterBody2D | `race/preview_car.gd` | — | Pass | `16_phantom_rx.jpg` | Pass |
+| Inferno Rs | `res://scenes/race/vehicles/inferno_rs.tscn` | `.` | CharacterBody2D | `race/preview_car.gd` | — | Pass | `17_inferno_rs.jpg` | Pass |
+| Paint | `res://scenes/main/garage.tscn` | `PaintSelection/Swatches/Purple` | Button | `components/paint_swatch.gd` | pressed | Pass | `18_paint.jpg` | Pass |
+| Neon District | `res://scenes/race/tracks/neon_district.tscn` | `Gates/Checkpoint1` | Area2D | `race/race_gate.gd` | vehicle_crossed | Pass | `19_neon_district.jpg` | Pass |
+| Port After Dark | `res://scenes/race/tracks/port_after_dark.tscn` | `Gates/Checkpoint1` | Area2D | `race/race_gate.gd` | vehicle_crossed | Pass | `20_port_after_dark.jpg` | Pass |
+| Midnight Ridge | `res://scenes/race/tracks/midnight_ridge.tscn` | `Gates/Checkpoint1` | Area2D | `race/race_gate.gd` | vehicle_crossed | Pass | `21_midnight_ridge.jpg` | Pass |
+| TileSet brushes | `res://scenes/demos/neon_district_tileset_demo.tscn` | `Road` | TileMapLayer | — | — | Pass | `22_tileset.jpg` | Pass on shared Road; see native test below |
+| Terrain sets | `res://scenes/demos/port_after_dark_tileset_demo.tscn` | `Road` | TileMapLayer | — | — | Pass | `23_terrains.jpg` | Pass on shared Road; see native test below |
+| Custom Data layers | `res://scenes/demos/midnight_ridge_tileset_demo.tscn` | `Road` | TileMapLayer | — | — | Pass | `24_custom_data.jpg` | Pass on shared Road; see native test below |
+| Button | `res://scenes/ui/components/primary_button.tscn` | `.` | Button | `components/primary_button.gd` | pressed | Pass | `25_button.jpg` | Pass |
+| Player Card | `res://scenes/ui/components/lobby_player_card.tscn` | `Content/Vehicle/Invite` | Button | `components/secondary_button.gd` | pressed | Pass | `26_player_card.jpg` | Pass |
+| Vehicle Card | `res://scenes/main/garage.tscn` | `VehicleSelection/Cards/PhantomRX` | Button | — | pressed | Pass | `27_vehicle_card.jpg` | Pass |
+| Hud Widget | `res://scenes/ui/hud/speedometer.tscn` | `SpeedValue` | Label | — | — | Pass | `28_hud_widget.jpg` | Pass |
+| Chat Template | `res://scenes/ui/components/coach_reply.tscn` | `Card/Content/Message` | Label | — | — | Pass | `29_chat_template.jpg` | Pass |
+| Attached Script | `res://scenes/main/multiplayer_entry.tscn` | `.` | Control | `screens/multiplayer_entry.gd` | — | Script opened | `30_attached_script.jpg` | Pass |
+| Popup | `res://scenes/ui/components/popup_dialog.tscn` | `Content/Actions/Confirm` | Button | `components/primary_button.gd` | pressed | Pass | `31_popup.jpg` | Pass |
+| Asset Workbench | `res://scenes/demos/asset_workbench.tscn` | `Atlas` | TextureRect | — | — | Pass | `32_asset_workbench.jpg` | Pass |
+| Standalone Entry | `res://scenes/main/multiplayer_entry.tscn` | `RoomAccess/Code` | LineEdit | `components/input_field.gd` | text_submitted | Pass | `33_multiplayer_entry_source.jpg` | Pass |
+| Standalone Lobby | `res://scenes/main/multiplayer_lobby.tscn` | `RaceTray/Start` | Button | `components/primary_button.gd` | pressed | Pass | `34_multiplayer_lobby_source.jpg` | Pass |
+| Main entry scene | `res://scenes/main/main.tscn` | `MainMenu/Footer/Assistant` | Owning scene root | `components/secondary_button.gd` | pressed | Pass | `35_main_final.jpg` | Pass |
+
+### Vehicle paint verification
+
+Each named car was opened using the Local scene tree. Each finish was assigned in the Inspector, the shader input changed to the expected finish and a screenshot was captured with the game stopped.
+
+| Vehicle | Verified finishes |
+| --- | --- |
+| VORTEX GT | `cyan` · `yellow` · `red` · `purple` · `white` · `black` |
+| PHANTOM RX | `cyan` · `yellow` · `red` · `purple` · `white` · `black` |
+| INFERNO RS | `cyan` · `yellow` · `red` · `purple` · `white` · `black` |
+
+## Native TileMap and TileSet editor
+
+Used the actual Neon District demo window with the game stopped and edited the shared Road resource used by all three demos.
+
+1. Selected the native Road TileMapLayer, opened its Terrains dock, selected Asphalt, drew a short section with the line tool, and saved the scene.
+2. Erased the same cells and saved again. The saved scene's SHA-256 matched its original.
+3. Opened `resources/tilesets/racing_road_tileset.tres` from the Inspector, expanded Terrain Sets, temporarily changed the Asphalt name, and verified the name in the saved resource.
+4. Selected an individual atlas tile in the native TileSet editor and expanded its Terrain Peering Bits and Custom Data. Temporarily changed the cell's `speed_multiplier` from 0.88 to 1.0 and verified the serialized change.
+5. Undid the temporary edits. The saved resource's SHA-256 matched its original.
+
+Evidence in the working project's QA directory includes `36_tileset_native_data.jpg` and `37_tilemap_native_terrain.jpg`. The team repository opened in the actual Godot editor on `main.tscn` in 2D, with `MainMenu/Footer/Assistant` selected. See `38_team_repository_main_menu.jpg`.
+
+## Runtime regression
+
+| Run | Result |
+| --- | --- |
+| Clean import from the Git-ready folder | Pass |
+| Phase 4 | Pass. Room entry, readiness and lobby flow |
+| Phase 5 | Pass. Configurations, context restrictions and navigation |
+| Phase 6 | Pass. Scripted race and HUD telemetry |
+| Phase 7 | Pass. Pause, results and rematch |
+| Phase 8 | Pass. Settings and local assistant |
+| Phase 9 | Pass. Asset load, TileSet terrain and metadata APIs, audio and localization |
+| Final suite | Pass. Authored scene nodes before _ready and end-to-end UI coverage |
+| Graphical final suite | Pass at 1280 × 720, 1440 × 810, 1920 × 1080 fullscreen and 1024 × 768 |
+
+## Coverage boundaries
+
+- Manual TileMap and TileSet editing sampled the shared Road only. Phase 9 covers all four TileSet resources, tile sizes, metadata layers and terrain operations with engine APIs. Individual themed tiles were not all edited manually.
+- The table samples changes across the scene inventory. It does not certify every Inspector property, every node in each instance or every signal under live gameplay conditions. See the [acceptance checklist](EDITOR_ACCEPTANCE_CHECKLIST.md) for exact steps to extend coverage.
+- Environment art still groups individual buildings, trees and smaller scenery inside scripted drawing batches. Some display geometry is drawn by scripts, while its labels and value controls are separately editable. Live race timing, chat replies and opponent state require the running demo or an integration provider.
+- Re-reviewed both team reference recordings for the scene tree, Sprite2D, CollisionShape2D, timers, animation frames and attached scripts. Mapped the first five Net Ninja lessons using the public course outline. Full video playback was unavailable. [Godot 4 Crash Course](https://netninja.dev/p/godot-4-crash-course)
+- Editor screenshots capture the handover. No video recording was produced.

@@ -6,7 +6,6 @@ signal race_finished(result: Dictionary)
 signal results_presented(result: Dictionary)
 signal leave_race_requested(session_id: String, destination: String)
 
-const MAIN_MENU := preload("res://scripts/screens/main_menu.gd")
 const GARAGE_SCENE := preload("res://scenes/main/garage.tscn")
 const MULTIPLAYER_SCENE := preload("res://scenes/main/multiplayer.tscn")
 const RACE_SCENE := preload("res://scenes/main/race_configuration.tscn")
@@ -20,7 +19,7 @@ const ASSISTANT := preload("res://scenes/main/fusion_ai.tscn")
 
 var _settings: Control
 var _assistant: Control
-var _menu: Control
+@onready var _menu: Control = $MainMenu
 var _garage: Control
 var _multiplayer: Control
 var _race: Control
@@ -35,9 +34,6 @@ func _ready() -> void:
 	get_tree().auto_accept_quit = false
 	layout_direction = Control.LAYOUT_DIRECTION_LTR
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	_menu = MAIN_MENU.new()
-	_menu.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	add_child(_menu)
 	_watch_score(_menu, "menu")
 	_menu.screen_requested.connect(_on_screen_requested)
 

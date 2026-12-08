@@ -5,4 +5,6 @@
 [node name="IconButton" type="Button"]
 custom_minimum_size = Vector2(44, 44)
 layout_mode = 2
+text = "×"
+tooltip_text = "Icon action"
 script = ExtResource("1")

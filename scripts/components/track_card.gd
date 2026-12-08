@@ -1,56 +1,33 @@
+@tool
 extends Button
 ## A keyboard-focusable track thumbnail with an independent selection style.
 
 const DESIGN := preload("res://themes/race_fusion_design.gd")
-const BOLD := preload("res://assets/fonts/Rajdhani-Bold.ttf")
+const TRACKS := preload("res://scripts/data/track_catalog.gd")
+
+@export_enum("neon_district", "port_after_dark", "midnight_ridge") var track_id := "neon_district":
+	set(value):
+		track_id = value
+		if is_node_ready():
+			_apply_track()
+@export var editor_selected := false:
+	set(value):
+		editor_selected = value
+		if Engine.is_editor_hint() and is_node_ready():
+			selected = value
+			_update_border()
 
 var selected := false
-var track: Dictionary
-var crop: TextureRect
 var feedback: Tween
-var overlay: Panel
+@onready var crop: TextureRect = $Artwork
+@onready var overlay: Panel = $Border
 
 func _ready() -> void:
-	focus_mode = FOCUS_ALL
-	clip_contents = true
-	crop = TextureRect.new()
-	crop.texture = load(track.art)
-	crop.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-	crop.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
-	crop.mouse_filter = MOUSE_FILTER_IGNORE
-	add_child(crop)
-	crop.set_anchors_and_offsets_preset(PRESET_FULL_RECT)
-	var wash := ColorRect.new()
-	wash.color = Color("#080d1a07")
-	wash.mouse_filter = MOUSE_FILTER_IGNORE
-	add_child(wash)
-	wash.set_anchors_and_offsets_preset(PRESET_FULL_RECT)
-	var caption_bar := ColorRect.new()
-	caption_bar.color = Color("#080c17e8")
-	caption_bar.mouse_filter = MOUSE_FILTER_IGNORE
-	add_child(caption_bar)
-	caption_bar.set_anchors_and_offsets_preset(PRESET_BOTTOM_WIDE)
-	caption_bar.offset_top = -53
-	var title := _label(track.name, 24, DESIGN.TEXT)
-	caption_bar.add_child(title)
-	title.set_anchors_and_offsets_preset(PRESET_TOP_WIDE)
-	title.offset_left = 15
-	title.offset_right = -120
-	title.offset_top = 6
-	title.offset_bottom = 43
-	title.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-	var difficulty := _label(track.difficulty, 16, track.accent)
-	difficulty.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
-	caption_bar.add_child(difficulty)
-	difficulty.set_anchors_and_offsets_preset(PRESET_TOP_RIGHT)
-	difficulty.offset_left = -119
-	difficulty.offset_right = -15
-	difficulty.offset_top = 11
-	overlay = Panel.new()
-	overlay.mouse_filter = MOUSE_FILTER_IGNORE
-	add_child(overlay)
-	overlay.set_anchors_and_offsets_preset(PRESET_FULL_RECT)
-	tooltip_text = track.description
+	_apply_track()
+	if Engine.is_editor_hint():
+		selected = editor_selected
+		_update_border()
+		return
 	mouse_entered.connect(func(): _animate_photo(1.06); _update_border())
 	mouse_exited.connect(func(): _animate_photo(1.0); _update_border())
 	button_down.connect(func(): _animate_photo(1.0))
@@ -83,12 +60,13 @@ func _update_border() -> void:
 	border.set_border_width_all(5 if has_focus() else (3 if active else 1))
 	overlay.add_theme_stylebox_override("panel", border)
 
-func _label(copy: String, points: int, color: Color) -> Label:
-	var result := Label.new()
-	result.text = copy
-	result.add_theme_font_override("font", BOLD)
-	result.add_theme_font_size_override("font_size", points)
-	result.add_theme_color_override("font_color", color)
-	result.mouse_filter = MOUSE_FILTER_IGNORE
-	return result
-
+func _apply_track() -> void:
+	var track := TRACKS.by_id(track_id)
+	if track.is_empty():
+		return
+	crop.texture = load(track.art)
+	$Caption/TrackName.text = track.name
+	$Caption/TrackName.add_theme_color_override("font_color", DESIGN.TEXT)
+	$Caption/Difficulty.text = track.difficulty
+	$Caption/Difficulty.add_theme_color_override("font_color", track.accent)
+	tooltip_text = track.description

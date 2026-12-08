@@ -1,7 +1,83 @@
-[gd_scene load_steps=2 format=3]
+[gd_scene format=3]
 
-[ext_resource type="Script" path="res://scripts/components/player_card.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/components/player_card.gd" id="root"]
+[ext_resource type="PackedScene" path="res://scenes/ui/components/player_status_indicator.tscn" id="status"]
+[ext_resource type="FontFile" path="res://assets/fonts/Rajdhani-SemiBold.ttf" id="medium"]
+
+[sub_resource type="StyleBoxFlat" id="driver"]
+bg_color = Color(0.078431, 0.098039, 0.137255, 1.000000)
+border_color = Color(0.000000, 0.890196, 1.000000, 0.200000)
+border_width_left = 1
+content_margin_left = 12
+border_width_right = 1
+content_margin_right = 12
+border_width_top = 1
+content_margin_top = 12
+border_width_bottom = 1
+content_margin_bottom = 12
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_left = 6
+corner_radius_bottom_right = 6
+
+[sub_resource type="StyleBoxFlat" id="avatar"]
+bg_color = Color(0.960784, 0.960784, 0.000000, 1.000000)
+border_color = Color(0.960784, 0.960784, 0.000000, 1.000000)
+border_width_left = 1
+content_margin_left = 0
+border_width_right = 1
+content_margin_right = 0
+border_width_top = 1
+content_margin_top = 0
+border_width_bottom = 1
+content_margin_bottom = 0
+corner_radius_top_left = 21
+corner_radius_top_right = 21
+corner_radius_bottom_left = 21
+corner_radius_bottom_right = 21
 
 [node name="PlayerCard" type="PanelContainer"]
+script = ExtResource("root")
+theme_override_styles/panel = SubResource("driver")
+
+[node name="Row" type="HBoxContainer" parent="."]
 layout_mode = 2
-script = ExtResource("1")
+theme_override_constants/separation = 12
+
+[node name="Avatar" type="PanelContainer" parent="Row"]
+layout_mode = 2
+custom_minimum_size = Vector2(42,42)
+theme_override_styles/panel = SubResource("avatar")
+
+[node name="Initial" type="Label" parent="Row/Avatar"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.035294, 0.043137, 0.070588, 1.000000)
+theme_override_fonts/font = ExtResource("medium")
+theme_override_font_sizes/font_size = 22
+text = "N"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Details" type="VBoxContainer" parent="Row"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Name" type="Label" parent="Row/Details"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.956863, 0.964706, 0.980392, 1.000000)
+theme_override_fonts/font = ExtResource("medium")
+theme_override_font_sizes/font_size = 18
+text = "NIGHTDRIVER"
+
+[node name="Level" type="Label" parent="Row/Details"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.572549, 0.600000, 0.658824, 1.000000)
+theme_override_fonts/font = ExtResource("medium")
+theme_override_font_sizes/font_size = 13
+text = "LEVEL 12"
+
+[node name="Status" parent="Row/Details" instance=ExtResource("status")]
+layout_mode = 2

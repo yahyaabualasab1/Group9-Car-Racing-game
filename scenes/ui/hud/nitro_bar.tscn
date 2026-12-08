@@ -1,8 +1,45 @@
-[gd_scene load_steps=2 format=3]
+[gd_scene format=3]
 
-[ext_resource type="Script" path="res://scripts/hud/nitro_bar.gd" id="1"]
+[ext_resource type="Theme" path="res://themes/race_fusion_theme.tres" id="theme"]
+[ext_resource type="Script" path="res://scripts/hud/nitro_bar.gd" id="root"]
+[ext_resource type="FontFile" path="res://assets/fonts/Rajdhani-Bold.ttf" id="bold"]
 
 [node name="NitroBar" type="Control"]
+layout_mode = 0
+anchors_preset = 15
+grow_horizontal = 2
+grow_vertical = 2
+layout_direction = 2
+theme = ExtResource("theme")
+script = ExtResource("root")
 mouse_filter = 2
-script = ExtResource("1")
+offset_right = 274
+offset_bottom = 42
 
+[node name="Status" type="Label" parent="."]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 220
+offset_bottom = 21
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.960784, 0.960784, 0.000000, 1.000000)
+theme_override_fonts/font = ExtResource("bold")
+theme_override_font_sizes/font_size = 18
+text = "NITRO  /  FULL"
+horizontal_alignment = 0
+vertical_alignment = 1
+
+[node name="Percentage" type="Label" parent="."]
+layout_mode = 0
+offset_left = 208
+offset_top = 0
+offset_right = 274
+offset_bottom = 21
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.956863, 0.964706, 0.980392, 1.000000)
+theme_override_fonts/font = ExtResource("bold")
+theme_override_font_sizes/font_size = 19
+text = "100%"
+horizontal_alignment = 2
+vertical_alignment = 1
