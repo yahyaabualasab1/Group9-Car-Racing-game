@@ -1,3 +1,4 @@
+@tool
 extends Node2D
 ## Wires the demo world, telemetry provider and independent HUD together.
 
@@ -11,6 +12,21 @@ const CAR_SCENES := {
 	"phantom_rx": preload("res://scenes/race/vehicles/phantom_rx.tscn"),
 	"inferno_rs": preload("res://scenes/race/vehicles/inferno_rs.tscn"),
 }
+const LEVELS := preload("res://scripts/data/difficulty_presets.gd")
+const ROUTE := preload("res://scripts/race/preview_route.gd")
+
+@export_enum("Easy", "Medium", "Hard") var editor_difficulty := 0:
+	set(value):
+		editor_difficulty = value
+		if Engine.is_editor_hint() and is_node_ready():
+			_show_editor_difficulty()
+
+@export var editor_show_track_vehicles := true:
+	set(value):
+		editor_show_track_vehicles = value
+		if Engine.is_editor_hint() and is_node_ready():
+			_show_editor_difficulty()
+
 const TRACKS := preload("res://scripts/data/track_catalog.gd")
 
 var provider: PROVIDER
@@ -24,6 +40,10 @@ func setup(settings: Dictionary, roster: Array[Dictionary], local_id: String, co
 	provider = PROVIDER.new(settings, roster, local_id, code)
 
 func _ready() -> void:
+	if Engine.is_editor_hint():
+		set_process(false)
+		_show_editor_difficulty()
+		return
 	if provider == null:
 		var driver := UIState.local_loadout()
 		driver.merge({"id": UIState.LOCAL_PLAYER_ID, "connected": true})
@@ -57,6 +77,25 @@ func _ready() -> void:
 	if "--developer-mode" in OS.get_cmdline_user_args():
 		_bind_dev_controls()
 	provider.begin()
+
+func _show_editor_difficulty() -> void:
+	var level: Dictionary = LEVELS.LEVELS[editor_difficulty]
+	for track: Node2D in $World.get_children():
+		track.visible = track.track_id == level.track_id
+		track.get_node("PreviewVehicles").visible = track.visible and editor_show_track_vehicles
+	$Vehicles.visible = not editor_show_track_vehicles
+	var surface := $GameplayHUD/Surface
+	surface.get_node("RacePosition/Caption").text = "RACE UI PREVIEW"
+	surface.get_node("RacePosition/Value").text = level.title
+	surface.get_node("LapCounter/Value").text = "1 / %d" % level.laps
+	surface.get_node("RaceTimer/Caption").text = "ELAPSED TIME"
+	surface.get_node("RaceTimer/Value").text = "00:00.00"
+	surface.get_node("TimePolicy").text = level.limit_label
+	surface.get_node("TimePolicy").show()
+	surface.get_node("TrackMap/TrackName").text = TRACKS.by_id(level.track_id).name
+	var course := ROUTE.new({"track_id": level.track_id, "mode_id": "circuit"})
+	surface.get_node("TrackMap/Minimap").set_layout(course.normalized)
+	surface.get_node("PauseOverlay/PausePanel/Summary").text = "%s\n%s\n%s" % [level.title, level.lap_label, level.limit_label]
 
 func _apply_demo_model(slot: Node2D, vehicle_id: String) -> void:
 	if slot.vehicle_id == vehicle_id:

@@ -179,7 +179,7 @@ func run() -> void:
 
 func _enter_solo(track: String, mode: String, vehicle: String, paint: String) -> void:
 	UIState.commit_vehicle(vehicle, paint)
-	router._menu._navigation.buttons[&"race_configuration"].pressed.emit()
+	router._open_race(UIState.solo_race(), "solo", false, router._menu)
 	var editor: Control = router._race
 	editor._select_track(track)
 	editor._select_mode(mode)

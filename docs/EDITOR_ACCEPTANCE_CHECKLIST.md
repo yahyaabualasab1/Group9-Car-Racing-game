@@ -134,9 +134,10 @@ Open each path through FileSystem. Use 2D, Scene → Local and Inspector with th
 - [ ] Open GameplayLayout's source. Select TrackBoundaries/LeftEdge, DrivableSurface/RoadSection000 and Respawns/Sector1Respawn in all layouts. Inspect both harbor variants, then move one harbor obstacle, inspect its Footprint and return it to its original transform.
 - [ ] In a TileMap demo, open the TileSet from Road, select an atlas cell and verify all six Custom Data layers. See [Gameplay Handover](GAMEPLAY_HANDOVER.md) for the physics layer proposal.
 
-## Difficulty and circuit visual pass
 
-- [ ] In Race Configuration, select each card and its LevelTitle, LapCount, TimeLimit and CircuitPreview. Verify 1 / no limit, 3 / fixed limit and 5 / shorter limit. Switch language and check the card text.
-- [ ] Open Neon District and compare to the previous layout. Open Port After Dark with Editor Mode set to Circuit and open Midnight Ridge. Trace each complete road and inspect the Route seam.
-- [ ] In Midnight Ridge select an individual RockObstacles child. Temporarily change its rotation, position or scale, save, reopen and restore. Inspect a separate player or opponent instance under Race Preview → Vehicles.
-- [ ] In F5 select each card and compare its new circuit diagram to the runtime track and HUD minimap. Keep track of legacy settings separately. Medium's current Circuit demo accepts three laps without a cap. Hard can only be launched in the existing Sprint or Time Trial demo. The end-to-end approval remains blocked until the preset and timer state are wired.
+## Fixed solo verification
+
+- [ ] Open the difficulty scene with the game stopped. Change the root's Editor Difficulty and verify each card, route, review, Start Race and Back.
+- [ ] Open Race Preview and switch Editor Difficulty to inspect all three loops, both cars, the HUD and minimap. Show PauseOverlay from its eye icon. In Race Results set Editor Result to Solo and switch Editor Difficulty.
+- [ ] In Port and Midnight Ridge open GameplayLayout and inspect both edge chains, drivable sections and respawns. Confirm separate checkpoint shapes and spawn markers. In Midnight Ridge inspect all seven RockObstacles/…/Footprint polygons and check Disabled.
+- [ ] From F5 run every fixed difficulty through Pause and Results. Verify the simulated lap values and the separate time policy. Repeat with Arabic enabled.

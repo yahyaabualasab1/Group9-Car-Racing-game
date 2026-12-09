@@ -322,20 +322,6 @@ offset_bottom = 174
 mouse_filter = 2
 script = ExtResource("route")
 
-[node name="DemoMapCaption" type="Label" parent="Content/TrackShowcase/RouteMap"]
-layout_mode = 0
-offset_left = 14
-offset_top = 163
-offset_right = 254
-offset_bottom = 185
-mouse_filter = 2
-theme_override_colors/font_color = Color(0.94, 0.952, 1, 1)
-theme_override_fonts/font = ExtResource("bold")
-theme_override_font_sizes/font_size = 13
-text = "CURRENT DEMO MODE"
-horizontal_alignment = 0
-vertical_alignment = 1
-
 [node name="Outline" type="Panel" parent="Content/TrackShowcase"]
 layout_mode = 0
 offset_left = 0
@@ -363,7 +349,7 @@ mouse_filter = 2
 theme_override_colors/font_color = Color(0.000000, 0.898039, 1.000000, 1.000000)
 theme_override_fonts/font = ExtResource("bold")
 theme_override_font_sizes/font_size = 22
-text = "DIFFICULTY SELECT  /  DESIGN TARGETS"
+text = "TRACK SELECT"
 
 [node name="Cards" type="HBoxContainer" parent="Content/TrackSelect"]
 layout_mode = 0
@@ -400,230 +386,15 @@ size_flags_horizontal = 3
 track_id = "neon_district"
 editor_selected = true
 
-[node name="Difficulty" parent="Content/TrackSelect/Cards/NeonDistrict/Caption" index="1"]
-visible = false
-
-[node name="TrackName" parent="Content/TrackSelect/Cards/NeonDistrict/Caption" index="0"]
-offset_left = 12.0
-offset_top = 0.0
-offset_right = -10.0
-offset_bottom = 26.0
-theme_override_font_sizes/font_size = 21
-
-[node name="RulesBackplate" type="ColorRect" parent="Content/TrackSelect/Cards/NeonDistrict"]
-offset_right = 378.0
-offset_bottom = 36.0
-mouse_filter = 2
-color = Color(0.031, 0.047, 0.09, 0.93)
-
-[node name="CircuitPreview" type="Line2D" parent="Content/TrackSelect/Cards/NeonDistrict"]
-points = PackedVector2Array(260.57, 54.47, 259.96, 52.17, 260.08, 48.85, 260.81, 44.9, 262.01, 40.74, 263.55, 36.76, 265.31, 33.36, 267.16, 30.95, 269.43, 29.27, 272.44, 27.79, 276.02, 26.53, 279.98, 25.48, 284.15, 24.65, 288.36, 24.05, 292.43, 23.67, 297.33, 23.54, 303.73, 23.66, 310.96, 23.97, 318.39, 24.45, 325.35, 25.05, 331.2, 25.74, 335.28, 26.47, 338.05, 27.43, 340.36, 28.75, 342.18, 30.31, 343.49, 31.99, 344.26, 33.67, 344.47, 35.23, 344.07, 36.55, 342.72, 37.89, 340.26, 39.5, 337.04, 41.23, 333.39, 42.95, 329.65, 44.51, 326.14, 45.79, 323.2, 46.63, 320.32, 46.97, 316.94, 46.92, 313.26, 46.65, 309.52, 46.33, 305.93, 46.11, 302.72, 46.15, 300.12, 46.63, 297.92, 47.84, 295.74, 49.76, 293.57, 52.1, 291.4, 54.54, 289.22, 56.8, 287.0, 58.55, 284.74, 59.51, 281.84, 59.77, 278.03, 59.65, 273.73, 59.18, 269.39, 58.41, 265.46, 57.34, 262.37, 56.02)
-closed = true
-width = 2.7
-default_color = Color(0.321569, 0.937255, 1, 1)
-joint_mode = 2
-antialiased = true
-position = Vector2(0, 13)
-
-[node name="LevelTitle" type="Label" parent="Content/TrackSelect/Cards/NeonDistrict"]
-layout_mode = 0
-offset_left = 12
-offset_top = 2
-offset_right = 364
-offset_bottom = 34
-mouse_filter = 2
-theme_override_colors/font_color = Color(0.321569, 0.937255, 1, 1)
-theme_override_fonts/font = ExtResource("bold")
-theme_override_font_sizes/font_size = 23
-text = "LEVEL 1 – EASY"
-horizontal_alignment = 0
-vertical_alignment = 1
-
-[node name="LapCount" type="Label" parent="Content/TrackSelect/Cards/NeonDistrict"]
-layout_mode = 0
-offset_left = 12
-offset_top = 107
-offset_right = 82
-offset_bottom = 135
-mouse_filter = 2
-theme_override_colors/font_color = Color(0.94, 0.952, 1, 1)
-theme_override_fonts/font = ExtResource("bold")
-theme_override_font_sizes/font_size = 18
-text = "1 LAP"
-horizontal_alignment = 0
-vertical_alignment = 1
-
-[node name="TimeLimit" type="Label" parent="Content/TrackSelect/Cards/NeonDistrict"]
-layout_mode = 0
-offset_left = 85
-offset_top = 107
-offset_right = 367
-offset_bottom = 135
-mouse_filter = 2
-theme_override_colors/font_color = Color(0.321569, 0.937255, 1, 1)
-theme_override_fonts/font = ExtResource("bold")
-theme_override_font_sizes/font_size = 17
-text = "NO TIME LIMIT"
-horizontal_alignment = 2
-vertical_alignment = 1
-
 [node name="PortAfterDark" parent="Content/TrackSelect/Cards" instance=ExtResource("card")]
 layout_mode = 2
 size_flags_horizontal = 3
 track_id = "port_after_dark"
 
-[node name="Difficulty" parent="Content/TrackSelect/Cards/PortAfterDark/Caption" index="1"]
-visible = false
-
-[node name="TrackName" parent="Content/TrackSelect/Cards/PortAfterDark/Caption" index="0"]
-offset_left = 12.0
-offset_top = 0.0
-offset_right = -10.0
-offset_bottom = 26.0
-theme_override_font_sizes/font_size = 21
-
-[node name="RulesBackplate" type="ColorRect" parent="Content/TrackSelect/Cards/PortAfterDark"]
-offset_right = 378.0
-offset_bottom = 36.0
-mouse_filter = 2
-color = Color(0.031, 0.047, 0.09, 0.93)
-
-[node name="CircuitPreview" type="Line2D" parent="Content/TrackSelect/Cards/PortAfterDark"]
-points = PackedVector2Array(260.78, 59.23, 258.04, 58.32, 256.07, 56.99, 254.73, 55.3, 253.91, 53.3, 253.47, 51.04, 253.3, 48.57, 253.28, 45.93, 253.36, 43.17, 253.66, 40.36, 254.2, 37.57, 255.03, 34.87, 256.18, 32.35, 257.71, 30.08, 259.64, 28.15, 262.06, 26.72, 264.93, 25.82, 268.13, 25.34, 271.54, 25.17, 275.02, 25.19, 278.47, 25.29, 281.75, 25.35, 284.44, 25.82, 286.34, 27.08, 287.67, 28.91, 288.67, 31.07, 289.56, 33.33, 290.58, 35.47, 291.94, 37.25, 293.88, 38.5, 296.37, 39.25, 299.21, 39.58, 302.21, 39.56, 305.18, 39.27, 307.91, 38.8, 310.23, 38.23, 311.97, 37.19, 313.23, 35.41, 314.21, 33.12, 315.07, 30.55, 316.0, 27.92, 317.18, 25.46, 318.8, 23.39, 321.08, 21.91, 323.95, 21.06, 327.2, 20.8, 330.59, 21.09, 333.88, 21.9, 336.84, 23.19, 339.24, 24.93, 340.96, 27.21, 342.12, 30.03, 342.82, 33.26, 343.16, 36.73, 343.25, 40.3, 343.18, 43.82, 343.06, 47.12, 342.45, 50.1, 340.99, 52.74, 338.86, 55.01, 336.24, 56.92, 333.32, 58.44, 330.28, 59.56, 327.31, 60.28, 323.72, 60.74, 318.95, 61.12, 313.4, 61.41, 307.44, 61.63, 301.47, 61.78, 295.88, 61.86, 291.06, 61.89, 286.61, 61.83, 281.95, 61.64, 277.25, 61.35, 272.63, 60.95, 268.25, 60.46, 264.25, 59.88)
-closed = true
-width = 2.7
-default_color = Color(1, 0.706, 0.388, 1)
-joint_mode = 2
-antialiased = true
-position = Vector2(0, 13)
-
-[node name="LevelTitle" type="Label" parent="Content/TrackSelect/Cards/PortAfterDark"]
-layout_mode = 0
-offset_left = 12
-offset_top = 2
-offset_right = 364
-offset_bottom = 34
-mouse_filter = 2
-theme_override_colors/font_color = Color(1, 0.706, 0.388, 1)
-theme_override_fonts/font = ExtResource("bold")
-theme_override_font_sizes/font_size = 23
-text = "LEVEL 2 – MEDIUM"
-horizontal_alignment = 0
-vertical_alignment = 1
-
-[node name="LapCount" type="Label" parent="Content/TrackSelect/Cards/PortAfterDark"]
-layout_mode = 0
-offset_left = 12
-offset_top = 107
-offset_right = 82
-offset_bottom = 135
-mouse_filter = 2
-theme_override_colors/font_color = Color(0.94, 0.952, 1, 1)
-theme_override_fonts/font = ExtResource("bold")
-theme_override_font_sizes/font_size = 18
-text = "3 LAPS"
-horizontal_alignment = 0
-vertical_alignment = 1
-
-[node name="TimeLimit" type="Label" parent="Content/TrackSelect/Cards/PortAfterDark"]
-layout_mode = 0
-offset_left = 85
-offset_top = 107
-offset_right = 367
-offset_bottom = 135
-mouse_filter = 2
-theme_override_colors/font_color = Color(1, 0.706, 0.388, 1)
-theme_override_fonts/font = ExtResource("bold")
-theme_override_font_sizes/font_size = 17
-text = "FIXED TIME LIMIT"
-horizontal_alignment = 2
-vertical_alignment = 1
-
 [node name="MidnightRidge" parent="Content/TrackSelect/Cards" instance=ExtResource("card")]
 layout_mode = 2
 size_flags_horizontal = 3
 track_id = "midnight_ridge"
-
-[node name="Difficulty" parent="Content/TrackSelect/Cards/MidnightRidge/Caption" index="1"]
-visible = false
-
-[node name="TrackName" parent="Content/TrackSelect/Cards/MidnightRidge/Caption" index="0"]
-offset_left = 12.0
-offset_top = 0.0
-offset_right = -10.0
-offset_bottom = 26.0
-theme_override_font_sizes/font_size = 21
-
-[node name="RulesBackplate" type="ColorRect" parent="Content/TrackSelect/Cards/MidnightRidge"]
-offset_right = 378.0
-offset_bottom = 36.0
-mouse_filter = 2
-color = Color(0.031, 0.047, 0.09, 0.93)
-
-[node name="CircuitPreview" type="Line2D" parent="Content/TrackSelect/Cards/MidnightRidge"]
-points = PackedVector2Array(256.17, 55.59, 257.91, 55.14, 260.23, 54.1, 263.0, 52.7, 266.08, 51.15, 269.36, 49.66, 272.69, 48.46, 275.95, 47.75, 279.83, 47.55, 284.81, 47.67, 290.47, 47.98, 296.37, 48.37, 302.06, 48.72, 307.12, 48.93, 311.11, 48.87, 314.65, 48.52, 318.48, 47.96, 322.34, 47.24, 325.99, 46.41, 329.17, 45.53, 331.62, 44.65, 333.09, 43.83, 333.66, 42.83, 333.62, 41.48, 333.04, 39.95, 331.98, 38.42, 330.5, 37.04, 328.65, 35.99, 326.49, 35.43, 323.33, 35.48, 318.76, 36.04, 313.33, 36.89, 307.56, 37.84, 301.98, 38.7, 297.13, 39.27, 293.53, 39.35, 290.63, 38.86, 287.65, 37.95, 284.78, 36.73, 282.21, 35.35, 280.12, 33.93, 278.7, 32.61, 278.15, 31.51, 278.6, 30.39, 279.95, 29.02, 281.98, 27.52, 284.46, 26.04, 287.17, 24.72, 289.9, 23.7, 292.43, 23.11, 295.23, 23.05, 298.76, 23.41, 302.78, 24.04, 307.04, 24.76, 311.29, 25.42, 315.29, 25.86, 318.8, 25.91, 322.52, 25.5, 327.04, 24.74, 331.96, 23.74, 336.86, 22.62, 341.33, 21.5, 344.98, 20.51, 347.37, 19.75, 348.49, 18.9, 348.65, 17.67, 347.99, 16.23, 346.62, 14.75, 344.66, 13.41, 342.25, 12.38, 339.5, 11.84, 335.77, 11.67, 330.58, 11.63, 324.38, 11.68, 317.59, 11.76, 310.65, 11.86, 303.99, 11.92, 298.03, 11.91, 292.36, 11.87, 286.41, 11.9, 280.44, 12.06, 274.69, 12.41, 269.4, 13.0, 264.81, 13.89, 261.18, 15.13, 258.37, 16.74, 256.05, 18.67, 254.15, 20.91, 252.64, 23.44, 251.44, 26.23, 250.51, 29.28, 249.79, 32.56, 249.3, 35.81, 249.07, 38.79, 249.05, 41.51, 249.2, 43.97, 249.5, 46.2, 249.88, 48.21, 250.33, 49.99, 250.82, 51.55, 251.38, 52.85, 252.04, 53.91, 252.83, 54.71, 253.76, 55.26, 254.87, 55.55)
-closed = true
-width = 2.7
-default_color = Color(1, 0.57, 0.74, 1)
-joint_mode = 2
-antialiased = true
-position = Vector2(0, 13)
-
-[node name="LevelTitle" type="Label" parent="Content/TrackSelect/Cards/MidnightRidge"]
-layout_mode = 0
-offset_left = 12
-offset_top = 2
-offset_right = 364
-offset_bottom = 34
-mouse_filter = 2
-theme_override_colors/font_color = Color(1, 0.57, 0.74, 1)
-theme_override_fonts/font = ExtResource("bold")
-theme_override_font_sizes/font_size = 23
-text = "LEVEL 3 – HARD"
-horizontal_alignment = 0
-vertical_alignment = 1
-
-[node name="LapCount" type="Label" parent="Content/TrackSelect/Cards/MidnightRidge"]
-layout_mode = 0
-offset_left = 12
-offset_top = 107
-offset_right = 82
-offset_bottom = 135
-mouse_filter = 2
-theme_override_colors/font_color = Color(0.94, 0.952, 1, 1)
-theme_override_fonts/font = ExtResource("bold")
-theme_override_font_sizes/font_size = 18
-text = "5 LAPS"
-horizontal_alignment = 0
-vertical_alignment = 1
-
-[node name="TimeLimit" type="Label" parent="Content/TrackSelect/Cards/MidnightRidge"]
-layout_mode = 0
-offset_left = 85
-offset_top = 107
-offset_right = 367
-offset_bottom = 135
-mouse_filter = 2
-theme_override_colors/font_color = Color(1, 0.57, 0.74, 1)
-theme_override_fonts/font = ExtResource("bold")
-theme_override_font_sizes/font_size = 17
-text = "SHORTER TIME LIMIT THAN MEDIUM"
-horizontal_alignment = 2
-vertical_alignment = 1
-
-[node name="ObstacleTag" type="Label" parent="Content/TrackSelect/Cards/MidnightRidge"]
-layout_mode = 0
-offset_left = 12
-offset_top = 46
-offset_right = 218
-offset_bottom = 72
-mouse_filter = 2
-theme_override_colors/font_color = Color(0.94, 0.952, 1, 1)
-theme_override_fonts/font = ExtResource("bold")
-theme_override_font_sizes/font_size = 16
-text = "ROCK OBSTACLES"
-horizontal_alignment = 0
-vertical_alignment = 1
 
 [node name="RaceOptions" type="Panel" parent="Content"]
 layout_mode = 0
@@ -644,7 +415,7 @@ mouse_filter = 2
 theme_override_colors/font_color = Color(0.000000, 0.898039, 1.000000, 1.000000)
 theme_override_fonts/font = ExtResource("bold")
 theme_override_font_sizes/font_size = 24
-text = "DEMO RACE MODE"
+text = "RACE MODE"
 
 [node name="Context" type="Label" parent="Content/RaceOptions"]
 layout_mode = 0
@@ -1020,7 +791,7 @@ mouse_filter = 2
 theme_override_colors/font_color = Color(0.000000, 0.898039, 1.000000, 1.000000)
 theme_override_fonts/font = ExtResource("bold")
 theme_override_font_sizes/font_size = 17
-text = "DEMO RACE SUMMARY"
+text = "RACE SUMMARY"
 
 [node name="Summary" type="Label" parent="Content/RaceSummary"]
 layout_mode = 0

@@ -234,9 +234,9 @@ Open the named scenes in Godot 2D with the game stopped. Select authored control
 
 [Editor guide](docs/EDITOR_COMPONENT_GUIDE.md) · [Gameplay handover](docs/GAMEPLAY_HANDOVER.md) · [Acceptance checklist](docs/EDITOR_ACCEPTANCE_CHECKLIST.md) · [Editor QA](docs/QA_EDITOR_COMPONENTS.md) · [Component inventory](docs/EDITOR_COMPONENT_INVENTORY.md)
 
-### Difficulty design preview (local)
+### Fixed solo difficulty
 
-Race Configuration contains independently authored Easy, Medium and Hard cards and circuit diagrams. Easy retains Neon District. The updated Port After Dark circuit and Midnight Ridge loop can be inspected in Godot. The cards show design targets for laps and time limits. The current demo mode controls retain their existing behavior. See [Gameplay handover](docs/GAMEPLAY_HANDOVER.md) for the remaining wiring.
+From Start Racing choose Easy (1 lap, no cap), Medium (3 laps, fixed cap), or Hard (5 laps, shorter cap). The approved timing policy is displayed separately from simulated telemetry. See [Gameplay handover](docs/GAMEPLAY_HANDOVER.md) for editor and geometry details.
 
 ## Verification and limitations
 

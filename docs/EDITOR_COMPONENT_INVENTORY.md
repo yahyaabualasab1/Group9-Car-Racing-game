@@ -7,18 +7,18 @@ Interaction counts cover the native input controls listed in the generator.
 | Category | Count |
 | --- | ---: |
 | Dialog | 2 |
-| GDScript files | 83 |
+| GDScript files | 85 |
 | Godot text resources (.tres) | 19 |
-| Interactive UI node declarations | 144 |
+| Interactive UI node declarations | 149 |
 | Main interface | 10 |
 | Paint resources | 6 |
 | QA scene | 8 |
 | Reusable component | 34 |
 | Runtime visual templates (listed below) | 7 |
-| Serialized signal connections | 94 |
-| Supporting scene | 8 |
+| Serialized signal connections | 99 |
+| Supporting scene | 9 |
 | TileSet resources | 4 |
-| Total .tscn files | 74 |
+| Total .tscn files | 75 |
 | Track | 8 |
 | Vehicle | 3 |
 | Vehicle base | 1 |
@@ -31,6 +31,7 @@ Interaction counts cover the native input controls listed in the generator.
 | `scenes/demos/midnight_ridge_tileset_demo.tscn` | Supporting scene | 14 | 0 | 0 |
 | `scenes/demos/neon_district_tileset_demo.tscn` | Supporting scene | 14 | 0 | 0 |
 | `scenes/demos/port_after_dark_tileset_demo.tscn` | Supporting scene | 14 | 0 | 0 |
+| `scenes/main/difficulty_selection.tscn` | Supporting scene | 63 | 5 | 5 |
 | `scenes/main/fusion_ai.tscn` | Main interface | 29 | 14 | 5 |
 | `scenes/main/garage.tscn` | Main interface | 55 | 15 | 7 |
 | `scenes/main/main.tscn` | Supporting scene | 2 | 0 | 0 |
@@ -38,9 +39,9 @@ Interaction counts cover the native input controls listed in the generator.
 | `scenes/main/multiplayer.tscn` | Supporting scene | 14 | 1 | 3 |
 | `scenes/main/multiplayer_entry.tscn` | Main interface | 16 | 3 | 3 |
 | `scenes/main/multiplayer_lobby.tscn` | Main interface | 26 | 11 | 6 |
-| `scenes/main/race_configuration.tscn` | Main interface | 94 | 18 | 6 |
+| `scenes/main/race_configuration.tscn` | Main interface | 77 | 18 | 6 |
 | `scenes/main/race_preview.tscn` | Supporting scene | 10 | 0 | 0 |
-| `scenes/main/race_results.tscn` | Main interface | 67 | 9 | 7 |
+| `scenes/main/race_results.tscn` | Main interface | 68 | 9 | 7 |
 | `scenes/main/settings.tscn` | Main interface | 121 | 32 | 4 |
 | `scenes/qa/final_qa.tscn` | QA scene | 1 | 0 | 0 |
 | `scenes/qa/gameplay_hud_qa.tscn` | QA scene | 1 | 0 | 0 |
@@ -51,13 +52,13 @@ Interaction counts cover the native input controls listed in the generator.
 | `scenes/qa/phase9_qa.tscn` | QA scene | 1 | 0 | 0 |
 | `scenes/qa/race_configuration_qa.tscn` | QA scene | 1 | 0 | 0 |
 | `scenes/race/tracks/midnight_ridge.tscn` | Track | 29 | 0 | 6 |
-| `scenes/race/tracks/midnight_ridge_integration.tscn` | Track | 78 | 0 | 0 |
+| `scenes/race/tracks/midnight_ridge_integration.tscn` | Track | 125 | 0 | 0 |
 | `scenes/race/tracks/neon_district.tscn` | Track | 20 | 0 | 6 |
 | `scenes/race/tracks/neon_district_integration.tscn` | Track | 74 | 0 | 0 |
 | `scenes/race/tracks/port_after_dark.tscn` | Track | 25 | 0 | 8 |
-| `scenes/race/tracks/port_after_dark_integration.tscn` | Track | 405 | 0 | 0 |
+| `scenes/race/tracks/port_after_dark_integration.tscn` | Track | 413 | 0 | 0 |
 | `scenes/race/tracks/race_gate.tscn` | Reusable component | 2 | 0 | 1 |
-| `scenes/race/tracks/ridge_rock.tscn` | Track | 7 | 0 | 0 |
+| `scenes/race/tracks/ridge_rock.tscn` | Track | 8 | 0 | 0 |
 | `scenes/race/tracks/shipping_container.tscn` | Track | 3 | 0 | 0 |
 | `scenes/race/vehicles/inferno_rs.tscn` | Vehicle | 1 | 0 | 0 |
 | `scenes/race/vehicles/phantom_rx.tscn` | Vehicle | 1 | 0 | 0 |
@@ -87,7 +88,7 @@ Interaction counts cover the native input controls listed in the generator.
 | `scenes/ui/components/toggle_switch.tscn` | Reusable component | 3 | 1 | 1 |
 | `scenes/ui/components/track_card.tscn` | Reusable component | 7 | 1 | 0 |
 | `scenes/ui/hud/developer_race_controls.tscn` | Reusable component | 11 | 9 | 0 |
-| `scenes/ui/hud/gameplay_hud.tscn` | Main interface | 20 | 1 | 6 |
+| `scenes/ui/hud/gameplay_hud.tscn` | Main interface | 21 | 1 | 6 |
 | `scenes/ui/hud/lap_counter.tscn` | Reusable component | 3 | 0 | 0 |
 | `scenes/ui/hud/mini_map.tscn` | Reusable component | 1 | 0 | 0 |
 | `scenes/ui/hud/nitro_bar.tscn` | Reusable component | 3 | 0 | 0 |
@@ -167,6 +168,7 @@ Chat content, driver positions and vehicle selection depend on the session.
 - `scripts/components/toggle_switch.gd`
 - `scripts/components/track_card.gd`
 - `scripts/components/track_route_preview.gd`
+- `scripts/data/difficulty_presets.gd`
 - `scripts/data/race_configuration.gd`
 - `scripts/data/track_catalog.gd`
 - `scripts/data/vehicle_catalog.gd`
@@ -206,6 +208,7 @@ Chat content, driver positions and vehicle selection depend on the session.
 - `scripts/race/race_preview.gd`
 - `scripts/race/shipping_container.gd`
 - `scripts/screens/assistant_screen.gd`
+- `scripts/screens/difficulty_selection.gd`
 - `scripts/screens/garage_screen.gd`
 - `scripts/screens/main_menu.gd`
 - `scripts/screens/multiplayer.gd`

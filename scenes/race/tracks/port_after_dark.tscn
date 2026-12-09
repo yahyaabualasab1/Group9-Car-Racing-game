@@ -46,42 +46,42 @@ curve = ExtResource("route")
 curve = ExtResource("sprint")
 
 [node name="PlayerSpawn" type="Marker2D" parent="."]
-position = Vector2(374.162, 736.052)
-rotation = -1.13112
+position = Vector2(305.46, 803.287)
+rotation = -1.23
 
 [node name="OpponentSpawn" type="Marker2D" parent="."]
-position = Vector2(353.731, 779.487)
-rotation = -1.13112
+position = Vector2(358.006, 769.149)
+rotation = -1.381
 
 [node name="Gates" type="Node2D" parent="."]
 
 [node name="Start" parent="Gates" instance=ExtResource("gate")]
-position = Vector2(336.800, 745.000)
-rotation = -2.70192
+position = Vector2(340, 789)
+rotation = -2.925
 gate_id = &"Start"
 gate_role = 0
 
 [node name="Checkpoint1" parent="Gates" instance=ExtResource("gate")]
-position = Vector2(571.127, 324.939)
-rotation = 0.05343
+position = Vector2(692.267, 311.424)
+rotation = 0.36
 gate_id = &"Checkpoint1"
 gate_role = 1
 
 [node name="Checkpoint2" parent="Gates" instance=ExtResource("gate")]
-position = Vector2(1036.123, 550.221)
-rotation = -0.04557
+position = Vector2(1363.371, 241.751)
+rotation = 0.102
 gate_id = &"Checkpoint2"
 gate_role = 1
 
 [node name="Checkpoint3" parent="Gates" instance=ExtResource("gate")]
-position = Vector2(1385.701, 248.281)
-rotation = 0.03052
+position = Vector2(1243.113, 813.652)
+rotation = 3.068
 gate_id = &"Checkpoint3"
 gate_role = 1
 
 [node name="CircuitFinish" parent="Gates" instance=ExtResource("gate")]
-position = Vector2(336.8, 745)
-rotation = -2.70192
+position = Vector2(340, 789)
+rotation = -2.925
 gate_id = &"CircuitFinish"
 gate_role = 2
 
@@ -94,12 +94,12 @@ gate_role = 2
 [node name="PreviewVehicles" type="Node2D" parent="."]
 
 [node name="PlayerCar" parent="PreviewVehicles" instance=ExtResource("vortex")]
-position = Vector2(378, 777)
-rotation = -1.3647
+position = Vector2(305.46, 803.287)
+rotation = -1.23
 
 [node name="OpponentCar" parent="PreviewVehicles" instance=ExtResource("phantom")]
-position = Vector2(362, 816)
-rotation = -1.3647
+position = Vector2(358.006, 769.149)
+rotation = -1.381
 
 [connection signal="draw" from="Scenery" to="." method="_draw_scenery"]
 [connection signal="draw" from="Road" to="." method="_draw_road"]

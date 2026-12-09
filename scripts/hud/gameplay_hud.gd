@@ -80,6 +80,10 @@ func setup(state: MODEL, map_layout: PackedVector2Array, show_demo_label := fals
 	var track := TRACKS.by_id(state.configuration.track_id)
 	track_label.text = track.name
 	context_label.text = ("SIMULATED 1V1" if state.is_multiplayer() else "RACE UI PREVIEW") if show_preview_label else ""
+	var level := RACE.DIFFICULTY.by_id(str(state.configuration.get("difficulty_id", "")))
+	$Surface/TimePolicy.visible = not level.is_empty()
+	if not level.is_empty():
+		$Surface/TimePolicy.text = level.limit_label
 	minimap.set_layout(map_layout)
 	for node in markers.values():
 		node.queue_free()
@@ -110,8 +114,10 @@ func apply_state(state: MODEL) -> void:
 		race_position.present("POSITION", value, true)
 	else:
 		race_position.show()
-		race_position.present("SOLO PREVIEW" if show_preview_label else "RACE MODE", mode_name.to_upper())
-		race_position.size.x = 235
+		var level := RACE.DIFFICULTY.by_id(str(state.configuration.get("difficulty_id", "")))
+		race_position.present("SOLO PREVIEW" if show_preview_label else "RACE MODE",
+			mode_name.to_upper() if level.is_empty() else level.title)
+		race_position.size.x = 235 if level.is_empty() else 390
 	lap_counter.visible = mode == "circuit"
 	race_progress.visible = mode != "circuit"
 	if lap_counter.visible:
@@ -134,6 +140,10 @@ func _update_pause_summary() -> void:
 	var mode: String = RACE.MODES[current.configuration.mode_id]
 	var phase := "LAP %d / %d" % [current.lap, current.total_laps] if current.total_laps > 0 else "%d%% PROGRESS" % roundi(current.progress * 100)
 	pause_summary.text = "%s\n%s\n%s   /   %s" % [track.name, tr(mode.to_upper()), tr(phase), UI.timecode(current.elapsed)]
+	var level := RACE.DIFFICULTY.by_id(str(current.configuration.get("difficulty_id", "")))
+	if not level.is_empty():
+		pause_summary.text = "%s\n%s\n%s · %s\n%s" % [track.name, tr(level.title), tr(level.lap_label), tr(level.limit_label), UI.timecode(current.elapsed)]
+		pause_summary.add_theme_font_size_override("font_size", 23)
 	var driver := current.player(current.local_id)
 	var catalog := preload("res://scripts/data/vehicle_catalog.gd")
 	pause_vehicle.text = "%s   /   %s" % [catalog.by_id(driver.vehicle_id).name, tr(catalog.paint_by_id(driver.paint_id).name)]

@@ -152,7 +152,7 @@ func english_tour() -> void:
 	lobby.service.simulate_join()
 	await capture("lobby_en")
 	router._return_to_menu()
-	router._menu._navigation.buttons[&"race_configuration"].pressed.emit()
+	router._open_race(UIState.solo_race(), "solo", false, router._menu)
 	await capture("race_configuration_en")
 	router._race.confirm.pressed.emit()
 	var preview: Node2D = router._preview

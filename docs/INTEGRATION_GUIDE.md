@@ -183,3 +183,15 @@ The entry and room grid are two subviews of the same `scenes/main/multiplayer.ts
 ## Role 4 practical wiring
 
 The main UI is `scenes/main/fusion_ai.tscn` with `scripts/components/coach_input.gd`, `coach_avatar.gd`, and the authored message scenes. Set a replacement `provider: Node` before adding the scene to the tree. The view connects the provider's signals in `_ready()`. Defer completion signals until after `request()` returns the ID, use the request's `context.language`, and close or ignore stale work when the user leaves or clears the chat. Preserve local loading, error, timeout, retry and accessibility behavior. Place API keys only in the backend environment. Keep the client contract on the allowlisted racing context.
+
+## Fixed solo presentation path
+
+The Main Menu solo button launches `scenes/main/difficulty_selection.tscn`. Its `level_confirmed` signal feeds `RACE.fixed_preview` and the original `race_start_requested(settings, loadout)` interface. The optional `difficulty_id` key is for the solo path. It remains in the session config for the preview, restart, settings review and presentation-only result payload. Multiplayer, mock packet formats and manual host configuration keep their existing paths.
+
+### GDScript changes in the fixed difficulty pass
+
+- `scripts/data/difficulty_presets.gd` holds the approved preset labels and values. `scripts/data/race_configuration.gd` adapts those values to the existing preview configuration.
+- `scripts/screens/difficulty_selection.gd` drives card selection, confirmation and the editor preview. `scripts/screens/screen_router.gd` routes standalone solo play and carries the chosen preset back from Pause and Results.
+- `scripts/components/track_route_preview.gd` reads the authored circuit curve for the fixed cards. `scripts/race/race_preview.gd` previews tracks, HUD and independent cars in the editor.
+- `scripts/hud/gameplay_hud.gd` and `scripts/screens/race_results.gd` display difficulty and time-policy labels alongside existing simulated telemetry.
+- `scripts/qa/final_qa.gd` exercises the fixed solo path. `scripts/qa/gameplay_hud_qa.gd`, `scripts/qa/phase7_qa.gd`, `scripts/qa/phase8_qa.gd`, `scripts/qa/phase9_qa.gd` and `scripts/qa/race_configuration_qa.gd` enter the existing legacy test fixture directly.

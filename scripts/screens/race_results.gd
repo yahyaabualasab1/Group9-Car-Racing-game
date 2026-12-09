@@ -26,6 +26,12 @@ var editor_result := 0:
 		if Engine.is_editor_hint() and is_node_ready():
 			_preview_result()
 
+@export_enum("Legacy", "Easy", "Medium", "Hard") var editor_difficulty := 0:
+	set(value):
+		editor_difficulty = value
+		if Engine.is_editor_hint() and is_node_ready():
+			_preview_result()
+
 var result: Dictionary
 var room_mode: bool
 var rematch := REMATCH.new()
@@ -59,6 +65,7 @@ func _ready() -> void:
 	heading.add_theme_color_override("font_color", UI.DESIGN.PRIMARY if won else
 		(Color("#ff8ba7") if room_mode and not winner.is_empty() else UI.DESIGN.TEXT))
 	$TrackAndMode.text = "%s   /   %s" % [track.name, tr(RACE.MODES[result.mode_id].to_upper())]
+	_present_difficulty(RACE.DIFFICULTY.by_id(str(result.get("difficulty_id", ""))))
 	var has_winner := room_mode and not winner.is_empty()
 	_present_vehicle(winner if not winner.is_empty() else local, has_winner)
 	$Leaderboard.visible = room_mode
@@ -94,6 +101,26 @@ func _preview_result() -> void:
 	$SoloTelemetry/Metrics/Metric5/Value.text = "DNF" if editor_result == 3 else "FINISHED"
 	$Leaderboard/SecondPlace/Status.text = "DISCONNECTED · DNF" if editor_result == 4 else "FINISHED"
 	rematch_label.text = "WAITING FOR OPPONENT" if editor_result == 5 else "REQUEST A REMATCH"
+	if editor_difficulty > 0 and not online:
+		var level: Dictionary = RACE.DIFFICULTY.LEVELS[editor_difficulty - 1]
+		_present_difficulty(level)
+		$Backdrop.texture = load(TRACKS.by_id(level.track_id).art)
+		$SoloTelemetry/Metrics/Metric2/Value.text = "0 / %d" % level.laps
+	else:
+		$DifficultyPolicy.hide()
+		$TrackAndMode.text = "NEON DISTRICT   /   CIRCUIT RACE"
+		$Backdrop.texture = load(TRACKS.by_id("neon_district").art)
+		$Actions/Solo/ChangeRaceSettings.text = "CHANGE RACE SETTINGS"
+
+func _present_difficulty(level: Dictionary) -> void:
+	$DifficultyPolicy.visible = not level.is_empty()
+	if level.is_empty():
+		return
+	var track := TRACKS.by_id(level.track_id)
+	$TrackAndMode.text = "%s   /   %s" % [track.name, tr(level.title)]
+	$DifficultyPolicy.text = "%s   ·   %s" % [tr(level.lap_label), tr(level.limit_label)]
+	$Actions/Solo/ChangeRaceSettings.text = "CHANGE DIFFICULTY"
+	$SoloTelemetry/Title.text = "VISUAL PREVIEW  /  SIMULATED TELEMETRY"
 
 func _present_vehicle(racer: Dictionary, winner: bool) -> void:
 	$VehicleShowcase.visible = not racer.is_empty()

@@ -1,0 +1,783 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/screens/difficulty_selection.gd" id="controller"]
+[ext_resource type="Script" path="res://scripts/components/track_route_preview.gd" id="map"]
+[ext_resource type="Script" path="res://scripts/components/primary_button.gd" id="primary"]
+[ext_resource type="Script" path="res://scripts/components/secondary_button.gd" id="secondary"]
+[ext_resource type="FontFile" path="res://assets/fonts/Rajdhani-Bold.ttf" id="font"]
+[ext_resource type="Theme" path="res://themes/race_fusion_theme.tres" id="theme"]
+[ext_resource type="Texture2D" path="res://assets/backgrounds/neon_garage.png" id="garage"]
+[ext_resource type="Texture2D" path="res://assets/tracks/neon_district.png" id="Easy"]
+[ext_resource type="Texture2D" path="res://assets/tracks/port_after_dark.png" id="Medium"]
+[ext_resource type="Texture2D" path="res://assets/tracks/midnight_ridge.png" id="Hard"]
+
+[sub_resource type="StyleBoxFlat" id="selection"]
+draw_center = false
+border_width_left = 3
+border_width_right = 3
+border_width_top = 3
+border_width_bottom = 3
+border_color = Color(0.96, 0.96, 0, 1)
+
+[sub_resource type="StyleBoxFlat" id="start_face"]
+bg_color = Color(0.96, 0.96, 0, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_left = 8
+corner_radius_bottom_right = 8
+
+[node name="DifficultySelection" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+theme = ExtResource("theme")
+script = ExtResource("controller")
+
+[node name="Background" type="TextureRect" parent="."]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 1920
+offset_bottom = 1080
+mouse_filter = 2
+texture = ExtResource("garage")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="Shade" type="ColorRect" parent="."]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 1920
+offset_bottom = 1080
+mouse_filter = 2
+color = Color(0.035, 0.045, 0.081, 0.92)
+
+[node name="Brand" type="Label" parent="."]
+layout_mode = 0
+offset_left = 64
+offset_top = 36
+offset_right = 800
+offset_bottom = 71
+mouse_filter = 2
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 24
+theme_override_colors/font_color = Color(0.32, 0.94, 1, 1)
+text = "RACE FUSION  ///"
+
+[node name="Title" type="Label" parent="."]
+layout_mode = 0
+offset_left = 61
+offset_top = 72
+offset_right = 1530
+offset_bottom = 149
+mouse_filter = 2
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 56
+theme_override_colors/font_color = Color(0.94, 0.96, 1, 1)
+text = "SELECT DIFFICULTY"
+
+[node name="Subtitle" type="Label" parent="."]
+layout_mode = 0
+offset_left = 67
+offset_top = 164
+offset_right = 1630
+offset_bottom = 205
+mouse_filter = 2
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 24
+theme_override_colors/font_color = Color(0.32, 0.94, 1, 1)
+text = "CHOOSE ONE LEVEL TO REVIEW ITS COURSE AND RACE REQUIREMENTS."
+
+[node name="Back" type="Button" parent="."]
+layout_mode = 0
+offset_left = 1660
+offset_top = 51
+offset_right = 1856
+offset_bottom = 110
+text = "BACK"
+script = ExtResource("secondary")
+default_minimum_size = Vector2(0, 0)
+
+[node name="Cards" type="Control" parent="."]
+layout_mode = 0
+offset_left = 60
+offset_top = 220
+offset_right = 1860
+offset_bottom = 685
+mouse_filter = 2
+
+[node name="Easy" type="Button" parent="Cards"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 586
+offset_bottom = 458
+flat = true
+mouse_default_cursor_shape = 2
+clip_contents = true
+accessibility_name = "NEON DISTRICT"
+
+[node name="Surface" type="ColorRect" parent="Cards/Easy"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 586
+offset_bottom = 458
+mouse_filter = 2
+color = Color(0.055, 0.075, 0.137, 1)
+
+[node name="TrackArtwork" type="TextureRect" parent="Cards/Easy"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 586
+offset_bottom = 205
+mouse_filter = 2
+texture = ExtResource("Easy")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="ArtworkShade" type="ColorRect" parent="Cards/Easy"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 586
+offset_bottom = 77
+mouse_filter = 2
+color = Color(0.035, 0.045, 0.08, 0.82)
+
+[node name="LevelNumber" type="Label" parent="Cards/Easy"]
+layout_mode = 0
+offset_left = 20
+offset_top = 16
+offset_right = 174
+offset_bottom = 67
+mouse_filter = 2
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 31
+theme_override_colors/font_color = Color(0.32, 0.94, 1, 1)
+text = "LEVEL 01"
+
+[node name="Difficulty" type="Label" parent="Cards/Easy"]
+layout_mode = 0
+offset_left = 222
+offset_top = 16
+offset_right = 370
+offset_bottom = 69
+mouse_filter = 2
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 34
+theme_override_colors/font_color = Color(0.94, 0.96, 1, 1)
+text = "EASY"
+
+[node name="MapPlate" type="ColorRect" parent="Cards/Easy"]
+layout_mode = 0
+offset_left = 375
+offset_top = 80
+offset_right = 570
+offset_bottom = 193
+mouse_filter = 2
+color = Color(0.035, 0.045, 0.08, 0.84)
+
+[node name="RoutePreview" type="Control" parent="Cards/Easy"]
+layout_mode = 0
+offset_left = 382
+offset_top = 85
+offset_right = 563
+offset_bottom = 187
+mouse_filter = 2
+script = ExtResource("map")
+editor_track_id = "neon_district"
+use_authored_curve = true
+
+[node name="DifficultyIcon" type="Control" parent="Cards/Easy"]
+layout_mode = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -72.0
+offset_top = 21.0
+offset_right = -18.0
+offset_bottom = 61.0
+mouse_filter = 2
+
+[node name="Bar1" type="Polygon2D" parent="Cards/Easy/DifficultyIcon"]
+color = Color(0.32, 0.94, 1, 1)
+polygon = PackedVector2Array(6, 34, 13, 34, 21, 18, 14, 18)
+
+[node name="Bar2" type="Polygon2D" parent="Cards/Easy/DifficultyIcon"]
+color = Color(0.32, 0.94, 1, 0.25)
+polygon = PackedVector2Array(19, 34, 26, 34, 34, 11, 27, 11)
+
+[node name="Bar3" type="Polygon2D" parent="Cards/Easy/DifficultyIcon"]
+color = Color(0.32, 0.94, 1, 0.25)
+polygon = PackedVector2Array(32, 34, 39, 34, 47, 4, 40, 4)
+
+[node name="TrackName" type="Label" parent="Cards/Easy"]
+layout_mode = 0
+offset_left = 20
+offset_top = 220
+offset_right = 570
+offset_bottom = 272
+mouse_filter = 2
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 42
+theme_override_colors/font_color = Color(0.94, 0.96, 1, 1)
+text = "NEON DISTRICT"
+
+[node name="LapCount" type="Label" parent="Cards/Easy"]
+layout_mode = 0
+offset_left = 20
+offset_top = 279
+offset_right = 147
+offset_bottom = 320
+mouse_filter = 2
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 29
+theme_override_colors/font_color = Color(0.32, 0.94, 1, 1)
+text = "1 LAP"
+
+[node name="TimeLimit" type="Label" parent="Cards/Easy"]
+layout_mode = 0
+offset_left = 159
+offset_top = 282
+offset_right = 569
+offset_bottom = 320
+mouse_filter = 2
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 24
+theme_override_colors/font_color = Color(0.32, 0.94, 1, 1)
+text = "NO TIME LIMIT"
+
+[node name="Description" type="Label" parent="Cards/Easy"]
+layout_mode = 0
+offset_left = 20
+offset_top = 327
+offset_right = 566
+offset_bottom = 392
+mouse_filter = 2
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 24
+theme_override_colors/font_color = Color(0.94, 0.96, 1, 1)
+text = "Wide neon avenues and flowing corners."
+autowrap_mode = 3
+
+[node name="SelectionStrip" type="ColorRect" parent="Cards/Easy"]
+layout_mode = 0
+offset_left = 0
+offset_top = 407
+offset_right = 586
+offset_bottom = 458
+mouse_filter = 2
+color = Color(0.09, 0.13, 0.22, 1)
+
+[node name="SelectLabel" type="Label" parent="Cards/Easy"]
+layout_mode = 0
+offset_left = 20
+offset_top = 411
+offset_right = 566
+offset_bottom = 456
+mouse_filter = 2
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 24
+theme_override_colors/font_color = Color(0.32, 0.94, 1, 1)
+text = "SELECT LEVEL"
+
+[node name="Selected" type="Panel" parent="Cards/Easy"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 586
+offset_bottom = 458
+mouse_filter = 2
+theme_override_styles/panel = SubResource("selection")
+
+[node name="Medium" type="Button" parent="Cards"]
+layout_mode = 0
+offset_left = 607
+offset_top = 0
+offset_right = 1193
+offset_bottom = 458
+flat = true
+mouse_default_cursor_shape = 2
+clip_contents = true
+accessibility_name = "PORT AFTER DARK"
+
+[node name="Surface" type="ColorRect" parent="Cards/Medium"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 586
+offset_bottom = 458
+mouse_filter = 2
+color = Color(0.055, 0.075, 0.137, 1)
+
+[node name="TrackArtwork" type="TextureRect" parent="Cards/Medium"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 586
+offset_bottom = 205
+mouse_filter = 2
+texture = ExtResource("Medium")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="ArtworkShade" type="ColorRect" parent="Cards/Medium"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 586
+offset_bottom = 77
+mouse_filter = 2
+color = Color(0.035, 0.045, 0.08, 0.82)
+
+[node name="LevelNumber" type="Label" parent="Cards/Medium"]
+layout_mode = 0
+offset_left = 20
+offset_top = 16
+offset_right = 174
+offset_bottom = 67
+mouse_filter = 2
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 31
+theme_override_colors/font_color = Color(1, 0.71, 0.39, 1)
+text = "LEVEL 02"
+
+[node name="Difficulty" type="Label" parent="Cards/Medium"]
+layout_mode = 0
+offset_left = 222
+offset_top = 16
+offset_right = 370
+offset_bottom = 69
+mouse_filter = 2
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 34
+theme_override_colors/font_color = Color(0.94, 0.96, 1, 1)
+text = "MEDIUM"
+
+[node name="MapPlate" type="ColorRect" parent="Cards/Medium"]
+layout_mode = 0
+offset_left = 375
+offset_top = 80
+offset_right = 570
+offset_bottom = 193
+mouse_filter = 2
+color = Color(0.035, 0.045, 0.08, 0.84)
+
+[node name="RoutePreview" type="Control" parent="Cards/Medium"]
+layout_mode = 0
+offset_left = 382
+offset_top = 85
+offset_right = 563
+offset_bottom = 187
+mouse_filter = 2
+script = ExtResource("map")
+editor_track_id = "port_after_dark"
+use_authored_curve = true
+
+[node name="DifficultyIcon" type="Control" parent="Cards/Medium"]
+layout_mode = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -72.0
+offset_top = 21.0
+offset_right = -18.0
+offset_bottom = 61.0
+mouse_filter = 2
+
+[node name="Bar1" type="Polygon2D" parent="Cards/Medium/DifficultyIcon"]
+color = Color(1, 0.71, 0.39, 1)
+polygon = PackedVector2Array(6, 34, 13, 34, 21, 18, 14, 18)
+
+[node name="Bar2" type="Polygon2D" parent="Cards/Medium/DifficultyIcon"]
+color = Color(1, 0.71, 0.39, 1)
+polygon = PackedVector2Array(19, 34, 26, 34, 34, 11, 27, 11)
+
+[node name="Bar3" type="Polygon2D" parent="Cards/Medium/DifficultyIcon"]
+color = Color(1, 0.71, 0.39, 0.25)
+polygon = PackedVector2Array(32, 34, 39, 34, 47, 4, 40, 4)
+
+[node name="TrackName" type="Label" parent="Cards/Medium"]
+layout_mode = 0
+offset_left = 20
+offset_top = 220
+offset_right = 570
+offset_bottom = 272
+mouse_filter = 2
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 42
+theme_override_colors/font_color = Color(0.94, 0.96, 1, 1)
+text = "PORT AFTER DARK"
+
+[node name="LapCount" type="Label" parent="Cards/Medium"]
+layout_mode = 0
+offset_left = 20
+offset_top = 279
+offset_right = 147
+offset_bottom = 320
+mouse_filter = 2
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 29
+theme_override_colors/font_color = Color(1, 0.71, 0.39, 1)
+text = "3 LAPS"
+
+[node name="TimeLimit" type="Label" parent="Cards/Medium"]
+layout_mode = 0
+offset_left = 159
+offset_top = 282
+offset_right = 569
+offset_bottom = 320
+mouse_filter = 2
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 24
+theme_override_colors/font_color = Color(1, 0.71, 0.39, 1)
+text = "FIXED TIME LIMIT"
+
+[node name="Description" type="Label" parent="Cards/Medium"]
+layout_mode = 0
+offset_left = 20
+offset_top = 327
+offset_right = 566
+offset_bottom = 392
+mouse_filter = 2
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 24
+theme_override_colors/font_color = Color(0.94, 0.96, 1, 1)
+text = "A closed harbor circuit between shipping containers."
+autowrap_mode = 3
+
+[node name="SelectionStrip" type="ColorRect" parent="Cards/Medium"]
+layout_mode = 0
+offset_left = 0
+offset_top = 407
+offset_right = 586
+offset_bottom = 458
+mouse_filter = 2
+color = Color(0.09, 0.13, 0.22, 1)
+
+[node name="SelectLabel" type="Label" parent="Cards/Medium"]
+layout_mode = 0
+offset_left = 20
+offset_top = 411
+offset_right = 566
+offset_bottom = 456
+mouse_filter = 2
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 24
+theme_override_colors/font_color = Color(0.32, 0.94, 1, 1)
+text = "SELECT LEVEL"
+
+[node name="Selected" type="Panel" parent="Cards/Medium"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 586
+offset_bottom = 458
+visible = false
+mouse_filter = 2
+theme_override_styles/panel = SubResource("selection")
+
+[node name="Hard" type="Button" parent="Cards"]
+layout_mode = 0
+offset_left = 1214
+offset_top = 0
+offset_right = 1800
+offset_bottom = 458
+flat = true
+mouse_default_cursor_shape = 2
+clip_contents = true
+accessibility_name = "MIDNIGHT RIDGE"
+
+[node name="Surface" type="ColorRect" parent="Cards/Hard"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 586
+offset_bottom = 458
+mouse_filter = 2
+color = Color(0.055, 0.075, 0.137, 1)
+
+[node name="TrackArtwork" type="TextureRect" parent="Cards/Hard"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 586
+offset_bottom = 205
+mouse_filter = 2
+texture = ExtResource("Hard")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="ArtworkShade" type="ColorRect" parent="Cards/Hard"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 586
+offset_bottom = 77
+mouse_filter = 2
+color = Color(0.035, 0.045, 0.08, 0.82)
+
+[node name="LevelNumber" type="Label" parent="Cards/Hard"]
+layout_mode = 0
+offset_left = 20
+offset_top = 16
+offset_right = 174
+offset_bottom = 67
+mouse_filter = 2
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 31
+theme_override_colors/font_color = Color(1, 0.57, 0.74, 1)
+text = "LEVEL 03"
+
+[node name="Difficulty" type="Label" parent="Cards/Hard"]
+layout_mode = 0
+offset_left = 222
+offset_top = 16
+offset_right = 370
+offset_bottom = 69
+mouse_filter = 2
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 34
+theme_override_colors/font_color = Color(0.94, 0.96, 1, 1)
+text = "HARD"
+
+[node name="MapPlate" type="ColorRect" parent="Cards/Hard"]
+layout_mode = 0
+offset_left = 375
+offset_top = 80
+offset_right = 570
+offset_bottom = 193
+mouse_filter = 2
+color = Color(0.035, 0.045, 0.08, 0.84)
+
+[node name="RoutePreview" type="Control" parent="Cards/Hard"]
+layout_mode = 0
+offset_left = 382
+offset_top = 85
+offset_right = 563
+offset_bottom = 187
+mouse_filter = 2
+script = ExtResource("map")
+editor_track_id = "midnight_ridge"
+use_authored_curve = true
+
+[node name="DifficultyIcon" type="Control" parent="Cards/Hard"]
+layout_mode = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -72.0
+offset_top = 21.0
+offset_right = -18.0
+offset_bottom = 61.0
+mouse_filter = 2
+
+[node name="Bar1" type="Polygon2D" parent="Cards/Hard/DifficultyIcon"]
+color = Color(1, 0.56, 0.77, 1)
+polygon = PackedVector2Array(6, 34, 13, 34, 21, 18, 14, 18)
+
+[node name="Bar2" type="Polygon2D" parent="Cards/Hard/DifficultyIcon"]
+color = Color(1, 0.56, 0.77, 1)
+polygon = PackedVector2Array(19, 34, 26, 34, 34, 11, 27, 11)
+
+[node name="Bar3" type="Polygon2D" parent="Cards/Hard/DifficultyIcon"]
+color = Color(1, 0.56, 0.77, 1)
+polygon = PackedVector2Array(32, 34, 39, 34, 47, 4, 40, 4)
+
+[node name="TrackName" type="Label" parent="Cards/Hard"]
+layout_mode = 0
+offset_left = 20
+offset_top = 220
+offset_right = 570
+offset_bottom = 272
+mouse_filter = 2
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 42
+theme_override_colors/font_color = Color(0.94, 0.96, 1, 1)
+text = "MIDNIGHT RIDGE"
+
+[node name="LapCount" type="Label" parent="Cards/Hard"]
+layout_mode = 0
+offset_left = 20
+offset_top = 279
+offset_right = 147
+offset_bottom = 320
+mouse_filter = 2
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 29
+theme_override_colors/font_color = Color(1, 0.57, 0.74, 1)
+text = "5 LAPS"
+
+[node name="TimeLimit" type="Label" parent="Cards/Hard"]
+layout_mode = 0
+offset_left = 159
+offset_top = 282
+offset_right = 569
+offset_bottom = 320
+mouse_filter = 2
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 24
+theme_override_colors/font_color = Color(1, 0.57, 0.74, 1)
+text = "SHORTER TIME LIMIT THAN MEDIUM"
+
+[node name="Description" type="Label" parent="Cards/Hard"]
+layout_mode = 0
+offset_left = 20
+offset_top = 327
+offset_right = 566
+offset_bottom = 392
+mouse_filter = 2
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 24
+theme_override_colors/font_color = Color(0.94, 0.96, 1, 1)
+text = "Mountain switchbacks with seven rock obstacles."
+autowrap_mode = 3
+
+[node name="SelectionStrip" type="ColorRect" parent="Cards/Hard"]
+layout_mode = 0
+offset_left = 0
+offset_top = 407
+offset_right = 586
+offset_bottom = 458
+mouse_filter = 2
+color = Color(0.09, 0.13, 0.22, 1)
+
+[node name="SelectLabel" type="Label" parent="Cards/Hard"]
+layout_mode = 0
+offset_left = 20
+offset_top = 411
+offset_right = 566
+offset_bottom = 456
+mouse_filter = 2
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 24
+theme_override_colors/font_color = Color(0.32, 0.94, 1, 1)
+text = "SELECT LEVEL"
+
+[node name="Selected" type="Panel" parent="Cards/Hard"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 586
+offset_bottom = 458
+visible = false
+mouse_filter = 2
+theme_override_styles/panel = SubResource("selection")
+
+[node name="Review" type="Control" parent="."]
+layout_mode = 0
+offset_left = 60
+offset_top = 714
+offset_right = 1860
+offset_bottom = 1024
+mouse_filter = 2
+
+[node name="Surface" type="ColorRect" parent="Review"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 1800
+offset_bottom = 310
+mouse_filter = 2
+color = Color(0.05, 0.069, 0.122, 1)
+
+[node name="Title" type="Label" parent="Review"]
+layout_mode = 0
+offset_left = 28
+offset_top = 18
+offset_right = 550
+offset_bottom = 58
+mouse_filter = 2
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 24
+theme_override_colors/font_color = Color(0.32, 0.94, 1, 1)
+text = "REVIEW SELECTED LEVEL"
+
+[node name="TrackName" type="Label" parent="Review"]
+layout_mode = 0
+offset_left = 28
+offset_top = 61
+offset_right = 1010
+offset_bottom = 125
+mouse_filter = 2
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 50
+theme_override_colors/font_color = Color(0.94, 0.96, 1, 1)
+text = "NEON DISTRICT"
+
+[node name="Level" type="Label" parent="Review"]
+layout_mode = 0
+offset_left = 28
+offset_top = 128
+offset_right = 975
+offset_bottom = 167
+mouse_filter = 2
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 29
+theme_override_colors/font_color = Color(0.96, 0.96, 0, 1)
+text = "LEVEL 01  /  EASY"
+
+[node name="LapCount" type="Label" parent="Review"]
+layout_mode = 0
+offset_left = 28
+offset_top = 180
+offset_right = 250
+offset_bottom = 222
+mouse_filter = 2
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 27
+theme_override_colors/font_color = Color(0.94, 0.96, 1, 1)
+text = "1 LAP"
+
+[node name="TimeLimit" type="Label" parent="Review"]
+layout_mode = 0
+offset_left = 255
+offset_top = 180
+offset_right = 970
+offset_bottom = 222
+mouse_filter = 2
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 27
+theme_override_colors/font_color = Color(0.94, 0.96, 1, 1)
+text = "NO TIME LIMIT"
+
+[node name="DemoNotice" type="Label" parent="Review"]
+layout_mode = 0
+offset_left = 28
+offset_top = 241
+offset_right = 1000
+offset_bottom = 295
+mouse_filter = 2
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 22
+theme_override_colors/font_color = Color(0.32, 0.94, 1, 1)
+text = "VISUAL PREVIEW  /  SIMULATED TELEMETRY"
+
+[node name="RoutePreview" type="Control" parent="Review"]
+layout_mode = 0
+offset_left = 1010
+offset_top = 28
+offset_right = 1430
+offset_bottom = 284
+mouse_filter = 2
+script = ExtResource("map")
+use_authored_curve = true
+
+[node name="StartRace" type="Button" parent="Review"]
+layout_mode = 0
+offset_left = 1470
+offset_top = 194
+offset_right = 1768
+offset_bottom = 276
+theme_override_styles/normal = SubResource("start_face")
+theme_override_colors/font_color = Color(0.035, 0.043, 0.071, 1)
+text = "START RACE"
+script = ExtResource("primary")
+default_minimum_size = Vector2(0, 0)
+
+[connection signal="pressed" from="Cards/Easy" to="." method="select_difficulty" binds=[0]]
+[connection signal="pressed" from="Cards/Medium" to="." method="select_difficulty" binds=[1]]
+[connection signal="pressed" from="Cards/Hard" to="." method="select_difficulty" binds=[2]]
+[connection signal="pressed" from="Back" to="." method="_back"]
+[connection signal="pressed" from="Review/StartRace" to="." method="_start"]

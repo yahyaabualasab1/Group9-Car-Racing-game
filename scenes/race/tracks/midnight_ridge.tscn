@@ -38,37 +38,37 @@ color = Color(0.078431, 0.113725, 0.172549, 1.000000)
 [node name="RockObstacles" type="Node2D" parent="."]
 
 [node name="LowerBendRock" parent="RockObstacles" instance=ExtResource("rock")]
-position = Vector2(420, 655)
+position = Vector2(398.44, 606.08)
 rotation = -0.38
 scale = Vector2(0.96, 0.96)
 
 [node name="SouthSwitchbackRock" parent="RockObstacles" instance=ExtResource("rock")]
-position = Vector2(1110, 689)
+position = Vector2(1108.92, 709.88)
 rotation = 0.24
 scale = Vector2(1.06, 1.06)
 
 [node name="EasternTurnRock" parent="RockObstacles" instance=ExtResource("rock")]
-position = Vector2(1452, 534)
+position = Vector2(1497.46, 530.99)
 rotation = -0.41
 scale = Vector2(1.13, 1.13)
 
 [node name="InnerTurnRock" parent="RockObstacles" instance=ExtResource("rock")]
-position = Vector2(677, 465)
+position = Vector2(641.88, 517.87)
 rotation = 0.55
 scale = Vector2(1.06, 1.06)
 
 [node name="UpperApproachRock" parent="RockObstacles" instance=ExtResource("rock")]
-position = Vector2(1352, 323)
+position = Vector2(1354.70, 362.64)
 rotation = 0.12
 scale = Vector2(0.95, 0.95)
 
 [node name="NorthShelfRock" parent="RockObstacles" instance=ExtResource("rock")]
-position = Vector2(1105, 151)
+position = Vector2(1105.41, 182.03)
 rotation = -0.2
 scale = Vector2(1.02, 1.02)
 
 [node name="WesternClimbRock" parent="RockObstacles" instance=ExtResource("rock")]
-position = Vector2(227, 424)
+position = Vector2(243.17, 429.59)
 rotation = 0.45
 scale = Vector2(1.05, 1.05)
 
@@ -76,54 +76,54 @@ scale = Vector2(1.05, 1.05)
 curve = ExtResource("route")
 
 [node name="PlayerSpawn" type="Marker2D" parent="."]
-position = Vector2(251.664, 770.081)
-rotation = 1.20817
+position = Vector2(293.045, 707.517)
+rotation = 1.211
 
 [node name="OpponentSpawn" type="Marker2D" parent="."]
-position = Vector2(234.637, 725.203)
-rotation = 1.20817
+position = Vector2(253.464, 759.769)
+rotation = 1.667
 
 [node name="Gates" type="Node2D" parent="."]
 
 [node name="Start" parent="Gates" instance=ExtResource("gate")]
-position = Vector2(271.200, 737.000)
-rotation = -0.36263
+position = Vector2(271.2, 737)
+rotation = -0.091
 gate_id = &"Start"
 gate_role = 0
 
 [node name="Checkpoint1" parent="Gates" instance=ExtResource("gate")]
-position = Vector2(1052.750, 642.041)
-rotation = 0.00086
+position = Vector2(1359.743, 459.922)
+rotation = -2.707
 gate_id = &"Checkpoint1"
 gate_role = 1
 
 [node name="Checkpoint2" parent="Gates" instance=ExtResource("gate")]
-position = Vector2(1081.442, 476.595)
-rotation = 2.98403
+position = Vector2(1079.086, 303.986)
+rotation = 0.14
 gate_id = &"Checkpoint2"
 gate_role = 1
 
 [node name="Checkpoint3" parent="Gates" instance=ExtResource("gate")]
-position = Vector2(843.829, 271.741)
-rotation = 0.02553
+position = Vector2(964.739, 113.227)
+rotation = 3.139
 gate_id = &"Checkpoint3"
 gate_role = 1
 
 [node name="Finish" parent="Gates" instance=ExtResource("gate")]
-position = Vector2(1632.400, 225.000)
-rotation = -0.20352
+position = Vector2(271.2, 737)
+rotation = -0.091
 gate_id = &"Finish"
 gate_role = 2
 
 [node name="PreviewVehicles" type="Node2D" parent="."]
 
 [node name="PlayerCar" parent="PreviewVehicles" instance=ExtResource("vortex")]
-position = Vector2(251.664, 770.081)
-rotation = 1.20817
+position = Vector2(293.045, 707.517)
+rotation = 1.211
 
 [node name="OpponentCar" parent="PreviewVehicles" instance=ExtResource("phantom")]
-position = Vector2(234.637, 725.203)
-rotation = 1.20817
+position = Vector2(253.464, 759.769)
+rotation = 1.667
 
 [connection signal="draw" from="Scenery" to="." method="_draw_scenery"]
 [connection signal="draw" from="Road" to="." method="_draw_road"]

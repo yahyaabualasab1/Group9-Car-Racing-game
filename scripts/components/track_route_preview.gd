@@ -4,13 +4,24 @@ extends Control
 
 const TRACKS := preload("res://scripts/data/track_catalog.gd")
 
+const ROUTE := preload("res://scripts/race/preview_route.gd")
+
+@export var use_authored_curve := false
+@export var editor_track_id := "neon_district"
 var route: Array = []
 var accent := Color("#00e5ff")
 
 func _ready() -> void:
-	if Engine.is_editor_hint():
+	if use_authored_curve:
+		show_authored_track(editor_track_id)
+	elif Engine.is_editor_hint():
 		var track := TRACKS.by_id("neon_district")
 		set_route(track.route, track.accent)
+
+func show_authored_track(id: String) -> void:
+	var track := TRACKS.by_id(id)
+	var course := ROUTE.new({"track_id": id, "mode_id": "circuit"})
+	set_route(Array(course.normalized), track.accent)
 
 func set_route(points: Array, color: Color) -> void:
 	route = points

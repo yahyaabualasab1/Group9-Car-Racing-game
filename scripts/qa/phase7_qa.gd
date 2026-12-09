@@ -144,7 +144,7 @@ func ready_room(lobby: Control) -> void:
 	lobby.service.simulate_remote_ready()
 
 func solo(track: String, mode: String) -> void:
-	router._menu._navigation.buttons[&"race_configuration"].pressed.emit()
+	router._open_race(UIState.solo_race(), "solo", false, router._menu)
 	router._race._select_track(track)
 	router._race._select_mode(mode)
 	if mode == "time_trial":

@@ -111,6 +111,7 @@ grow_vertical = 2
 layout_direction = 2
 theme = ExtResource("theme")
 script = ExtResource("root")
+editor_difficulty = 1
 
 [node name="Backdrop" type="TextureRect" parent="."]
 layout_mode = 1
@@ -169,6 +170,19 @@ theme_override_colors/font_color = Color(0.000000, 0.898039, 1.000000, 1.000000)
 theme_override_fonts/font = ExtResource("bold")
 theme_override_font_sizes/font_size = 26
 text = "NEON DISTRICT   /   CIRCUIT RACE"
+
+[node name="DifficultyPolicy" type="Label" parent="."]
+visible = false
+layout_mode = 0
+offset_left = 79.0
+offset_top = 823.0
+offset_right = 1520.0
+offset_bottom = 869.0
+mouse_filter = 2
+theme_override_fonts/font = ExtResource("bold")
+theme_override_font_sizes/font_size = 22
+theme_override_colors/font_color = Color(0.96, 0.96, 0, 1)
+text = "1 LAP   ·   NO TIME LIMIT"
 
 [node name="VehicleShowcase" type="Panel" parent="."]
 layout_mode = 0

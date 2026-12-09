@@ -32,6 +32,7 @@ func main() -> void:
 	for folder in ["res://scenes/main", "res://scenes/ui", "res://scenes/demos"]:
 		inspect_scenes(folder)
 	inspect_authored_nodes()
+	inspect_fixed_assets()
 	router = MAIN.instantiate()
 	add_child(router)
 	await frame("01_main_menu")
@@ -109,7 +110,7 @@ func main() -> void:
 
 	for i in range(TRACKS.TRACKS.size()):
 		var mode: String = ["circuit", "sprint", "time_trial"][i]
-		pick(&"race_configuration")
+		router._open_race(UIState.solo_race(), "solo", false, router._menu)
 		router._race._select_track(TRACKS.TRACKS[i].id)
 		router._race._select_mode(mode)
 		if mode == "time_trial":
@@ -151,6 +152,34 @@ func main() -> void:
 	check(assistant.history.size() == 3 and "INFERNO RS" in str(assistant.history.back().message), "coach uses the saved vehicle and selected language")
 	await frame("19_fusion_ai_conversation")
 	assistant._back()
+	for locale in ["en", "ar"]:
+		var fixed_settings := GameSettings.DEFAULTS.duplicate()
+		fixed_settings.language = locale
+		check(GameSettings.commit(fixed_settings) == OK, "Fixed difficulty preview in " + locale)
+		for index in range(3):
+			pick(&"race_configuration")
+			var difficulty: Control = router._difficulty
+			check(is_instance_valid(difficulty) and not is_instance_valid(router._race), "fixed selection opens without legacy controls")
+			difficulty.get_node("Cards").get_child(index).pressed.emit()
+			var level: Dictionary = RACE.DIFFICULTY.LEVELS[index]
+			var capture_id: String = level.id if locale == "en" else "arabic_" + level.id
+			if locale == "ar":
+				check(tr(level.limit_label) != level.limit_label, "Arabic time policy " + level.id)
+			check(difficulty.get_node("Review/LapCount").text == level.lap_label and difficulty.get_node("Review/TimeLimit").text == level.limit_label, "approved rules " + level.id)
+			await frame("fixed_%s_selection" % capture_id)
+			difficulty.get_node("Review/StartRace").pressed.emit()
+			preview = freeze_preview()
+			check(preview.provider.route.closed and preview.provider.state.total_laps == level.laps and preview.provider.state.remaining < 0, "closed mock circuit and no invented cap " + level.id)
+			preview.provider.advance(5)
+			await frame("fixed_%s_hud" % capture_id)
+			preview.hud.toggle_pause()
+			await frame("fixed_%s_pause" % capture_id)
+			preview.hud.toggle_pause()
+			preview.provider.advance(preview.provider.duration + 4)
+			check(router._results.get_node("DifficultyPolicy").text.contains(tr(level.limit_label)), "result policy " + level.id)
+			await frame("fixed_%s_results" % capture_id)
+			router._results.return_to_main_menu_requested.emit()
+			await get_tree().process_frame
 	router.hide()
 
 	for i in range(TRACKS.TRACKS.size()):
@@ -193,6 +222,8 @@ func inspect_authored_nodes() -> void:
 			"PaintSelection/Swatches/Red", "PaintSelection/Swatches/Purple", "PaintSelection/Swatches/White", "PaintSelection/Swatches/Black"],
 		"scenes/main/multiplayer.tscn": ["Entry/RoomAccess/Code", "Lobby/Matchup/DriverOne/Content/Status/Text",
 			"Lobby/Matchup/DriverTwo/Content/Vehicle/Artwork", "Lobby/RaceTray/Start"],
+		"scenes/main/difficulty_selection.tscn": ["Cards/Easy/DifficultyIcon", "Cards/Medium/LapCount",
+			"Cards/Hard/TimeLimit", "Cards/Hard/DifficultyIcon/Bar3", "Review/RoutePreview", "Review/StartRace"],
 		"scenes/main/race_configuration.tscn": ["Content/TrackSelect/Cards/NeonDistrict/Artwork",
 			"Content/TrackSelect/Cards/PortAfterDark/Artwork", "Content/TrackSelect/Cards/MidnightRidge/Artwork",
 			"Content/RaceOptions/GarageLoadout/VehicleArtwork", "Content/RaceSummary/Confirm"],
@@ -236,8 +267,29 @@ func inspect_authored_nodes() -> void:
 	check(CATALOG.PAINT_RESOURCES.size() == 6, "All six paint resources are available before startup")
 	print("AUTHORED SCENE NODES VERIFIED BEFORE _READY")
 
+func inspect_fixed_assets() -> void:
+	for model: Dictionary in CATALOG.VEHICLES:
+		var packed := load("res://scenes/race/vehicles/%s.tscn" % model.id) as PackedScene
+		var vehicle := packed.instantiate()
+		add_child(vehicle)
+		for paint: Dictionary in CATALOG.PAINTS:
+			vehicle.setup({"vehicle_id": model.id, "paint_id": paint.id}, true)
+			var material := vehicle.get_node("Body").material as ShaderMaterial
+			check(material.get_shader_parameter("paint").is_equal_approx(paint.swatch),
+				"%s / %s uses its selected paint" % [model.id, paint.id], false)
+		vehicle.free()
+	var ridge := preload("res://scenes/race/tracks/midnight_ridge.tscn").instantiate()
+	var rocks := ridge.get_node("RockObstacles")
+	check(rocks.get_child_count() == 7, "Seven independent Hard rocks")
+	for rock in rocks.get_children():
+		var shape := rock.get_node("Footprint") as CollisionPolygon2D
+		check(shape.disabled and shape.polygon.size() >= 3 and rock.collision_layer == 0 and rock.collision_mask == 0, "Rock footprint is disabled and editable", false)
+	ridge.free()
+	print("FIXED ASSETS: 18 paints, 7 disabled rock footprints")
+
 func frame(name: String) -> void:
-	if not graphical:
+	var args := OS.get_cmdline_user_args()
+	if not graphical or "--headless-style-capture" in args or ("--fixed-difficulty-capture" in args and not name.begins_with("fixed_")):
 		await get_tree().create_timer(.38 if name.contains("garage") else .02).timeout
 		return
 	await get_tree().create_timer(1.15 if name.begins_with("01_") else .75).timeout

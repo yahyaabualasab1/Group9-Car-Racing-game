@@ -123,8 +123,9 @@ Open any original file under `scenes/ui/components/` or `scenes/ui/hud/`. For in
 
 See [Acceptance Checklist](EDITOR_ACCEPTANCE_CHECKLIST.md), [Component Inventory](EDITOR_COMPONENT_INVENTORY.md) and [Editor QA](QA_EDITOR_COMPONENTS.md).
 
-## Difficulty cards and revised circuit visuals
 
-Open `scenes/main/race_configuration.tscn` in 2D. Under `Content/TrackSelect/Cards` expand `NeonDistrict`, `PortAfterDark` or `MidnightRidge`. Each button has editable `LevelTitle`, `LapCount`, `TimeLimit` and `CircuitPreview` children. Hard also has `ObstacleTag`. The preview diagram is a native closed Line2D. Click the card's scene icon for shared artwork/hover behavior. The top-right legacy map is labelled Current Demo Mode.
+## Fixed solo difficulty
 
-Open `scenes/race/tracks/port_after_dark.tscn` or `midnight_ridge.tscn` and select `Route` to work on the Curve2D. The first and last points share a position and tangent. Medium's approved layout is the Circuit variant. Under `MidnightRidge/RockObstacles`, select a rock root to edit Transform. Open `ridge_rock.tscn` to edit its Polygon2D facets. `race_preview.tscn → Vehicles` exposes separate player and opponent instances. See [Gameplay handover](GAMEPLAY_HANDOVER.md) for simulation and alignment limitations.
+Open `scenes/main/difficulty_selection.tscn`. Select its root and change **Editor Difficulty** to Easy, Medium or Hard. Expand `Cards/{Easy,Medium,Hard}` to select each Button, its artwork, route, difficulty, laps, time policy, `DifficultyIcon` bars and selected outline independently. Edit the review under `Review`, or select `Review/StartRace` and inspect its pressed connection.
+
+Open `scenes/main/race_preview.tscn` and set the root's **Editor Difficulty** for the track, HUD and minimap. With **Editor Show Track Vehicles** enabled, the scene shows the selected track’s authored `PreviewVehicles/PlayerCar` and `PreviewVehicles/OpponentCar`. Open the track source to edit those placements. Turn this option off to see and edit the two race-wide `Vehicles` instances without overwriting their saved transforms. Toggle the eye beside `GameplayHUD/Surface/PauseOverlay` for the pause preview. In `scenes/main/race_results.tscn` set **Editor Result** to Solo and **Editor Difficulty** to the desired level. For boundary editing, open each track and follow the GameplayLayout scene instance to its source.

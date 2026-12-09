@@ -3,6 +3,7 @@ extends RefCounted
 
 const TRACKS := preload("res://scripts/data/track_catalog.gd")
 const LOBBY := preload("res://scripts/lobby/lobby_limits.gd")
+const DIFFICULTY := preload("res://scripts/data/difficulty_presets.gd")
 const SOLO := "solo"
 const MULTIPLAYER := "multiplayer"
 const MODES := {"circuit": "Circuit Race", "sprint": "Sprint Race", "time_trial": "Time Trial"}
@@ -25,6 +26,12 @@ static func build(track_id: String, mode_id: String, laps: int, limit: int, cont
 	settings.valid = is_valid(settings, context)
 	return settings
 
+static func fixed_preview(level: Dictionary) -> Dictionary:
+	var settings := build(level.track_id, "circuit", level.laps, 0, SOLO)
+	settings.difficulty_id = level.id
+	settings.valid = is_valid(settings, SOLO)
+	return settings
+
 static func is_valid(settings: Dictionary, context: String) -> bool:
 	if context not in [SOLO, MULTIPLAYER] or settings.get("entry_context") != context:
 		return false
@@ -33,6 +40,9 @@ static func is_valid(settings: Dictionary, context: String) -> bool:
 		return false
 	var track := TRACKS.by_id(str(settings.get("track_id", "")))
 	var mode: String = str(settings.get("mode_id", ""))
+	if settings.has("difficulty_id"):
+		var level := DIFFICULTY.by_id(str(settings.difficulty_id))
+		return context == SOLO and not level.is_empty() and mode == "circuit" and track.get("id") == level.track_id and settings.get("laps") == level.laps and settings.has("time_limit_seconds") and settings.time_limit_seconds == null
 	if not supported(track, mode, context) or not settings.has("laps") or not settings.has("time_limit_seconds"):
 		return false
 	var laps: Variant = settings.laps

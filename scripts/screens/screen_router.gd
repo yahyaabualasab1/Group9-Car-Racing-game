@@ -10,6 +10,7 @@ const GARAGE_SCENE := preload("res://scenes/main/garage.tscn")
 const MULTIPLAYER_SCENE := preload("res://scenes/main/multiplayer.tscn")
 const RACE_SCENE := preload("res://scenes/main/race_configuration.tscn")
 const RACE := preload("res://scripts/data/race_configuration.gd")
+const DIFFICULTY_SCENE := preload("res://scenes/main/difficulty_selection.tscn")
 const PREVIEW := preload("res://scenes/main/race_preview.tscn")
 const RESULTS := preload("res://scenes/main/race_results.tscn")
 const RULES := preload("res://scripts/lobby/lobby_rules.gd")
@@ -22,6 +23,7 @@ var _assistant: Control
 @onready var _menu: Control = $MainMenu
 var _garage: Control
 var _multiplayer: Control
+var _difficulty: Control
 var _race: Control
 var _race_return: Control
 var _preview: Node2D
@@ -57,7 +59,7 @@ func _on_screen_requested(screen_id: StringName) -> void:
 		_open_assistant()
 		return
 	if screen_id == &"race_configuration":
-		_open_race(UIState.solo_race(), RACE.SOLO, false, _menu)
+		_open_difficulty()
 		return
 	if screen_id == &"multiplayer_lobby":
 		_multiplayer = MULTIPLAYER_SCENE.instantiate()
@@ -125,6 +127,32 @@ func _open_lobby_race(settings: Dictionary) -> void:
 	var room: Dictionary = _multiplayer.room
 	if not room.is_empty() and RACE.is_valid(settings, RACE.MULTIPLAYER):
 		_open_race(settings, RACE.MULTIPLAYER, room.local_id != room.host_id, _multiplayer)
+
+func _open_difficulty(track_id := "") -> void:
+	if is_instance_valid(_difficulty):
+		return
+	_difficulty = DIFFICULTY_SCENE.instantiate()
+	for level: Dictionary in RACE.DIFFICULTY.LEVELS:
+		if level.track_id == track_id:
+			_difficulty.select_difficulty(RACE.DIFFICULTY.LEVELS.find(level))
+	_difficulty.back_requested.connect(_close_difficulty)
+	_difficulty.level_confirmed.connect(_start_fixed_preview)
+	_menu.hide()
+	add_child(_difficulty)
+
+func _close_difficulty() -> void:
+	_difficulty.hide()
+	_difficulty.queue_free()
+	_difficulty = null
+	_menu.show()
+	_menu._navigation.buttons[&"race_configuration"].grab_focus()
+
+func _start_fixed_preview(level: Dictionary) -> void:
+	var settings := RACE.fixed_preview(level)
+	if not settings.valid:
+		return
+	_close_difficulty()
+	_start_solo_preview(settings, UIState.local_loadout())
 
 func _open_race(settings: Dictionary, context: String, locked: bool, source: Control) -> void:
 	if is_instance_valid(_race):
@@ -207,7 +235,10 @@ func _record_result(result: Dictionary) -> void:
 	_preview.hide()
 	_preview.process_mode = Node.PROCESS_MODE_DISABLED
 	_results = RESULTS.instantiate()
-	_results.setup(result)
+	var display_result := result.duplicate(true)
+	if _session.settings.has("difficulty_id"):
+		display_result.difficulty_id = _session.settings.difficulty_id
+	_results.setup(display_result)
 	_results.results_presented.connect(results_presented.emit)
 	_results.race_again_requested.connect(_restart_preview)
 	_results.change_settings_requested.connect(_edit_last_race)
@@ -234,7 +265,10 @@ func _reopen_session() -> void:
 func _edit_last_race() -> void:
 	var settings: Dictionary = _session.settings.duplicate()
 	_close_preview()
-	_open_race(settings, RACE.SOLO, false, _menu)
+	if settings.has("difficulty_id"):
+		_open_difficulty(settings.track_id)
+	else:
+		_open_race(settings, RACE.SOLO, false, _menu)
 
 func _leave_preview() -> void:
 	var online: bool = _session.settings.entry_context == RACE.MULTIPLAYER

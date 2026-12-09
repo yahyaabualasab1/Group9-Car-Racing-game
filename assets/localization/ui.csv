@@ -444,3 +444,19 @@ ROCK OBSTACLES,عوائق صخرية
 DEMO RACE MODE,نمط السباق التجريبي
 DEMO RACE SUMMARY,ملخص السباق التجريبي
 CURRENT DEMO MODE,النمط التجريبي الحالي
+SELECT DIFFICULTY,اختر مستوى الصعوبة
+CHOOSE ONE LEVEL TO REVIEW ITS COURSE AND RACE REQUIREMENTS.,اختر مستوى واحداً لمراجعة الحلبة ومتطلبات السباق.
+LEVEL 01,المستوى ٠١
+LEVEL 02,المستوى ٠٢
+LEVEL 03,المستوى ٠٣
+LEVEL 01  /  EASY,المستوى ٠١  /  سهل
+LEVEL 02  /  MEDIUM,المستوى ٠٢  /  متوسط
+LEVEL 03  /  HARD,المستوى ٠٣  /  صعب
+Wide neon avenues and flowing corners.,شوارع نيون واسعة ومنعطفات انسيابية.
+A closed harbor circuit between shipping containers.,حلبة مغلقة في الميناء بين حاويات الشحن.
+Mountain switchbacks with seven rock obstacles.,منعطفات جبلية مع سبعة عوائق صخرية.
+SELECT LEVEL,اختر المستوى
+SELECTED LEVEL,المستوى المختار
+REVIEW SELECTED LEVEL,مراجعة المستوى المختار
+VISUAL PREVIEW  /  SIMULATED TELEMETRY,عرض بصري  /  بيانات محاكاة
+CHANGE DIFFICULTY,تغيير الصعوبة

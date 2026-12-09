@@ -136,3 +136,21 @@ Evidence in the working project's QA directory includes `36_tileset_native_data.
 - Environment art still groups individual buildings, trees and smaller scenery inside scripted drawing batches. Some display geometry is drawn by scripts, while its labels and value controls are separately editable. Live race timing, chat replies and opponent state require the running demo or an integration provider.
 - Re-reviewed both team reference recordings for the scene tree, Sprite2D, CollisionShape2D, timers, animation frames and attached scripts. Mapped the first five Net Ninja lessons using the public course outline. Full video playback was unavailable. [Godot 4 Crash Course](https://netninja.dev/p/godot-4-crash-course)
 - Editor screenshots capture the handover. No video recording was produced.
+
+## Fixed solo difficulty and closed-circuit validation
+
+The fixed solo path is Main Menu → Difficulty Selection → review and Start Race → Race Preview → Pause → Race Results. The three presets use the current mock provider and keep its elapsed telemetry separate from the approved time policy. The multiplayer host retains the legacy configuration screen and the guest retains the join flow.
+
+| Level | Track | Visual policy |
+| --- | --- | --- |
+| Easy | Neon District, original route | 1 lap, no time limit |
+| Medium | Port After Dark, closed circuit | 3 laps, fixed time limit |
+| Hard | Midnight Ridge, closed circuit | 5 laps, shorter time limit than Medium, seven individually authored rocks |
+
+The graphical Godot acceptance suite traverses selection, HUD, pause and results for each difficulty in English and Arabic. The asset checks cover 18 vehicle/paint combinations and the seven disabled rock footprints. Keep the current editor and runtime captures in the separate local fixed_difficulty evidence folder.
+
+The Medium and Hard integration scenes contain authored lane boundaries, drivable corridor strips, spawn/gate and sector respawn transforms. The Hard obstacle instances each use a disabled native footprint. Runtime collision, checkpoint order validation, spawn clearances and respawn orientation still require a driving pass with the gameplay controller. The project does not specify numeric time limits.
+
+The Godot 2D editor displayed the native difficulty scene. In the running game, all three levels were selected manually and each reached its pause screen and its results screen. The graphical Godot 4.7.2 acceptance suite passed at 1280 × 720, 1440 × 810, 1920 × 1080 and 1024 × 768. Headless Phase 4–10 suites also passed during the integration pass. Editor evidence includes the three track scenes and a disabled Hard rock footprint. In the Local Scene Tree, the Start Race button text and the LowerBendRock rotation were edited, saved, proven after closing and reopening the scene, and restored. The same round trip verified a White paint override on PlayerCar, a temporary 5 px translation of the Hard layout, and a temporary vertex edit on its RoadSection000 polygon. All trial values were restored. The Race Preview root switched between all three difficulties before F5. The Hard Results preview and disabled rock polygon were also inspected in the native editor.
+
+Both centerlines return to exactly the first anchor. Medium has 260 segments per boundary and 87 drivable polygons. Hard has 333 left-edge segments, 322 right-edge segments and 114 drivable polygons. Three folded edge runs at the inside hairpins were clipped to their seam intersections. No boundary has a self-intersection or intersects its paired boundary. Both boundary chains close. Spawns sit about 23 px from the respective centerlines and the checkpoints and respawn markers are within 2 px. The Hard hairpins bring parts of the road close to neighboring sections. Some adjacent drivable polygons overlap at tight turns. Confirm clearance and gate sequencing and treat the drivable areas as a union when integrating off-track checks. The real controller is required to test those behaviors.
