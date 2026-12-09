@@ -18,8 +18,8 @@ Interaction counts cover the native input controls listed in the generator.
 | Serialized signal connections | 94 |
 | Supporting scene | 8 |
 | TileSet resources | 4 |
-| Total .tscn files | 73 |
-| Track | 7 |
+| Total .tscn files | 74 |
+| Track | 8 |
 | Vehicle | 3 |
 | Vehicle base | 1 |
 
@@ -38,7 +38,7 @@ Interaction counts cover the native input controls listed in the generator.
 | `scenes/main/multiplayer.tscn` | Supporting scene | 14 | 1 | 3 |
 | `scenes/main/multiplayer_entry.tscn` | Main interface | 16 | 3 | 3 |
 | `scenes/main/multiplayer_lobby.tscn` | Main interface | 26 | 11 | 6 |
-| `scenes/main/race_configuration.tscn` | Main interface | 77 | 18 | 6 |
+| `scenes/main/race_configuration.tscn` | Main interface | 94 | 18 | 6 |
 | `scenes/main/race_preview.tscn` | Supporting scene | 10 | 0 | 0 |
 | `scenes/main/race_results.tscn` | Main interface | 67 | 9 | 7 |
 | `scenes/main/settings.tscn` | Main interface | 121 | 32 | 4 |
@@ -50,13 +50,14 @@ Interaction counts cover the native input controls listed in the generator.
 | `scenes/qa/phase8_qa.tscn` | QA scene | 1 | 0 | 0 |
 | `scenes/qa/phase9_qa.tscn` | QA scene | 1 | 0 | 0 |
 | `scenes/qa/race_configuration_qa.tscn` | QA scene | 1 | 0 | 0 |
-| `scenes/race/tracks/midnight_ridge.tscn` | Track | 21 | 0 | 6 |
+| `scenes/race/tracks/midnight_ridge.tscn` | Track | 29 | 0 | 6 |
 | `scenes/race/tracks/midnight_ridge_integration.tscn` | Track | 78 | 0 | 0 |
 | `scenes/race/tracks/neon_district.tscn` | Track | 20 | 0 | 6 |
 | `scenes/race/tracks/neon_district_integration.tscn` | Track | 74 | 0 | 0 |
 | `scenes/race/tracks/port_after_dark.tscn` | Track | 25 | 0 | 8 |
 | `scenes/race/tracks/port_after_dark_integration.tscn` | Track | 405 | 0 | 0 |
 | `scenes/race/tracks/race_gate.tscn` | Reusable component | 2 | 0 | 1 |
+| `scenes/race/tracks/ridge_rock.tscn` | Track | 7 | 0 | 0 |
 | `scenes/race/tracks/shipping_container.tscn` | Track | 3 | 0 | 0 |
 | `scenes/race/vehicles/inferno_rs.tscn` | Vehicle | 1 | 0 | 0 |
 | `scenes/race/vehicles/phantom_rx.tscn` | Vehicle | 1 | 0 | 0 |

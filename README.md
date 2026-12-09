@@ -234,6 +234,10 @@ Open the named scenes in Godot 2D with the game stopped. Select authored control
 
 [Editor guide](docs/EDITOR_COMPONENT_GUIDE.md) · [Gameplay handover](docs/GAMEPLAY_HANDOVER.md) · [Acceptance checklist](docs/EDITOR_ACCEPTANCE_CHECKLIST.md) · [Editor QA](docs/QA_EDITOR_COMPONENTS.md) · [Component inventory](docs/EDITOR_COMPONENT_INVENTORY.md)
 
+### Difficulty design preview (local)
+
+Race Configuration contains independently authored Easy, Medium and Hard cards and circuit diagrams. Easy retains Neon District. The updated Port After Dark circuit and Midnight Ridge loop can be inspected in Godot. The cards show design targets for laps and time limits. The current demo mode controls retain their existing behavior. See [Gameplay handover](docs/GAMEPLAY_HANDOVER.md) for the remaining wiring.
+
 ## Verification and limitations
 
 Final QA used Godot `4.7.2.stable.official.ed1daf0bf` on Windows. Graphical checks covered 1280 × 720, 1440 × 810, 1920 × 1080 fullscreen and a compact 1024 × 768 window. Regression checks covered navigation, preferences, local race and lobby flows, localization and TileSet metadata. See [Final QA](docs/QA_FINAL.md) for limits including subjective audio quality and non-Windows behavior. Some names and technical labels remain in Latin script.

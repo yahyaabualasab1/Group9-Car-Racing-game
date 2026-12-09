@@ -94,12 +94,12 @@ gate_role = 2
 [node name="PreviewVehicles" type="Node2D" parent="."]
 
 [node name="PlayerCar" parent="PreviewVehicles" instance=ExtResource("vortex")]
-position = Vector2(374.162, 736.052)
-rotation = -1.13112
+position = Vector2(378, 777)
+rotation = -1.3647
 
 [node name="OpponentCar" parent="PreviewVehicles" instance=ExtResource("phantom")]
-position = Vector2(353.731, 779.487)
-rotation = -1.13112
+position = Vector2(362, 816)
+rotation = -1.3647
 
 [connection signal="draw" from="Scenery" to="." method="_draw_scenery"]
 [connection signal="draw" from="Road" to="." method="_draw_road"]

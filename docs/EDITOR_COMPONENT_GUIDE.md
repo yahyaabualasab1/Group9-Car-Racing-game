@@ -122,3 +122,9 @@ Open any original file under `scenes/ui/components/` or `scenes/ui/hud/`. For in
 - Test application preferences in each Settings category. Try English and Arabic. Open FUSION AI and send a suggested and typed question. Use its Clear confirmation. Run the three TileSet demo scenes from FileSystem with **F6**.
 
 See [Acceptance Checklist](EDITOR_ACCEPTANCE_CHECKLIST.md), [Component Inventory](EDITOR_COMPONENT_INVENTORY.md) and [Editor QA](QA_EDITOR_COMPONENTS.md).
+
+## Difficulty cards and revised circuit visuals
+
+Open `scenes/main/race_configuration.tscn` in 2D. Under `Content/TrackSelect/Cards` expand `NeonDistrict`, `PortAfterDark` or `MidnightRidge`. Each button has editable `LevelTitle`, `LapCount`, `TimeLimit` and `CircuitPreview` children. Hard also has `ObstacleTag`. The preview diagram is a native closed Line2D. Click the card's scene icon for shared artwork/hover behavior. The top-right legacy map is labelled Current Demo Mode.
+
+Open `scenes/race/tracks/port_after_dark.tscn` or `midnight_ridge.tscn` and select `Route` to work on the Curve2D. The first and last points share a position and tangent. Medium's approved layout is the Circuit variant. Under `MidnightRidge/RockObstacles`, select a rock root to edit Transform. Open `ridge_rock.tscn` to edit its Polygon2D facets. `race_preview.tscn → Vehicles` exposes separate player and opponent instances. See [Gameplay handover](GAMEPLAY_HANDOVER.md) for simulation and alignment limitations.

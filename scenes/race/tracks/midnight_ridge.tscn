@@ -10,6 +10,8 @@
 
 [ext_resource type="PackedScene" path="res://scenes/race/tracks/midnight_ridge_integration.tscn" id="integration"]
 
+[ext_resource type="PackedScene" path="res://scenes/race/tracks/ridge_rock.tscn" id="rock"]
+
 [node name="MidnightRidge" type="Node2D"]
 script = ExtResource("environment")
 track_id = "midnight_ridge"
@@ -32,6 +34,43 @@ color = Color(0.078431, 0.113725, 0.172549, 1.000000)
 [node name="StartLine" type="Node2D" parent="Road"]
 
 [node name="FinishLine" type="Node2D" parent="Road"]
+
+[node name="RockObstacles" type="Node2D" parent="."]
+
+[node name="LowerBendRock" parent="RockObstacles" instance=ExtResource("rock")]
+position = Vector2(420, 655)
+rotation = -0.38
+scale = Vector2(0.96, 0.96)
+
+[node name="SouthSwitchbackRock" parent="RockObstacles" instance=ExtResource("rock")]
+position = Vector2(1110, 689)
+rotation = 0.24
+scale = Vector2(1.06, 1.06)
+
+[node name="EasternTurnRock" parent="RockObstacles" instance=ExtResource("rock")]
+position = Vector2(1452, 534)
+rotation = -0.41
+scale = Vector2(1.13, 1.13)
+
+[node name="InnerTurnRock" parent="RockObstacles" instance=ExtResource("rock")]
+position = Vector2(677, 465)
+rotation = 0.55
+scale = Vector2(1.06, 1.06)
+
+[node name="UpperApproachRock" parent="RockObstacles" instance=ExtResource("rock")]
+position = Vector2(1352, 323)
+rotation = 0.12
+scale = Vector2(0.95, 0.95)
+
+[node name="NorthShelfRock" parent="RockObstacles" instance=ExtResource("rock")]
+position = Vector2(1105, 151)
+rotation = -0.2
+scale = Vector2(1.02, 1.02)
+
+[node name="WesternClimbRock" parent="RockObstacles" instance=ExtResource("rock")]
+position = Vector2(227, 424)
+rotation = 0.45
+scale = Vector2(1.05, 1.05)
 
 [node name="Route" type="Path2D" parent="."]
 curve = ExtResource("route")
@@ -102,3 +141,10 @@ rotation = 1.20817
 [editable path="Gates/Checkpoint2"]
 [editable path="Gates/Checkpoint3"]
 [editable path="Gates/Finish"]
+[editable path="RockObstacles/LowerBendRock"]
+[editable path="RockObstacles/SouthSwitchbackRock"]
+[editable path="RockObstacles/EasternTurnRock"]
+[editable path="RockObstacles/InnerTurnRock"]
+[editable path="RockObstacles/UpperApproachRock"]
+[editable path="RockObstacles/NorthShelfRock"]
+[editable path="RockObstacles/WesternClimbRock"]

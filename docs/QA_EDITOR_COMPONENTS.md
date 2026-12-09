@@ -1,5 +1,23 @@
 # Godot editor component QA
 
+## Difficulty visual pass
+
+Baseline: published commit `0cb2218`. The local worktree remains uncommitted because end-to-end difficulty acceptance failed.
+
+| Check | Observed result |
+| --- | --- |
+| Difficulty selection | Pressed F5 in Godot and opened all three cards from Start Racing. The circuit diagrams and independently authored lap/time-limit labels rendered. |
+| Easy | Selected one lap manually in the existing Circuit controls. HUD and Results showed 1/1. The track scene and Curve2D are unchanged. |
+| Medium | Selected three laps manually in Circuit. The new closed road and matching HUD minimap rendered. The Pause summary displayed lap progress and the Results showed 3/3. The existing demo timer displayed elapsed time. |
+| Hard | Circuit was disabled. Using the existing Sprint mode displayed the new closed road, matching HUD minimap and seven rocks. HUD and Results displayed progress rather than five laps. |
+| Geometry | Both new curves have coincident start/end coordinates with identical tangent handles. A sampled centerline check returned zero self-crossings. The separate legacy Port Sprint curve remains open. |
+| Editor | Viewed the cards in 2D and selected LowerBendRock in its Local tree. Changed its rotation in the Inspector, saved, closed the tab, reopened, verified the changed value and restored the authored scene byte-for-byte. Scene resources keep both vehicle instances separate. |
+| Regression | Phase 4–10 suites passed. Graphical Phase 10 passed in actual windows at 1280×720, 1440×810, 1024×768 and 1920×1080 fullscreen. Graphical Phase 9 verified Arabic layout again after lifting the card labels clear of the border. |
+
+Evidence files are in the working project's `qa_screens/difficulty_visual/`. Before captures include `before_configuration.jpg`, `before_medium_editor.jpg` and `before_hard_editor.jpg`. Runtime evidence includes `after_difficulty_runtime.jpg`, `runtime_arabic.jpg`, `runtime_easy.jpg`, `runtime_medium.jpg`, `runtime_hard_legacy.jpg`, and the accompanying Pause and Results captures. `editor_difficulty.jpg`, `editor_hard_rock.jpg` and `editor_rock_reopened.jpg` show the editor work.
+
+Phase 10 exercises the existing demo controls and supported screens. It does not settle the new acceptance requirement. True difficulty presets, a separate selection stage, the large legacy configuration map, combined timed multi-lap display and follow-on summary consistency require the existing GDScript data flow to be updated. See [Gameplay handover](GAMEPLAY_HANDOVER.md) for geometry and integration dependencies. No GDScript, paint resources, vehicle scenes or physics configuration were edited.
+
 ## Final component separation
 
 The Windows Godot 4.7.2 editor was used in 2D with the game stopped. A disposable audit copy ran 66 scene checks. Sixty-five changes were saved, reopened, verified and restored. The remaining check opened an attached GDScript. All 18 paint combinations were assigned, saved, reopened, checked against the shader and captured. The working source remained separate from temporary editor changes. The actual GitHub-ready editor opened the corrected Main Menu with Garage selected.

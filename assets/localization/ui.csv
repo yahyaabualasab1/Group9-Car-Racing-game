@@ -430,3 +430,17 @@ speed,السرعة
 ◉   FUSION AI,◉   مساعد السباق
 ●  DEMO READY,●  المساعد جاهز
 ●  TYPING,●  جارٍ الكتابة
+DIFFICULTY SELECT  /  DESIGN TARGETS,اختيار الصعوبة  /  التصميم المستهدف
+LEVEL 1 – EASY,المستوى 1 – سهل
+LEVEL 2 – MEDIUM,المستوى 2 – متوسط
+LEVEL 3 – HARD,المستوى 3 – صعب
+1 LAP,لفة واحدة
+3 LAPS,3 لفات
+5 LAPS,5 لفات
+NO TIME LIMIT,من دون حد زمني
+FIXED TIME LIMIT,حد زمني ثابت
+SHORTER TIME LIMIT THAN MEDIUM,وقت أقصر من المستوى المتوسط
+ROCK OBSTACLES,عوائق صخرية
+DEMO RACE MODE,نمط السباق التجريبي
+DEMO RACE SUMMARY,ملخص السباق التجريبي
+CURRENT DEMO MODE,النمط التجريبي الحالي

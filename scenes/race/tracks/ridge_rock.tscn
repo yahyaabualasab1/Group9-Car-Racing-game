@@ -1,0 +1,27 @@
+[gd_scene format=3]
+
+[node name="RidgeRock" type="Node2D"]
+
+[node name="Shadow" type="Polygon2D" parent="."]
+color = Color(0.035, 0.046, 0.083, 0.8)
+polygon = PackedVector2Array(-23, 8, -15, -4, 14, -2, 27, 8, 21, 17, -8, 20)
+
+[node name="Silhouette" type="Polygon2D" parent="."]
+color = Color(0.095, 0.10, 0.17, 1)
+polygon = PackedVector2Array(-22, 4, -17, -12, -5, -22, 13, -19, 23, -7, 20, 8, 6, 14, -12, 12)
+
+[node name="QuartzFace" type="Polygon2D" parent="."]
+color = Color(0.37, 0.40, 0.53, 1)
+polygon = PackedVector2Array(-17, -12, -5, -22, 13, -19, 5, -7, -7, 1, -21, 4)
+
+[node name="RidgeFace" type="Polygon2D" parent="."]
+color = Color(0.19, 0.21, 0.31, 1)
+polygon = PackedVector2Array(13, -19, 23, -7, 20, 8, 6, 14, 5, -7)
+
+[node name="NeonRim" type="Polygon2D" parent="."]
+color = Color(0.78, 0.47, 0.66, 1)
+polygon = PackedVector2Array(-16, -13, -5, -22, 13, -19, 10, -16, -5, -18)
+
+[node name="Fracture" type="Polygon2D" parent="."]
+color = Color(0.115, 0.14, 0.23, 1)
+polygon = PackedVector2Array(-12, -8, -5, -15, -2, -10, -7, 1, -10, 1, -6, -10)

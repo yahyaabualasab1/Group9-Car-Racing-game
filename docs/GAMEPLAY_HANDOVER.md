@@ -53,3 +53,25 @@ The shipped car bodies, boundary bodies and obstacle bodies use zero collision l
 5. Wire real telemetry to the HUD and the completion payload to Results using the existing contracts in [Integration Guide](INTEGRATION_GUIDE.md). Test both the solo and lobby routes with their existing UI.
 
 See the [Editor checklist](EDITOR_ACCEPTANCE_CHECKLIST.md) and [verification report](QA_EDITOR_COMPONENTS.md). The editor images are stored locally under `qa_screens/component_verification/final_separation/`.
+
+## Difficulty visuals and gameplay integration still required
+
+| Difficulty | Approved display | Authored track |
+| --- | --- | --- |
+| Level 1 – Easy | 1 lap, no time limit | `scenes/race/tracks/neon_district.tscn`, original curve |
+| Level 2 – Medium | 3 laps, fixed time limit | `scenes/race/tracks/port_after_dark.tscn`, updated Circuit `Route` |
+| Level 3 – Hard | 5 laps, shorter time limit than Medium | `scenes/race/tracks/midnight_ridge.tscn`, closed `Route` with seven rock instances |
+
+The approved design does not specify numeric cap values. Get those values from the design owner before implementing caps. The existing demo takes separately selected lap and time-trial settings. The approved values on the cards are informational. No timer, lap logic, collision response, race-results logic or networking logic was edited.
+
+- `scripts/screens/screen_router.gd` routes Start Racing directly to Race Configuration. Integrate a difficulty step or typed preset into the route and carry the selected difficulty into the race setup payload.
+- `scripts/data/track_catalog.gd` currently permits only Sprint and Time Trial on Midnight Ridge, and retains illustrative route arrays for the large Race Configuration map. A later implementation needs a proper Hard circuit option, the new geometry as its common map source and a clear policy for the original Port Sprint alternative.
+- `scripts/screens/race_configuration.gd` keeps lap and timer selections independent. `scripts/data/race_configuration.gd` permits laps only when Circuit has no time cap and permits a cap only when Time Trial has no laps. The approved Medium and Hard combinations need a revised UI/state contract. `scripts/race/mock_race_provider.gd` and `scripts/race/race_hud_state.gd` own the current demo values.
+- `scripts/hud/gameplay_hud.gd` renders the lap counter, elapsed/remaining timer and pause summary from the race state. `scripts/screens/race_results.gd` renders completed laps for Circuit and elapsed/finish data from the result payload. Pass the selected difficulty and approved rules into these views when they are supported. The gameplay minimap already reads the sampled Curve2D via the existing provider.
+- The shared Medium and Hard Curve2D resources now change the route sampled for mock motion and the minimap. Closing Hard also means its old Sprint demo finishes at the same point where it started, and the existing closed-path Time Trial sampler wraps. The original Port Sprint curve and its mode remain available.
+
+### Geometry realignment before enabling collisions
+
+- **Easy**. The Neon District scene and route resource were not changed.
+- **Medium**. In `port_after_dark_integration.tscn`, `Circuit/TrackBoundaries`, `Circuit/DrivableSurface` and `Circuit/Respawns` still follow the old circuit. The existing `PlayerSpawn` is about 59 px from the new centerline, slightly past the nominal 57 px road half-width. `Gates/Start` and `Gates/CircuitFinish` are about 42 px from the centerline and no longer at the new visual seam at (340, 789). `Checkpoint2` is about 51 px off the centerline. Realign all gates, both player spawns, respawns and any container footprints near the road. The editor-only preview car poses were updated separately.
+- **Hard**. In `midnight_ridge_integration.tscn`, `Default/TrackBoundaries` and `Default/DrivableSurface` lack the new north/west return leg. Rebuild the closed corridor, validate all `Default/Respawns`, orient the existing checkpoints to current tangents and add coverage for the return leg. The former finish at (1632.4, 225) is now an intermediate point. The visual start/finish seam is (271.2, 737). The seven `RockObstacles` children have visual polygons only. Use their authored positions to place dedicated collision shapes when gameplay calls for them.

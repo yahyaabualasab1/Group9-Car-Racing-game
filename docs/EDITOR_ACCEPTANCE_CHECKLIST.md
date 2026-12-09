@@ -133,3 +133,10 @@ Open each path through FileSystem. Use 2D, Scene → Local and Inspector with th
 - [ ] Open each track and select PlayerSpawn, OpponentSpawn, Road/StartLine, Gates/Checkpoint1 and Route. Test transforms and confirm Crossing and vehicle_crossed are accessible.
 - [ ] Open GameplayLayout's source. Select TrackBoundaries/LeftEdge, DrivableSurface/RoadSection000 and Respawns/Sector1Respawn in all layouts. Inspect both harbor variants, then move one harbor obstacle, inspect its Footprint and return it to its original transform.
 - [ ] In a TileMap demo, open the TileSet from Road, select an atlas cell and verify all six Custom Data layers. See [Gameplay Handover](GAMEPLAY_HANDOVER.md) for the physics layer proposal.
+
+## Difficulty and circuit visual pass
+
+- [ ] In Race Configuration, select each card and its LevelTitle, LapCount, TimeLimit and CircuitPreview. Verify 1 / no limit, 3 / fixed limit and 5 / shorter limit. Switch language and check the card text.
+- [ ] Open Neon District and compare to the previous layout. Open Port After Dark with Editor Mode set to Circuit and open Midnight Ridge. Trace each complete road and inspect the Route seam.
+- [ ] In Midnight Ridge select an individual RockObstacles child. Temporarily change its rotation, position or scale, save, reopen and restore. Inspect a separate player or opponent instance under Race Preview → Vehicles.
+- [ ] In F5 select each card and compare its new circuit diagram to the runtime track and HUD minimap. Keep track of legacy settings separately. Medium's current Circuit demo accepts three laps without a cap. Hard can only be launched in the existing Sprint or Time Trial demo. The end-to-end approval remains blocked until the preset and timer state are wired.
