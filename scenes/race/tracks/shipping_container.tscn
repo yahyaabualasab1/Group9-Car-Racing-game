@@ -1,0 +1,18 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/race/shipping_container.gd" id="art"]
+
+[sub_resource type="RectangleShape2D" id="footprint"]
+resource_local_to_scene = true
+size = Vector2(32, 93)
+
+[node name="ShippingContainer" type="StaticBody2D"]
+collision_layer = 0
+collision_mask = 0
+script = ExtResource("art")
+
+[node name="Artwork" type="Node2D" parent="."]
+
+[node name="Footprint" type="CollisionShape2D" parent="."]
+position = Vector2(16, 46.5)
+shape = SubResource("footprint")

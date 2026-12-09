@@ -20,6 +20,7 @@ var track: Dictionary
 var route: RefCounted
 var rng := RandomNumberGenerator.new()
 var glow: GradientTexture2D
+var active_layout: Node2D
 @export var track_id := "neon_district"
 @export var show_editor_vehicles := true:
 	set(value):
@@ -35,7 +36,8 @@ var glow: GradientTexture2D
 @onready var road: Node2D = $Road
 @onready var markings: Node2D = $Road/Markings
 @onready var lights: Node2D = $Road/Lights
-@onready var grid: Node2D = $Road/StartAndFinish
+@onready var start_line: Node2D = $Road/StartLine
+@onready var finish_line: Node2D = $Road/FinishLine
 
 func _ready() -> void:
 	$PreviewVehicles.visible = Engine.is_editor_hint() and show_editor_vehicles
@@ -58,6 +60,16 @@ func _refresh_editor_preview() -> void:
 func setup(settings: Dictionary, preview_route: ROUTE) -> void:
 	track = TRACKS.by_id(settings.track_id)
 	route = preview_route
+	var sprint: bool = settings.mode_id == "sprint" and track.id == "port_after_dark"
+	if has_node("GameplayLayout/Sprint"):
+		$GameplayLayout/Circuit.visible = not sprint
+		$GameplayLayout/Sprint.visible = sprint
+		$Gates/CircuitFinish.visible = not sprint
+		$Gates/SprintFinish.visible = sprint
+		active_layout = $GameplayLayout/Sprint if sprint else $GameplayLayout/Circuit
+	else:
+		active_layout = $GameplayLayout/Default
+	finish_line.visible = not route.closed
 	var gradient := Gradient.new()
 	gradient.colors = PackedColorArray([Color.WHITE, Color("#ffffff35"), Color("#ffffff00")])
 	gradient.offsets = PackedFloat32Array([0.0, 0.45, 1.0])
@@ -75,7 +87,8 @@ func _redraw_track() -> void:
 	road.queue_redraw()
 	markings.queue_redraw()
 	lights.queue_redraw()
-	grid.queue_redraw()
+	start_line.queue_redraw()
+	finish_line.queue_redraw()
 	if has_node("Scenery/CargoShip"):
 		$Scenery/CargoShip.queue_redraw()
 		$Scenery/Cranes.queue_redraw()
@@ -152,19 +165,6 @@ func _port() -> void:
 	scenery.draw_rect(Rect2(1674, 0, 6, 1080), Color("#e4a454"))
 	for y in range(74, 1060, 165):
 		scenery.draw_rect(Rect2(1672, y, 34, 10), Color("#212739"))
-	for y in range(15, 1080, 126):
-		for x in range(8, 1680, 181):
-			var at := Vector2(x, y)
-			if not _clear_of_road(Rect2(at, Vector2(145, 107))):
-				continue
-			for index in range(rng.randi_range(2, 3)):
-				var container := Rect2(at + Vector2(index * 41, 0), Vector2(32, 93))
-				var paint: Color = CONTAINER_COLORS[rng.randi_range(0, CONTAINER_COLORS.size() - 1)]
-				scenery.draw_rect(Rect2(container.position + Vector2(7, 8), container.size), Color("#141820"))
-				scenery.draw_rect(container, paint)
-				scenery.draw_rect(container.grow(-2), paint.lightened(0.35), false, 1.0)
-				for line in range(6, 91, 7):
-					scenery.draw_line(container.position + Vector2(4, line), container.position + Vector2(27, line), paint.darkened(0.40), 2)
 
 func _draw_cranes() -> void:
 	if track.is_empty():
@@ -280,15 +280,15 @@ func _draw_lights() -> void:
 				_light(lamp, 100, Color(accent, 0.38), lights)
 				lights.draw_circle(lamp, 3.6, Color(accent, 0.90), true, -1, true)
 
-func _draw_grid() -> void:
-	if track.is_empty() or route.curve.point_count < 2:
-		return
-	var length: float = route.curve.get_baked_length()
-	_grid_line(0.0, "START" if not route.closed else "START / FINISH")
-	if not route.closed:
-		_grid_line(length, "FINISH")
+func _draw_start_line() -> void:
+	if not track.is_empty() and route.curve.point_count >= 2:
+		_grid_line(start_line, 0, "START / FINISH" if route.closed else "START")
 
-func _grid_line(distance: float, title: String) -> void:
+func _draw_finish_line() -> void:
+	if not track.is_empty() and route.curve.point_count >= 2 and not route.closed:
+		_grid_line(finish_line, route.curve.get_baked_length(), "FINISH")
+
+func _grid_line(grid: Node2D, distance: float, title: String) -> void:
 	var sample: Transform2D = route.curve.sample_baked_with_rotation(distance)
 	grid.draw_set_transform(sample.origin, sample.get_rotation())
 	for row in range(2):

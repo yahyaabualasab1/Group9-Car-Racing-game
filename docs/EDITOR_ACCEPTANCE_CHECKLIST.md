@@ -101,11 +101,11 @@ Open each path through FileSystem. Use 2D, Scene → Local and Inspector with th
 
 ## Environments and tile authoring
 
-- [ ] `res://scenes/race/tracks/neon_district.tscn` → `Road/Markings`, `Route`, `PlayerSpawn`, `PreviewVehicles/Player` and `Gates/Checkpoint1`. Move the checkpoint, save/reopen to verify, and restore. Inspect its script and shape. Port After Dark also has SprintRoute and Editor Mode.
+- [ ] `res://scenes/race/tracks/neon_district.tscn` → `Road/Markings`, `Route`, `PlayerSpawn`, `PreviewVehicles/PlayerCar` and `Gates/Checkpoint1`. Move the checkpoint, save/reopen to verify, and restore. Inspect its script and shape. Port After Dark also has SprintRoute and Editor Mode.
 - [ ] `res://scenes/demos/neon_district_tileset_demo.tscn` → Road and Ground. Use native TileMap to paint and erase a scratch cell, save and reopen, then restore. Inspect its themed atlas and the shared road atlas.
-- [ ] `res://scenes/race/tracks/port_after_dark.tscn` → `Road/Markings`, `Route`, `PlayerSpawn`, `PreviewVehicles/Player` and `Gates/Checkpoint1`. Move the checkpoint, save/reopen to verify, and restore. Inspect its script and shape. Port After Dark also has SprintRoute and Editor Mode.
+- [ ] `res://scenes/race/tracks/port_after_dark.tscn` → `Road/Markings`, `Route`, `PlayerSpawn`, `PreviewVehicles/PlayerCar` and `Gates/Checkpoint1`. Move the checkpoint, save/reopen to verify, and restore. Inspect its script and shape. Port After Dark also has SprintRoute and Editor Mode.
 - [ ] `res://scenes/demos/port_after_dark_tileset_demo.tscn` → Road and Ground. Use native TileMap to paint and erase a scratch cell, save and reopen, then restore. Inspect its themed atlas and the shared road atlas.
-- [ ] `res://scenes/race/tracks/midnight_ridge.tscn` → `Road/Markings`, `Route`, `PlayerSpawn`, `PreviewVehicles/Player` and `Gates/Checkpoint1`. Move the checkpoint, save/reopen to verify, and restore. Inspect its script and shape. Port After Dark also has SprintRoute and Editor Mode.
+- [ ] `res://scenes/race/tracks/midnight_ridge.tscn` → `Road/Markings`, `Route`, `PlayerSpawn`, `PreviewVehicles/PlayerCar` and `Gates/Checkpoint1`. Move the checkpoint, save/reopen to verify, and restore. Inspect its script and shape. Port After Dark also has SprintRoute and Editor Mode.
 - [ ] `res://scenes/demos/midnight_ridge_tileset_demo.tscn` → Road and Ground. Use native TileMap to paint and erase a scratch cell, save and reopen, then restore. Inspect its themed atlas and the shared road atlas.
 - [ ] `res://resources/tilesets/racing_road_tileset.tres` → Tile Size, Terrains, and Custom Data Layers. Confirm 64×64 and all six metadata layers. On a disposable resource, change a terrain or metadata value in the TileSet editor, save/reopen, then restore.
 - [ ] `res://resources/tilesets/neon_district_tileset.tres` → Tile Size, Terrains, and Custom Data Layers. Confirm 64×64 and all six metadata layers. On a disposable resource, change a terrain or metadata value in the TileSet editor, save/reopen, then restore.
@@ -121,3 +121,15 @@ Open each path through FileSystem. Use 2D, Scene → Local and Inspector with th
 - [ ] Press F5 from `res://scenes/main/main.tscn`. Exercise Start, Garage persistence, mock lobby, all race modes/tracks, HUD, Pause, back, Results, Rematch, FUSION AI, audio, language and window preferences. Use F8 before inspecting again.
 - [ ] Run the Developer Mode command from the [guide](EDITOR_COMPONENT_GUIDE.md#run-and-test). In a hosted room simulate an opponent joining and readying, then confirm the HUD developer actions and Rematch are available.
 - [ ] Reopen the working project and the GitHub-ready copy in Godot independently. Import each copy's own `project.godot`. Verify both enter the same Main Menu.
+
+
+## Final separation and gameplay handover
+
+- [ ] In Main Menu, select StartRacing, Garage, Multiplayer, Settings and QuitGame under Menu/Navigation. Open each pressed signal. Change one button's text, layout position and normal style, save and reopen, then restore.
+- [ ] In Garage, select VortexGT, PhantomRX and InfernoRS under VehicleSelection/Cards. Select each Thumbnail and VehicleName. Try one image or label change. In F5 click all three cards and check the right car is selected.
+- [ ] In Results, select Actions/ReturnToMainMenu and both buttons in Actions/Solo. Inspect each pressed signal. Toggle Editor Result from Solo to Victory to verify the return button stays available.
+- [ ] In Race Preview, select Vehicles/PlayerCar and Vehicles/OpponentCar. Change the first car's transform and paint; confirm the second is independent. Save and reopen, then restore.
+- [ ] Open each vehicle scene and inspect Body, CollisionShape2D, Nose, Tail, Shadow and all four Effects nodes. For each of the six paints assign Editor Paint to each model, save and reopen, and restore the original finish.
+- [ ] Open each track and select PlayerSpawn, OpponentSpawn, Road/StartLine, Gates/Checkpoint1 and Route. Test transforms and confirm Crossing and vehicle_crossed are accessible.
+- [ ] Open GameplayLayout's source. Select TrackBoundaries/LeftEdge, DrivableSurface/RoadSection000 and Respawns/Sector1Respawn in all layouts. Inspect both harbor variants, then move one harbor obstacle, inspect its Footprint and return it to its original transform.
+- [ ] In a TileMap demo, open the TileSet from Road, select an atlas cell and verify all six Custom Data layers. See [Gameplay Handover](GAMEPLAY_HANDOVER.md) for the physics layer proposal.

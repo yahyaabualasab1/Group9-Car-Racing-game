@@ -9,6 +9,8 @@
 [ext_resource type="PackedScene" path="res://scenes/race/vehicles/vortex_gt.tscn" id="vortex"]
 [ext_resource type="PackedScene" path="res://scenes/race/vehicles/phantom_rx.tscn" id="phantom"]
 
+[ext_resource type="PackedScene" path="res://scenes/race/tracks/port_after_dark_integration.tscn" id="integration"]
+
 [node name="PortAfterDark" type="Node2D"]
 script = ExtResource("environment")
 track_id = "port_after_dark"
@@ -25,13 +27,17 @@ position = Vector2(1813, 542)
 
 [node name="Cranes" type="Node2D" parent="Scenery"]
 
+[node name="GameplayLayout" parent="." instance=ExtResource("integration")]
+
 [node name="Road" type="Node2D" parent="."]
 
 [node name="Markings" type="Node2D" parent="Road"]
 
 [node name="Lights" type="Node2D" parent="Road"]
 
-[node name="StartAndFinish" type="Node2D" parent="Road"]
+[node name="StartLine" type="Node2D" parent="Road"]
+
+[node name="FinishLine" type="Node2D" parent="Road"]
 
 [node name="Route" type="Path2D" parent="."]
 curve = ExtResource("route")
@@ -73,6 +79,12 @@ rotation = 0.03052
 gate_id = &"Checkpoint3"
 gate_role = 1
 
+[node name="CircuitFinish" parent="Gates" instance=ExtResource("gate")]
+position = Vector2(336.8, 745)
+rotation = -2.70192
+gate_id = &"CircuitFinish"
+gate_role = 2
+
 [node name="SprintFinish" parent="Gates" instance=ExtResource("gate")]
 position = Vector2(1583.200, 689.000)
 rotation = 1.57080
@@ -81,11 +93,11 @@ gate_role = 2
 
 [node name="PreviewVehicles" type="Node2D" parent="."]
 
-[node name="Player" parent="PreviewVehicles" instance=ExtResource("vortex")]
+[node name="PlayerCar" parent="PreviewVehicles" instance=ExtResource("vortex")]
 position = Vector2(374.162, 736.052)
 rotation = -1.13112
 
-[node name="Opponent" parent="PreviewVehicles" instance=ExtResource("phantom")]
+[node name="OpponentCar" parent="PreviewVehicles" instance=ExtResource("phantom")]
 position = Vector2(353.731, 779.487)
 rotation = -1.13112
 
@@ -94,6 +106,17 @@ rotation = -1.13112
 
 [connection signal="draw" from="Road/Markings" to="." method="_draw_markings"]
 [connection signal="draw" from="Road/Lights" to="." method="_draw_lights"]
-[connection signal="draw" from="Road/StartAndFinish" to="." method="_draw_grid"]
+[connection signal="draw" from="Road/StartLine" to="." method="_draw_start_line"]
+[connection signal="draw" from="Road/FinishLine" to="." method="_draw_finish_line"]
 [connection signal="draw" from="Scenery/CargoShip" to="." method="_draw_cargo_ship"]
 [connection signal="draw" from="Scenery/Cranes" to="." method="_draw_cranes"]
+
+[editable path="GameplayLayout"]
+[editable path="PreviewVehicles/PlayerCar"]
+[editable path="PreviewVehicles/OpponentCar"]
+[editable path="Gates/Start"]
+[editable path="Gates/Checkpoint1"]
+[editable path="Gates/Checkpoint2"]
+[editable path="Gates/Checkpoint3"]
+[editable path="Gates/CircuitFinish"]
+[editable path="Gates/SprintFinish"]

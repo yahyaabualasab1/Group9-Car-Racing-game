@@ -4,8 +4,11 @@
 [ext_resource type="Texture2D" path="res://assets/race_cars/vortex_gt.png" id="art"]
 [ext_resource type="Resource" path="res://resources/paints/cyan.tres" id="paint"]
 
+[ext_resource type="Resource" path="res://resources/vehicles/vortex_gt.tres" id="spec"]
+
 [node name="VortexGt" instance=ExtResource("base")]
 vehicle_id = "vortex_gt"
+showroom_spec = ExtResource("spec")
 editor_paint = ExtResource("paint")
 
 [node name="Body" parent="." index="0"]

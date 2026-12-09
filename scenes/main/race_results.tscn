@@ -676,7 +676,7 @@ offset_right = 1844
 offset_bottom = 1032
 mouse_filter = 2
 
-[node name="MainMenu" type="Button" parent="Actions"]
+[node name="ReturnToMainMenu" type="Button" parent="Actions"]
 layout_mode = 0
 offset_left = 1352
 offset_top = 107
@@ -713,7 +713,7 @@ text = "RACE AGAIN"
 script = ExtResource("primary")
 default_minimum_size = Vector2(0, 0)
 
-[node name="RaceSettings" type="Button" parent="Actions/Solo"]
+[node name="ChangeRaceSettings" type="Button" parent="Actions/Solo"]
 layout_mode = 0
 offset_left = 396
 offset_top = 107
@@ -846,9 +846,9 @@ anchor_bottom = 1
 grow_horizontal = 2
 grow_vertical = 2
 
-[connection signal="pressed" from="Actions/MainMenu" to="." method="_return_to_menu"]
+[connection signal="pressed" from="Actions/ReturnToMainMenu" to="." method="_return_to_menu"]
 [connection signal="pressed" from="Actions/Solo/RaceAgain" to="." method="_race_again"]
-[connection signal="pressed" from="Actions/Solo/RaceSettings" to="." method="_change_settings"]
+[connection signal="pressed" from="Actions/Solo/ChangeRaceSettings" to="." method="_change_settings"]
 [connection signal="pressed" from="Actions/Room/Lobby" to="." method="_return_to_lobby"]
 [connection signal="pressed" from="Actions/Room/Rematch" to="." method="_toggle_rematch"]
 [connection signal="pressed" from="Actions/Room/Launch" to="." method="_start_rematch"]

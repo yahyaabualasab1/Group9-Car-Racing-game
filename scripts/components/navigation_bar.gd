@@ -1,4 +1,4 @@
-extends VBoxContainer
+extends Control
 class_name NavigationBar
 
 signal item_selected(screen_id: StringName)
@@ -8,9 +8,12 @@ const SECONDARY := preload("res://scripts/components/secondary_button.gd")
 @export var items: Array[Dictionary] = []
 @export var selected_id: StringName = &""
 var buttons: Dictionary = {}
+const MAIN_MENU_BUTTONS := {
+	&"race_configuration": &"StartRacing", &"car_selection": &"Garage",
+	&"multiplayer_lobby": &"Multiplayer", &"settings": &"Settings", &"quit": &"QuitGame",
+}
 
 func _ready() -> void:
-	add_theme_constant_override("separation", 10)
 	var use_default_items := items.is_empty()
 	if use_default_items:
 		items = [
@@ -27,13 +30,19 @@ func _ready() -> void:
 	for index in range(items.size()):
 		var item := items[index]
 		var button := get_node_or_null(NodePath(str(item.id))) as Button if use_default_items else null
+		if not button and use_default_items:
+			button = get_node_or_null(NodePath(MAIN_MENU_BUTTONS[item.id])) as Button
+			if button:
+				button.set_meta("authored_text", button.text)
 		if not button:
 			button = PRIMARY.new() if item.get("primary", false) else SECONDARY.new()
 			button.custom_minimum_size = Vector2(360, 58)
 			add_child(button)
 		buttons[item.id] = button
 		button.set_meta("navigation_font", button.get_theme_font("font"))
-		button.pressed.connect(_on_button_pressed.bind(item.id))
+		var on_pressed := _on_button_pressed.bind(item.id)
+		if not button.pressed.is_connected(on_pressed):
+			button.pressed.connect(on_pressed)
 	GameSettings.changed.connect(refresh_labels)
 	refresh_labels()
 
@@ -43,7 +52,7 @@ func refresh_labels() -> void:
 		var button: Button = buttons[item.id]
 		var label := TranslationServer.translate(item.get("label", "ACTION"))
 		var arabic: bool = GameSettings.saved.language == "ar"
-		button.text = str(label) if arabic else "%02d     %s    %s" % [index + 1, item.get("icon", "›"), label]
+		button.text = str(label) if arabic else button.get_meta("authored_text", "%02d     %s    %s" % [index + 1, item.get("icon", "›"), label])
 		button.add_theme_font_override("font", GameSettings.arabic_font if arabic else button.get_meta("navigation_font"))
 
 

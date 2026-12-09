@@ -18,7 +18,6 @@ var sprites: Dictionary = {}
 var dev_panel: HBoxContainer
 @onready var world: Node2D = $World/NeonDistrict
 @onready var atmosphere: Node2D = $Atmosphere
-@onready var cars: Node2D = $Vehicles
 @onready var hud: CanvasLayer = $GameplayHUD
 
 func setup(settings: Dictionary, roster: Array[Dictionary], local_id: String, code := "") -> void:
@@ -44,11 +43,10 @@ func _ready() -> void:
 	opponent.hide()
 	for racer in provider.state.players:
 		var local := str(racer.id) == provider.state.local_id
-		var car := _car_for_slot(player if local else opponent, racer.vehicle_id)
+		var car: Node2D = player if local else opponent
+		_apply_demo_model(car, racer.vehicle_id)
 		car.setup(racer, local)
 		sprites[racer.id] = car
-		if not local:
-			opponent = null
 	hud.setup(provider.state, provider.route.normalized, true)
 	hud.pause_requested.connect(_pause_world)
 	hud.return_requested.connect(return_requested.emit)
@@ -60,18 +58,13 @@ func _ready() -> void:
 		_bind_dev_controls()
 	provider.begin()
 
-func _car_for_slot(slot: Node2D, vehicle_id: String) -> Node2D:
-	if slot and slot.vehicle_id == vehicle_id:
-		return slot
+func _apply_demo_model(slot: Node2D, vehicle_id: String) -> void:
+	if slot.vehicle_id == vehicle_id:
+		return
 	var model: PackedScene = CAR_SCENES.get(vehicle_id, CAR_SCENES["vortex_gt"])
-	var car: Node2D = model.instantiate()
-	if slot:
-		car.name = slot.name
-		car.transform = slot.transform
-		cars.remove_child(slot)
-		slot.queue_free()
-	cars.add_child(car)
-	return car
+	var template := model.instantiate()
+	slot.apply_model_art(template)
+	template.free()
 
 func _process(delta: float) -> void:
 	provider.advance(delta)

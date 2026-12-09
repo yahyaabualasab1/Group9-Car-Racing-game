@@ -49,7 +49,7 @@ func main() -> void:
 	for index in range(CATALOG.VEHICLES.size()):
 		var vehicle: Dictionary = CATALOG.VEHICLES[index]
 		if index > 0:
-			garage._cycle_vehicle(1)
+			(garage._card_buttons[vehicle.id] as Button).pressed.emit()
 		await frame("0%d_garage_%s" % [index + 2, vehicle.id])
 		check(garage._pending_vehicle_id == vehicle.id and garage._car_art.texture.resource_path == vehicle.art, vehicle.name + " artwork and cycling")
 		var art: Image = garage._car_art.texture.get_image()
@@ -184,9 +184,12 @@ func inspect_scenes(folder: String) -> void:
 
 func inspect_authored_nodes() -> void:
 	var layouts := {
-		"scenes/main/main.tscn": ["MainMenu/Menu/Navigation/race_configuration", "MainMenu/VehicleShowcase/Stats/Content/Stats/Nitro/Bar"],
+		"scenes/main/main.tscn": ["MainMenu/Menu/Navigation/StartRacing", "MainMenu/Menu/Navigation/Garage", "MainMenu/Menu/Navigation/Multiplayer",
+			"MainMenu/Menu/Navigation/Settings", "MainMenu/Menu/Navigation/QuitGame", "MainMenu/Footer/Assistant",
+			"MainMenu/VehicleShowcase/Stats/Content/Stats/Nitro/Bar"],
 		"scenes/main/garage.tscn": ["Showcase/VehicleArtwork", "VehicleSelection/Cards/VortexGT", "VehicleSelection/Cards/PhantomRX",
-			"VehicleSelection/Cards/InfernoRS", "PaintSelection/Swatches/Cyan", "PaintSelection/Swatches/Yellow",
+			"VehicleSelection/Cards/InfernoRS", "VehicleSelection/Cards/VortexGT/Thumbnail",
+			"VehicleSelection/Cards/PhantomRX/VehicleName", "VehicleSelection/Cards/InfernoRS/Thumbnail", "PaintSelection/Swatches/Cyan", "PaintSelection/Swatches/Yellow",
 			"PaintSelection/Swatches/Red", "PaintSelection/Swatches/Purple", "PaintSelection/Swatches/White", "PaintSelection/Swatches/Black"],
 		"scenes/main/multiplayer.tscn": ["Entry/RoomAccess/Code", "Lobby/Matchup/DriverOne/Content/Status/Text",
 			"Lobby/Matchup/DriverTwo/Content/Vehicle/Artwork", "Lobby/RaceTray/Start"],
@@ -195,9 +198,10 @@ func inspect_authored_nodes() -> void:
 			"Content/RaceOptions/GarageLoadout/VehicleArtwork", "Content/RaceSummary/Confirm"],
 		"scenes/main/race_preview.tscn": ["World/NeonDistrict/Route", "World/PortAfterDark/SprintRoute",
 			"World/MidnightRidge/Gates/Finish/Crossing", "Vehicles/PlayerCar/CollisionShape2D",
-			"GameplayHUD/Surface/SpeedAndNitro/Speedometer", "GameplayHUD/Surface/PauseOverlay/PausePanel/Resume"],
+			"Vehicles/OpponentCar/CollisionShape2D", "GameplayHUD/Surface/SpeedAndNitro/Speedometer", "GameplayHUD/Surface/PauseOverlay/PausePanel/Resume"],
 		"scenes/main/race_results.tscn": ["Leaderboard/SecondPlace/Driver", "SoloTelemetry/Metrics/Metric1/Value",
-			"RoomTelemetry/Metrics/Metric1/Value", "Actions/Room/Rematch"],
+			"RoomTelemetry/Metrics/Metric1/Value", "Actions/Room/Rematch", "Actions/Solo/RaceAgain",
+			"Actions/Solo/ChangeRaceSettings", "Actions/ReturnToMainMenu"],
 		"scenes/main/settings.tscn": ["Content/Preferences/Audio/MasterVolume/Field/Slider",
 			"Content/Preferences/Graphics/EffectsQuality/Field/Dropdown", "Content/Preferences/Display/Resolution/Field/Dropdown",
 			"Content/Preferences/Controls/Pause/Field/Binding", "Content/Preferences/Language/InterfaceLanguage/Field/Dropdown"],
@@ -206,13 +210,29 @@ func inspect_authored_nodes() -> void:
 		"scenes/demos/asset_workbench.tscn": ["Atlas/Selection", "Details/surface_type"],
 	}
 	for model: Dictionary in CATALOG.VEHICLES:
-		layouts["scenes/race/vehicles/%s.tscn" % model.id] = ["Body", "CollisionShape2D", "Nose"]
+		layouts["scenes/race/vehicles/%s.tscn" % model.id] = ["Body", "CollisionShape2D", "Nose", "Tail", "Shadow",
+			"Effects/Underglow", "Effects/FrontLighting", "Effects/RearLighting", "Effects/Nitro"]
+	for track_id: String in ["neon_district", "port_after_dark", "midnight_ridge"]:
+		var route_variant := "Circuit" if track_id == "port_after_dark" else "Default"
+		var gameplay := "GameplayLayout/" + route_variant
+		layouts["scenes/race/tracks/%s.tscn" % track_id] = ["Route", "Road/StartLine", "Road/FinishLine",
+			"PlayerSpawn", "OpponentSpawn", "Gates/Checkpoint1/Crossing", "PreviewVehicles/PlayerCar",
+			"PreviewVehicles/OpponentCar", gameplay + "/TrackBoundaries/LeftEdge",
+			gameplay + "/DrivableSurface/RoadSection000", gameplay + "/Respawns/Sector1Respawn"]
 	for scene_path: String in layouts:
 		var scene: PackedScene = load("res://" + scene_path)
 		var nodes := scene.instantiate()
 		for node_path: String in layouts[scene_path]:
 			check(nodes.has_node(NodePath(node_path)), "%s owns %s before _ready" % [scene_path, node_path], false)
 		nodes.free()
+	var preview: Node2D = load("res://scenes/main/race_preview.tscn").instantiate()
+	var player: CharacterBody2D = preview.get_node("Vehicles/PlayerCar")
+	var opponent: CharacterBody2D = preview.get_node("Vehicles/OpponentCar")
+	var player_shape: CollisionShape2D = player.get_node("CollisionShape2D")
+	var opponent_shape: CollisionShape2D = opponent.get_node("CollisionShape2D")
+	check(player.scene_file_path != opponent.scene_file_path and player_shape.shape != opponent_shape.shape,
+		"Race slots use separate car scenes and per-instance shapes")
+	preview.free()
 	check(CATALOG.PAINT_RESOURCES.size() == 6, "All six paint resources are available before startup")
 	print("AUTHORED SCENE NODES VERIFIED BEFORE _READY")
 
@@ -241,4 +261,3 @@ func stop() -> void:
 	await GameAudio.stop_and_flush()
 	print("FINAL QA PASSED")
 	get_tree().quit()
-

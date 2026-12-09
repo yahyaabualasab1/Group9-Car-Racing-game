@@ -1,5 +1,31 @@
 # Godot editor component QA
 
+## Final component separation
+
+The Windows Godot 4.7.2 editor was used in 2D with the game stopped. A disposable audit copy ran 66 scene checks. Sixty-five changes were saved, reopened, verified and restored. The remaining check opened an attached GDScript. All 18 paint combinations were assigned, saved, reopened, checked against the shader and captured. The working source remained separate from temporary editor changes. The actual GitHub-ready editor opened the corrected Main Menu with Garage selected.
+
+Evidence directory in the working project is `qa_screens/component_verification/final_separation/`. It contains 85 JPEGs and the observations log. This directory is excluded from the Git-ready source.
+
+| Target | Confirmed before F5 | Evidence file |
+| --- | --- | --- |
+| Main Menu | Direct Garage, StartRacing, Multiplayer, Settings and QuitGame Button nodes with individual inspector properties and pressed signals. Assistant remains under Footer. | `github_ready_Garage.jpg`, `menu_StartRacing.jpg`, `menu_Multiplayer.jpg`, `menu_Settings.jpg` |
+| Garage | Three native buttons, independent Thumbnail and VehicleName children and ID-bound pressed signals. | `garage_VortexGT.jpg`, `garage_PhantomRX.jpg`, `garage_InfernoRS.jpg`, `garage_thumbnail.jpg`, `garage_vehicle_name.jpg` |
+| Race Results | ReturnToMainMenu, RaceAgain and ChangeRaceSettings selection, button inspector and signal. | `results_ReturnToMainMenu.jpg`, `results_RaceAgain.jpg`, `results_ChangeRaceSettings.jpg` |
+| Race Preview | Both authored vehicle instances individually selected. Temporary position and rotation changes survived save/reopen. | `race_preview_PlayerCar.jpg`, `race_preview_OpponentCar.jpg` |
+| Vehicles | Each CharacterBody2D root and hitbox was selected. Three models and six Editor Paint assignments per model survived save/reopen. | `vortex_gt_root.jpg`, `phantom_rx_root.jpg`, `inferno_rs_root.jpg`, model collision and paint captures |
+| Tracks | Representative spawn, gate, boundary and off-track polygons selected in each track; respawn transforms saved and restored in each source. | `<track>_spawn.jpg`, `<track>_checkpoint.jpg`, `<track>_boundary.jpg`, `<track>_offtrack.jpg`, `<track>_respawn.jpg` |
+| Port obstacles | Selected, moved and rotated a placed container, verified its saved transform, and inspected the reusable Footprint separately. Circuit and Sprint have saved instances. | `port_obstacle.jpg`, `port_obstacle_collision.jpg` |
+| Other interfaces | Reopened all ten main interfaces, the five Settings categories, supporting/routed views and selected reusable components. | Numbered captures, with source and exact node paths in `observations.jsonl` |
+| TileSet | Native Road entry and atlas resource reopened. Phase 9 checked all four TileSets, their terrain operations and their six custom data fields. Manual brush/edit evidence below is from the prior pass on the same TileSets. | `22_tileset.jpg`, `23_terrains.jpg`, `24_custom_data.jpg` |
+
+The Git-ready copy passed import, phase 4 through 9 suites, the final Phase 10 cross-screen tour and the independent second-process Garage persistence check. Actual graphical runs passed at 1280 × 720, 1440 × 810, 1024 × 768 and 1920 × 1080 fullscreen. Mock solo circuit, sprint and time trial, local 1v1, lobby readiness and rematch, HUD, pause, results, preferences, localization and coach flows were exercised.
+
+The editor's automated scene reload emitted internal list errors and one crash after the first twelve paint round trips. A new editor session completed the six remaining Inferno combinations. All recorded changes were made to the disposable copy. Some automated captures show a selection outline offset from the rendered control; the selected node and Inspector are identified in the capture. The final Git-ready Garage capture uses direct selection from the Scene tree.
+
+Track physics systems retain their opt-in state. The audit checked authored geometry and wiring, and sampled edits across the scene trees. It did not certify real collision response, off-track adjudication, checkpoint sequencing or final driving physics. Decorative city blocks and ridge foliage remain batched. Both provided team reference clips were reviewed through contact sheets. Public course outlines supplied the first five topics because full YouTube playback was unavailable. [Godot 4 Crash Course](https://netninja.dev/p/godot-4-crash-course)
+
+## Earlier component audit
+
 Validated with the Windows Godot 4.7.2 editor. The game was stopped for these checks. An isolated copy of the project was opened in the graphical editor so temporary edits did not propagate to the team source.
 
 ## Method and results

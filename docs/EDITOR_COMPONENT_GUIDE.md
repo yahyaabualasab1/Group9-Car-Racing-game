@@ -14,15 +14,15 @@ Paths below start at the project's `res://`. Find the file by name in the FileSy
 
 | Screen | Scene | Select and try | Controller |
 | --- | --- | --- | --- |
-| Main Menu | `scenes/main/main_menu.tscn` | Change `Footer/Assistant.text`. Expand `Menu/Navigation`, `Header/Profile`, and `VehicleShowcase/Stats` for the rest. | `scripts/screens/main_menu.gd` and `screen_router.gd` |
-| Garage | `scenes/main/garage.tscn` | Select `Showcase/VehicleArtwork`, the three cards under `VehicleSelection/Cards`, a swatch under `PaintSelection/Swatches`, or show `DiscardOverlay` using its eye icon. | `scripts/screens/garage_screen.gd` |
+| Main Menu | `scenes/main/main_menu.tscn` | Expand `Menu/Navigation` and select StartRacing, Garage, Multiplayer, Settings or QuitGame directly. Assistant is in `Footer/Assistant`. | `scripts/screens/main_menu.gd` and `screen_router.gd` |
+| Garage | `scenes/main/garage.tscn` | Select `Showcase/VehicleArtwork`, VortexGT, PhantomRX or InfernoRS under `VehicleSelection/Cards`. Expand a card for Thumbnail and VehicleName, a swatch under `PaintSelection/Swatches`, or show `DiscardOverlay` using its eye icon. | `scripts/screens/garage_screen.gd` |
 | Multiplayer Entry | `scenes/main/multiplayer_entry.tscn` | Edit `RoomAccess/Code.placeholder_text`. Inspect Create, Join, Notice, and ConnectionProgress. | `scripts/screens/multiplayer_entry.gd`, `multiplayer.gd` |
 | 1v1 Lobby | `scenes/main/multiplayer_lobby.tscn` | Edit `RaceTray/Ready`. Open `Matchup/DriverOne` or `DriverTwo` as a scene. The shared controller and room dialog are in `scenes/main/multiplayer.tscn`. | `scripts/screens/multiplayer_lobby.gd`, `multiplayer.gd` |
 | Race Configuration | `scenes/main/race_configuration.tscn` | Select `Content/TrackSelect/TrackNavigation`, the track cards, or `Content/RaceOptions/Modes`. Show `Duration` and hide `Laps` to inspect Time Trial layout. | `scripts/screens/race_configuration.gd` |
 | Race World | `scenes/main/race_preview.tscn` | Expand `World`, `Vehicles` and `GameplayHUD`. Toggle the World children to view a different track. | `scripts/race/race_preview.gd` |
 | Gameplay HUD | `scenes/ui/hud/gameplay_hud.tscn` | Expand `Surface/SpeedAndNitro` and open the Speedometer or NitroBar scene to select the labels. Show Countdown or Notifications using the eye icon. | `scripts/hud/gameplay_hud.gd` and each widget's script |
 | Pause | `scenes/ui/hud/pause_menu.tscn` | Select `PausePanel/Resume` or `PausePanel/Detail`. Open `Confirmation` separately to see its controls. | `scripts/hud/pause_menu.gd` |
-| Results | `scenes/main/race_results.tscn` | Select the root and change **Editor Result** to Solo, Victory, Defeat, DNF, Disconnection, or Rematch waiting. Select `Heading`, a telemetry cell or a leaderboard row. | `scripts/screens/race_results.gd` |
+| Results | `scenes/main/race_results.tscn` | Select the root and change **Editor Result** to Solo, Victory, Defeat, DNF, Disconnection, or Rematch waiting. Select `Actions/ReturnToMainMenu`, `Actions/Solo/RaceAgain` or `Actions/Solo/ChangeRaceSettings` directly. | `scripts/screens/race_results.gd` |
 | Settings | `scenes/main/settings.tscn` | Expand `Content/Preferences`. Only Audio starts visible. Use the eye icons to show one category at a time, then restore Audio. | `scripts/screens/settings_screen.gd` |
 | FUSION AI | `scenes/main/fusion_ai.tscn` | Select `Conversation/Editor`, `Send`, `Retry`, `Notice`, `Coach/Suggestions`, or open `Coach/Avatar` for its animation. | `scripts/screens/assistant_screen.gd`, `scripts/components/coach_input.gd` |
 | Main entry and router | `scenes/main/main.tscn` | Open `MainMenu` from its scene icon or select `MainMenu/Footer/Assistant`. F5 always uses this router. | `scripts/screens/screen_router.gd` |
@@ -49,13 +49,20 @@ In `scenes/main/settings.tscn`, every category is under `Content/Preferences`. T
 4. Press **Ctrl+S**, close its scene tab and open that file again. The label should persist. Use **F5**, click the button to test, then **F8**. Restore the original text and save.
 5. A button may use an existing shared script. Add a script via **Attach Script** to a suitable unscripted node or controller, and use the Signals panel to connect its event.
 
+### Repeat for the corrected components
+
+- Main Menu: select `Menu/Navigation/Garage`. Change Text or Layout → Transform → Position and confirm that the other four buttons keep their offsets. Repeat with StartRacing, Multiplayer, Settings and QuitGame. The direct `pressed` connection goes to `Navigation` and retains the corresponding route ID.
+- Garage: select each card, then edit its Thumbnail → Texture or VehicleName → Text. Select the card root to edit Focus, Theme Overrides or access its `pressed` signal. The controller maps the signal to the authored vehicle ID. Preview by choosing each card in F5.
+- Results: set the root's Editor Result to Solo and expand Actions. Select ReturnToMainMenu, then open Solo to find RaceAgain and ChangeRaceSettings. Inspect each direct pressed connection and make a temporary text or position edit.
+- Race Preview: expand Vehicles and select PlayerCar and OpponentCar one at a time. Adjust rotation in the Inspector and check that the second car keeps its transform. The script on each root can be extended for gameplay. Restore temporary edits after saving and reopening.
+
 ## Vehicles and colors
 
 Open `scenes/race/vehicles/vortex_gt.tscn`, `scenes/race/vehicles/phantom_rx.tscn`, or `scenes/race/vehicles/inferno_rs.tscn`. All inherit `race_car.tscn`.
 
 - The root is a **CharacterBody2D**. Use Transform for position, rotation and scale. Use the root script `scripts/race/preview_car.gd` to inspect demo presentation.
 - **Body** is a Sprite2D. Its Texture is top-down art from `assets/race_cars/`. Adjust Texture, Region, and Scale there. Garage and Main Menu use separate illustrations under `assets/cars/final/`. Their catalog resources are in `resources/vehicles/`.
-- **CollisionShape2D** holds the rectangle shape. **Nose** is a Marker2D. **Shadow**, **Effects/Lighting** and **Effects/Nitro** are independently selectable visual layers.
+- **CollisionShape2D** holds the rectangle shape. **Nose** and **Tail** are Marker2D attachment points. **Shadow**, **Effects/Underglow**, **Effects/FrontLighting**, **Effects/RearLighting**, and **Effects/Nitro** are selectable visual nodes.
 - Select the car root. Drop a paint `.tres` from FileSystem into **Editor Paint** in the Inspector. The top-down shader updates immediately. On the paint resource, edit **Swatch** for the top-down view, or **Hue**, **Saturation**, and **Brightness** for cinematic art. Save the resource to change its shared value. Restore the original selected reference when doing a test only.
 - To add another finish, duplicate a paint resource, set its unique ID and display values, register it in `scripts/data/vehicle_catalog.gd`, and add a Garage swatch instance carrying that reference. Add its translation labels in `assets/localization/ui.csv`.
 
@@ -76,8 +83,8 @@ Open `scenes/race/vehicles/vortex_gt.tscn`, `scenes/race/vehicles/phantom_rx.tsc
 | Port After Dark | `scenes/race/tracks/port_after_dark.tscn` | `scenes/demos/port_after_dark_tileset_demo.tscn` |
 | Midnight Ridge | `scenes/race/tracks/midnight_ridge.tscn` | `scenes/demos/midnight_ridge_tileset_demo.tscn` |
 
-- In a track, select Ground, Road, Markings, Lights, StartAndFinish, and Scenery. Port also has movable CargoShip and Cranes layers. The city backdrop, container arrangements and ridge foliage are procedural drawing groups. Menu and configuration artwork are single illustration textures.
-- Move `PlayerSpawn` and `OpponentSpawn`; select a car under `PreviewVehicles` to move the editor preview separately. `Gates` contains Area2D instances with an editable collision shape and `vehicle_crossed(gate_id, gate_role, vehicle)` in `scripts/race/race_gate.gd`.
+- In a track, select Ground, Road, Markings, Lights, StartLine, FinishLine, and Scenery. Port also has CargoShip, Cranes, and separately selectable shipping containers. City background buildings and ridge foliage are grouped decoration. Menu and configuration artwork are single illustration textures.
+- Expand `GameplayLayout` and open its source scene to work directly on boundaries, drivable surface, respawn markers and Port obstacles. [Gameplay handover](GAMEPLAY_HANDOVER.md) has the exact paths. Move `PlayerSpawn` and `OpponentSpawn`; select a car under `PreviewVehicles` to move the editor preview separately. `Gates` contains Area2D instances with an editable collision shape and `vehicle_crossed(gate_id, gate_role, vehicle)` in `scripts/race/race_gate.gd`.
 - Select `Route` and edit the points using Path2D's toolbar. Save its external Curve2D. Port has a separate `SprintRoute` and the root's **Editor Mode** switches what the editor draws. Review spawn and gate positions after moving a route.
 - Open a TileMap demo. Select Ground, Road or its matching boundary/decor layer in the scene tree. At the bottom use **TileMap** to paint or erase tiles and the **Terrains** tab to try a terrain connection. In the Inspector click its Tile Set resource, then use the **TileSet** bottom panel. Select an atlas tile and switch to **Paint** to inspect or change terrain bits and custom metadata. Save the `.tres` with the resource menu, and save the scene separately for painted cells.
 - TileSet paths are `resources/tilesets/racing_road_tileset.tres`, `neon_district_tileset.tres`, `port_after_dark_tileset.tres`, and `midnight_ridge_tileset.tres` in that folder. Tiles are 64×64. The six custom fields are `surface_type`, `is_drivable`, `traction_multiplier`, `speed_multiplier`, `is_hazard`, and `is_track_boundary`. The live race demo uses Path2D and drawing layers. The editable TileMap demos can be instanced or used as a starting point for a gameplay level.

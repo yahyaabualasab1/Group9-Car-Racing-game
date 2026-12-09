@@ -636,14 +636,38 @@ theme_override_styles/normal = SubResource("selected")
 theme_override_styles/hover = SubResource("hover")
 theme_override_styles/pressed = SubResource("pressed")
 theme_override_styles/focus = SubResource("focus")
-text = "VORTEX GT"
-icon = ExtResource("vortex_gt")
-alignment = 0
-icon_alignment = 1
-vertical_icon_alignment = 0
-expand_icon = true
-theme_override_constants/icon_max_width = 123
+accessibility_name = "VORTEX GT"
+metadata/vehicle_id = "vortex_gt"
 theme_override_colors/font_hover_color = Color(0.956863, 0.964706, 0.980392, 1.000000)
+
+[node name="Thumbnail" type="TextureRect" parent="VehicleSelection/Cards/VortexGT"]
+layout_mode = 1
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -61.5
+offset_top = 8
+offset_right = 61.5
+offset_bottom = 67
+mouse_filter = 2
+texture = ExtResource("vortex_gt")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="VehicleName" type="Label" parent="VehicleSelection/Cards/VortexGT"]
+layout_mode = 1
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 10
+offset_top = -32
+offset_right = -10
+offset_bottom = -9
+mouse_filter = 2
+theme_override_fonts/font = ExtResource("medium")
+theme_override_font_sizes/font_size = 15
+theme_override_colors/font_color = Color(0.956863, 0.964706, 0.980392, 1)
+text = "VORTEX GT"
+vertical_alignment = 1
 
 [node name="PhantomRX" type="Button" parent="VehicleSelection/Cards"]
 layout_mode = 1
@@ -662,14 +686,38 @@ theme_override_styles/normal = SubResource("normal")
 theme_override_styles/hover = SubResource("hover")
 theme_override_styles/pressed = SubResource("pressed")
 theme_override_styles/focus = SubResource("focus")
-text = "PHANTOM RX"
-icon = ExtResource("phantom_rx")
-alignment = 0
-icon_alignment = 1
-vertical_icon_alignment = 0
-expand_icon = true
-theme_override_constants/icon_max_width = 123
+accessibility_name = "PHANTOM RX"
+metadata/vehicle_id = "phantom_rx"
 theme_override_colors/font_hover_color = Color(0.956863, 0.964706, 0.980392, 1.000000)
+
+[node name="Thumbnail" type="TextureRect" parent="VehicleSelection/Cards/PhantomRX"]
+layout_mode = 1
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -61.5
+offset_top = 8
+offset_right = 61.5
+offset_bottom = 67
+mouse_filter = 2
+texture = ExtResource("phantom_rx")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="VehicleName" type="Label" parent="VehicleSelection/Cards/PhantomRX"]
+layout_mode = 1
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 10
+offset_top = -32
+offset_right = -10
+offset_bottom = -9
+mouse_filter = 2
+theme_override_fonts/font = ExtResource("medium")
+theme_override_font_sizes/font_size = 15
+theme_override_colors/font_color = Color(0.956863, 0.964706, 0.980392, 1)
+text = "PHANTOM RX"
+vertical_alignment = 1
 
 [node name="InfernoRS" type="Button" parent="VehicleSelection/Cards"]
 layout_mode = 1
@@ -688,14 +736,38 @@ theme_override_styles/normal = SubResource("normal")
 theme_override_styles/hover = SubResource("hover")
 theme_override_styles/pressed = SubResource("pressed")
 theme_override_styles/focus = SubResource("focus")
-text = "INFERNO RS"
-icon = ExtResource("inferno_rs")
-alignment = 0
-icon_alignment = 1
-vertical_icon_alignment = 0
-expand_icon = true
-theme_override_constants/icon_max_width = 123
+accessibility_name = "INFERNO RS"
+metadata/vehicle_id = "inferno_rs"
 theme_override_colors/font_hover_color = Color(0.956863, 0.964706, 0.980392, 1.000000)
+
+[node name="Thumbnail" type="TextureRect" parent="VehicleSelection/Cards/InfernoRS"]
+layout_mode = 1
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -61.5
+offset_top = 8
+offset_right = 61.5
+offset_bottom = 67
+mouse_filter = 2
+texture = ExtResource("inferno_rs")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="VehicleName" type="Label" parent="VehicleSelection/Cards/InfernoRS"]
+layout_mode = 1
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 10
+offset_top = -32
+offset_right = -10
+offset_bottom = -9
+mouse_filter = 2
+theme_override_fonts/font = ExtResource("medium")
+theme_override_font_sizes/font_size = 15
+theme_override_colors/font_color = Color(0.956863, 0.964706, 0.980392, 1)
+text = "INFERNO RS"
+vertical_alignment = 1
 
 [node name="PaintSelection" type="Control" parent="."]
 layout_mode = 1
@@ -1003,6 +1075,9 @@ script = ExtResource("primary")
 custom_minimum_size = Vector2(170, 46)
 default_minimum_size = Vector2(170, 46)
 
+[connection signal="pressed" from="VehicleSelection/Cards/VortexGT" to="." method="_select_vehicle_card" binds=["vortex_gt"]]
+[connection signal="pressed" from="VehicleSelection/Cards/PhantomRX" to="." method="_select_vehicle_card" binds=["phantom_rx"]]
+[connection signal="pressed" from="VehicleSelection/Cards/InfernoRS" to="." method="_select_vehicle_card" binds=["inferno_rs"]]
 [connection signal="pressed" from="Header/Back" to="." method="_on_back_pressed"]
 [connection signal="pressed" from="PaintSelection/Confirm" to="." method="_confirm_selection"]
 [connection signal="pressed" from="DiscardOverlay/Dialog/Body/Actions/Discard" to="." method="_discard_and_back"]

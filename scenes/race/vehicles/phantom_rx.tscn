@@ -4,8 +4,11 @@
 [ext_resource type="Texture2D" path="res://assets/race_cars/phantom_rx.png" id="art"]
 [ext_resource type="Resource" path="res://resources/paints/purple.tres" id="paint"]
 
+[ext_resource type="Resource" path="res://resources/vehicles/phantom_rx.tres" id="spec"]
+
 [node name="PhantomRx" instance=ExtResource("base")]
 vehicle_id = "phantom_rx"
+showroom_spec = ExtResource("spec")
 editor_paint = ExtResource("paint")
 
 [node name="Body" parent="." index="0"]

@@ -27,6 +27,8 @@ Open `vortex_gt.tscn`, `phantom_rx.tscn` and `inferno_rs.tscn` under `scenes/rac
 
 For Role 2, the shipped race uses scripted telemetry. In a playable controller, enable the vehicle's collision layers and the chosen gates' monitoring, and place vehicles using the track's spawn markers. The gate scene emits `vehicle_crossed(gate_id, gate_role, vehicle)`. Connect these to the gameplay controller and use the HUD, pause and finish contracts below.
 
+[Gameplay Handover](GAMEPLAY_HANDOVER.md) maps the independent race slots, editable boundaries, off-track surface, checkpoints, respawns and harbor obstacles to Iman’s gameplay integration tasks.
+
 ## Navigation and shared state
 
 The entry scene is `scenes/main/main.tscn` and hosts `ScreenRouter`. The router sends `car_selection` to the Garage and `multiplayer_lobby` to Multiplayer Entry. Both destinations emit `back_to_menu`. `UIState` provides the confirmed vehicle and paint from `user://race_fusion.cfg`.

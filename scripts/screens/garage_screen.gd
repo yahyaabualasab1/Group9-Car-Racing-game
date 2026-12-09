@@ -9,7 +9,7 @@ const PAINT_SHADER := preload("res://scripts/components/vehicle_paint.gdshader")
 
 var _vehicle_index := 0
 var _color_id := "cyan"
-var _card_buttons: Array[Button] = []
+var _card_buttons: Dictionary = {}
 var _color_buttons: Dictionary = {}
 var _paint_material: ShaderMaterial
 var _time := 0.0
@@ -35,8 +35,7 @@ func _ready() -> void:
 	$Showcase/Previous.pressed.connect(_cycle_vehicle.bind(-1))
 	$Showcase/Next.pressed.connect(_cycle_vehicle.bind(1))
 	for card: Button in $VehicleSelection/Cards.get_children():
-		card.pressed.connect(_select_vehicle.bind(_card_buttons.size()))
-		_card_buttons.append(card)
+		_card_buttons[card.get_meta("vehicle_id")] = card
 	for swatch: Button in $PaintSelection/Swatches.get_children():
 		var id: String = swatch.paint.id
 		swatch.pressed.connect(_select_paint.bind(id))
@@ -48,6 +47,12 @@ func _ready() -> void:
 
 func _hide_discard() -> void:
 	_scrim.hide()
+
+func _select_vehicle_card(vehicle_id: String) -> void:
+	for index in range(CATALOG.VEHICLES.size()):
+		if CATALOG.VEHICLES[index].id == vehicle_id:
+			_select_vehicle(index)
+			return
 
 func _select_vehicle(index: int) -> void:
 	GameAudio.cue("vehicle")
@@ -109,11 +114,11 @@ func _apply_paint() -> void:
 	_paint_material.set_shader_parameter("target_value", float(paint.value))
 
 func _update_selection_feedback() -> void:
-	for index in range(_card_buttons.size()):
-		var button := _card_buttons[index]
-		button.add_theme_stylebox_override("normal", _card_style(Color(0.045, 0.055, 0.08, 0.94), DESIGN.CYAN if index == _vehicle_index else Color(0.5, 0.6, 0.8, 0.30)))
+	for vehicle_id in _card_buttons:
+		var button: Button = _card_buttons[vehicle_id]
+		button.add_theme_stylebox_override("normal", _card_style(Color(0.045, 0.055, 0.08, 0.94), DESIGN.CYAN if vehicle_id == _pending_vehicle_id else Color(0.5, 0.6, 0.8, 0.30)))
 		button.scale = Vector2.ONE
-		if index == _vehicle_index:
+		if vehicle_id == _pending_vehicle_id:
 			button.scale = Vector2(1.015, 1.015)
 
 func _update_color_selection() -> void:

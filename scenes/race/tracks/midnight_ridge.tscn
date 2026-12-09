@@ -8,6 +8,8 @@
 [ext_resource type="PackedScene" path="res://scenes/race/vehicles/vortex_gt.tscn" id="vortex"]
 [ext_resource type="PackedScene" path="res://scenes/race/vehicles/phantom_rx.tscn" id="phantom"]
 
+[ext_resource type="PackedScene" path="res://scenes/race/tracks/midnight_ridge_integration.tscn" id="integration"]
+
 [node name="MidnightRidge" type="Node2D"]
 script = ExtResource("environment")
 track_id = "midnight_ridge"
@@ -19,13 +21,17 @@ color = Color(0.078431, 0.113725, 0.172549, 1.000000)
 
 [node name="Scenery" type="Node2D" parent="."]
 
+[node name="GameplayLayout" parent="." instance=ExtResource("integration")]
+
 [node name="Road" type="Node2D" parent="."]
 
 [node name="Markings" type="Node2D" parent="Road"]
 
 [node name="Lights" type="Node2D" parent="Road"]
 
-[node name="StartAndFinish" type="Node2D" parent="Road"]
+[node name="StartLine" type="Node2D" parent="Road"]
+
+[node name="FinishLine" type="Node2D" parent="Road"]
 
 [node name="Route" type="Path2D" parent="."]
 curve = ExtResource("route")
@@ -72,11 +78,11 @@ gate_role = 2
 
 [node name="PreviewVehicles" type="Node2D" parent="."]
 
-[node name="Player" parent="PreviewVehicles" instance=ExtResource("vortex")]
+[node name="PlayerCar" parent="PreviewVehicles" instance=ExtResource("vortex")]
 position = Vector2(251.664, 770.081)
 rotation = 1.20817
 
-[node name="Opponent" parent="PreviewVehicles" instance=ExtResource("phantom")]
+[node name="OpponentCar" parent="PreviewVehicles" instance=ExtResource("phantom")]
 position = Vector2(234.637, 725.203)
 rotation = 1.20817
 
@@ -85,4 +91,14 @@ rotation = 1.20817
 
 [connection signal="draw" from="Road/Markings" to="." method="_draw_markings"]
 [connection signal="draw" from="Road/Lights" to="." method="_draw_lights"]
-[connection signal="draw" from="Road/StartAndFinish" to="." method="_draw_grid"]
+[connection signal="draw" from="Road/StartLine" to="." method="_draw_start_line"]
+[connection signal="draw" from="Road/FinishLine" to="." method="_draw_finish_line"]
+
+[editable path="GameplayLayout"]
+[editable path="PreviewVehicles/PlayerCar"]
+[editable path="PreviewVehicles/OpponentCar"]
+[editable path="Gates/Start"]
+[editable path="Gates/Checkpoint1"]
+[editable path="Gates/Checkpoint2"]
+[editable path="Gates/Checkpoint3"]
+[editable path="Gates/Finish"]

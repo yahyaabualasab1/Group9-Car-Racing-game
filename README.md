@@ -232,7 +232,7 @@ git switch -c feature/gameplay
 
 Open the named scenes in Godot 2D with the game stopped. Select authored controls, vehicles, route markers and visual layers in Scene → Local. Open an instanced component's source scene to edit the shared layout or attach behavior.
 
-[Editor guide](docs/EDITOR_COMPONENT_GUIDE.md) · [Acceptance checklist](docs/EDITOR_ACCEPTANCE_CHECKLIST.md) · [Editor QA](docs/QA_EDITOR_COMPONENTS.md) · [Component inventory](docs/EDITOR_COMPONENT_INVENTORY.md)
+[Editor guide](docs/EDITOR_COMPONENT_GUIDE.md) · [Gameplay handover](docs/GAMEPLAY_HANDOVER.md) · [Acceptance checklist](docs/EDITOR_ACCEPTANCE_CHECKLIST.md) · [Editor QA](docs/QA_EDITOR_COMPONENTS.md) · [Component inventory](docs/EDITOR_COMPONENT_INVENTORY.md)
 
 ## Verification and limitations
 

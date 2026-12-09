@@ -32,10 +32,19 @@ z_index = -1
 [node name="Effects" type="Node2D" parent="."]
 z_index = -1
 
-[node name="Lighting" type="Node2D" parent="Effects"]
+[node name="Underglow" type="Node2D" parent="Effects"]
+
+[node name="FrontLighting" type="Node2D" parent="Effects"]
+
+[node name="RearLighting" type="Node2D" parent="Effects"]
 
 [node name="Nitro" type="Node2D" parent="Effects"]
 
+[node name="Tail" type="Marker2D" parent="."]
+position = Vector2(0, 41)
+
 [connection signal="draw" from="Shadow" to="." method="_draw_shadow"]
-[connection signal="draw" from="Effects/Lighting" to="." method="_draw_lighting"]
+[connection signal="draw" from="Effects/Underglow" to="." method="_draw_underglow"]
+[connection signal="draw" from="Effects/FrontLighting" to="." method="_draw_front_lighting"]
+[connection signal="draw" from="Effects/RearLighting" to="." method="_draw_rear_lighting"]
 [connection signal="draw" from="Effects/Nitro" to="." method="_draw_nitro"]

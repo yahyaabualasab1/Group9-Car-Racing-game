@@ -6,13 +6,15 @@ const FONT := preload("res://assets/fonts/Rajdhani-SemiBold.ttf")
 @export_enum("primary", "secondary") var variant := "secondary"
 @export var motion_enabled := true
 @export var default_minimum_size := Vector2(360, 58)
+@export var use_authored_styles := false
 var _motion: Tween
 
 func _ready() -> void:
 	layout_direction = Control.LAYOUT_DIRECTION_LTR
 	focus_mode = Control.FOCUS_ALL
-	custom_minimum_size = default_minimum_size
-	pivot_offset = custom_minimum_size * 0.5
+	if not use_authored_styles:
+		custom_minimum_size = default_minimum_size
+	pivot_offset = size * 0.5 if use_authored_styles else custom_minimum_size * 0.5
 	add_theme_font_override("font", FONT)
 	add_theme_font_size_override("font_size", 20)
 	var primary := variant == "primary"
@@ -21,15 +23,18 @@ func _ready() -> void:
 	add_theme_color_override("font_hover_color", DESIGN.BACKGROUND if primary else Color.WHITE)
 	add_theme_color_override("font_pressed_color", DESIGN.BACKGROUND if primary else DESIGN.TEXT)
 	for state in [&"normal", &"hover", &"pressed"]:
-		add_theme_stylebox_override(state, DESIGN.button_style(StringName(variant), state))
+		if not use_authored_styles or not has_theme_stylebox_override(state):
+			add_theme_stylebox_override(state, DESIGN.button_style(StringName(variant), state))
 	var disabled_style := StyleBoxFlat.new()
 	disabled_style.bg_color = Color("#20222A")
 	disabled_style.border_color = Color("#555866")
 	disabled_style.set_border_width_all(1)
 	disabled_style.set_corner_radius_all(8)
-	add_theme_stylebox_override("disabled", disabled_style)
+	if not use_authored_styles or not has_theme_stylebox_override("disabled"):
+		add_theme_stylebox_override("disabled", disabled_style)
 	add_theme_color_override("font_disabled_color", Color("#757886"))
-	add_theme_stylebox_override("focus", DESIGN.focus_style())
+	if not use_authored_styles or not has_theme_stylebox_override("focus"):
+		add_theme_stylebox_override("focus", DESIGN.focus_style())
 	mouse_entered.connect(func():
 		if not disabled:
 			GameAudio.cue("hover")
@@ -67,4 +72,3 @@ func _start_tween(target: Vector2, duration: float) -> void:
 		_motion.kill()
 	_motion = create_tween()
 	_motion.tween_property(self, "scale", target, duration).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
-
