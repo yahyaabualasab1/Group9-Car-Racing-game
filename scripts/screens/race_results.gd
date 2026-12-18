@@ -76,6 +76,8 @@ func _ready() -> void:
 	if room_mode:
 		_present_leaderboard()
 	_bind_actions()
+	# Role 4: AI commentator summary and race engineer tips for this race.
+	add_child(preload("res://scripts/ai/race_ai_debrief.gd").new(str(result.get("session_id", ""))))
 	if GameSettings.live.motion:
 		stats.modulate.a = 0.0
 		create_tween().tween_property(stats, "modulate:a", 1.0, 0.35).set_delay(0.20)

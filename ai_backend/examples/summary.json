@@ -1,0 +1,13 @@
+{
+  "race_id": "race-001",
+  "lang": "en",
+  "track": "Desert Loop",
+  "results": [
+    {"player_id": "p2", "name": "Sami", "position": 2, "total_time_s": 184.6, "best_lap_s": 60.5},
+    {"player_id": "p1", "name": "Lina", "position": 1, "total_time_s": 183.9, "best_lap_s": 59.2}
+  ],
+  "player_stats": {
+    "p1": {"overtakes": 2, "collisions": 0, "nitro_uses": 4},
+    "p2": {"overtakes": 1, "collisions": 4, "nitro_uses": 5}
+  }
+}

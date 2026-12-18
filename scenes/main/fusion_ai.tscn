@@ -310,7 +310,7 @@ mouse_filter = 2
 theme_override_colors/font_color = Color(0.000000, 0.898039, 1.000000, 1.000000)
 theme_override_fonts/font = ExtResource("bold")
 theme_override_font_sizes/font_size = 21
-text = "●  DEMO READY"
+text = "●  AI READY"
 
 [node name="Clear" type="Button" parent="Conversation"]
 layout_mode = 0

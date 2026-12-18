@@ -21,6 +21,11 @@ UIState="*res://scripts/state/ui_state.gd"
 GameSettings="*res://scripts/state/game_settings.gd"
 GameAudio="*res://scenes/services/game_audio.tscn"
 RaceSave="*uid://bb6mkb1rarqmd"
+AIClient="*res://scripts/ai/ai_client.gd"
+
+[audio]
+
+general/text_to_speech=true
 
 [display]
 

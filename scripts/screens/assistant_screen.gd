@@ -33,15 +33,21 @@ var tick := 0.0
 @onready var welcome: HBoxContainer = $Conversation/Scroll/Messages/Welcome
 @onready var welcome_message: String = welcome.get_node("Card/Content/Message").text
 
+const WELCOME := "Welcome to FUSION AI, your AI race engineer. Ask me about cars, tracks, the 1v1 lobby or your last race."
+
 func _ready() -> void:
 	layout_direction = LAYOUT_DIRECTION_LTR
+	# Role 4: the coach is now backed by the AI service, not demo replies.
+	welcome_message = WELCOME
+	welcome.get_node("Card/Content/Message").text = WELCOME
+	welcome.get_node("Card/Content/Speaker").text = "FUSION AI"
 	context = CONTEXT.build()
 	if provider == null:
-		provider = preload("res://scripts/assistant/mock_coach.gd").new()
+		provider = preload("res://scripts/assistant/backend_coach.gd").new()
 	add_child(provider)
 	provider.response_received.connect(_reply)
 	provider.request_failed.connect(_failed)
-	provider.request_timed_out.connect(func(id: int): _failed(id,"Demo request timed out. Try again."))
+	provider.request_timed_out.connect(func(id: int): _failed(id,"Request timed out. Try again."))
 	provider.request_cancelled.connect(func(id: int):
 		if id == pending:
 			_idle())
@@ -94,7 +100,7 @@ func submit(raw: String) -> bool:
 
 func _request(message: String) -> void:
 	retry.hide()
-	notice.text = "Generating a local demonstration reply…"
+	notice.text = "FUSION AI is thinking…"
 	send.disabled = true
 	tick = 0
 	pending = provider.request(message,context)
@@ -115,7 +121,8 @@ func _failed(id: int, reason: String) -> void:
 func _idle() -> void:
 	pending = 0
 	notice.text = ""
-	status.text = "●  DEMO READY"
+	var source := str(provider.get("last_source")) if provider and "last_source" in provider else ""
+	status.text = "●  AI ONLINE" if source == "llm" else ("●  LOCAL MODE" if not source.is_empty() else "●  AI READY")
 	send.disabled = false
 
 func _retry() -> void:
@@ -129,6 +136,9 @@ func _add(speaker: String, message: String) -> void:
 		bubble = (DRIVER_MESSAGE if speaker == "user" else REPLY).instantiate()
 		messages.add_child(bubble)
 	history.append({"speaker": speaker, "message": message})
+	if speaker == "assistant" and bubble != welcome:
+		var source := str(provider.get("last_source")) if "last_source" in provider else ""
+		bubble.get_node("Card/Content/Speaker").text = "FUSION AI" if source == "llm" else "FUSION AI · OFFLINE"
 	bubble.present(message)
 	await get_tree().process_frame
 	scroll.set_deferred("scroll_vertical", int(scroll.get_v_scroll_bar().max_value))
@@ -138,6 +148,8 @@ func _clear_prompt() -> void:
 
 func _clear() -> void:
 	provider.cancel()
+	if provider.has_method("clear_history"):
+		provider.clear_history()
 	_idle()
 	retry.hide()
 	last_prompt = ""

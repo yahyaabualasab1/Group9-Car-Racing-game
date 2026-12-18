@@ -15,6 +15,7 @@ const CAR_SCENES := {
 const LEVELS := preload("res://scripts/data/difficulty_presets.gd")
 const ROUTE := preload("res://scripts/race/preview_route.gd")
 const GRID := preload("res://scripts/race/grid.gd")
+const AI_BRIDGE := preload("res://scripts/ai/ai_race_bridge.gd")
 
 var obstacle_grid := GRID.new()
 
@@ -164,6 +165,9 @@ func _ready() -> void:
 		if gate is Area2D:
 			gate.collision_mask |= player.collision_layer | opponent.collision_layer
 		gate.vehicle_crossed.connect(_on_vehicle_crossed)
+
+	# Role 4: live AI commentary and the post-race AI debrief.
+	add_child(AI_BRIDGE.new(self))
 
 	provider.begin()
 
