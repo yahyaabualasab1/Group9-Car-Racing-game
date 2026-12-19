@@ -1,0 +1,19 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/ui/components/leaderboard_row.tscn" id="row"]
+
+[node name="Leaderboard" type="VBoxContainer"]
+theme_override_constants/separation = 10
+custom_minimum_size = Vector2(704, 298)
+
+[node name="FirstPlace" parent="." instance=ExtResource("row")]
+layout_mode = 2
+
+[node name="SecondPlace" parent="." instance=ExtResource("row")]
+layout_mode = 2
+
+[node name="Driver" parent="SecondPlace" index="1"]
+text = "2ND  GHOSTLINE • OPPONENT"
+
+[editable path="FirstPlace"]
+[editable path="SecondPlace"]

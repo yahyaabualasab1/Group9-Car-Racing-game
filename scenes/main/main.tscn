@@ -1,9 +1,26 @@
-[gd_scene load_steps=3 format=3]
+[gd_scene format=3 uid="uid://bwepj2bsn61ch"]
 
-[ext_resource type="Script" path="res://scripts/screens/screen_router.gd" id="1_router"]
-[ext_resource type="Theme" path="res://themes/race_fusion_theme.tres" id="2_theme"]
+[ext_resource type="Script" uid="uid://n0pkvbdb8ivy" path="res://scripts/screens/screen_router.gd" id="1_router"]
+[ext_resource type="Theme" uid="uid://dxx7xgyw6g56g" path="res://themes/race_fusion_theme.tres" id="2_theme"]
+[ext_resource type="PackedScene" uid="uid://c1443o1ttystf" path="res://scenes/main/main_menu.tscn" id="3_menu"]
 
-[node name="ScreenRouter" type="Control"]
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_k2fmo"]
+content_margin_left = 18.0
+content_margin_top = 18.0
+content_margin_right = 18.0
+content_margin_bottom = 18.0
+bg_color = Color(0.035, 0.04, 0.07, 0.91)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0, 0.89, 1, 0.35)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
+[node name="ScreenRouter" type="Control" unique_id=852141664]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -12,3 +29,19 @@ grow_horizontal = 2
 grow_vertical = 2
 theme = ExtResource("2_theme")
 script = ExtResource("1_router")
+
+[node name="MainMenu" parent="." unique_id=993985336 instance=ExtResource("3_menu")]
+layout_mode = 1
+
+[node name="Headline" parent="MainMenu/Menu" parent_id_path=PackedInt32Array(993985336, 11360068) index="1" unique_id=1415661192]
+offset_top = 294.0
+offset_bottom = 452.0
+
+[node name="Stats" parent="MainMenu/VehicleShowcase" parent_id_path=PackedInt32Array(993985336, 1511420778) index="5" unique_id=454862915]
+theme_override_styles/panel = SubResource("StyleBoxFlat_k2fmo")
+
+[node name="Footer" parent="MainMenu" index="4" unique_id=1852291259]
+offset_left = 1.0
+offset_right = 1.0
+
+[editable path="MainMenu"]

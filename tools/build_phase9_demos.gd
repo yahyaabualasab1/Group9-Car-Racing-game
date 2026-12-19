@@ -133,4 +133,3 @@ func _label(scene: Node2D, copy: String, at: Vector2, points: int, color: Color)
 func _add(scene: Node2D, item: Node) -> void:
 	scene.add_child(item)
 	item.owner = scene
-

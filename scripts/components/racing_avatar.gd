@@ -1,9 +1,9 @@
+@tool
 extends Control
 
 var accent := Color("#f5f500")
 
 func _ready() -> void:
-	custom_minimum_size = Vector2(56, 56)
 	mouse_filter = MOUSE_FILTER_IGNORE
 	resized.connect(queue_redraw)
 
@@ -21,4 +21,3 @@ func _draw() -> void:
 		visor.append(center + (point - Vector2(.5,.5)) * side)
 	draw_colored_polygon(visor, Color("#1b2134"))
 	draw_line(center + Vector2(-.10,.01) * side, center + Vector2(.22,-.08) * side, Color("#f2ffff"), 1.5, true)
-

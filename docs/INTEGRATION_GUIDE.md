@@ -1,5 +1,34 @@
 # RACE FUSION team handover
 
+## Editing the 2D scenes in Godot
+
+Open the scene in **FileSystem**, expand its tree in **Scene → Local**, and select a node to edit it in the Inspector. Use the [editor walkthrough](EDITOR_COMPONENT_GUIDE.md) and the [acceptance checklist](EDITOR_ACCEPTANCE_CHECKLIST.md) to verify the handover. **Shift+F** frames the selected node. The script icon beside a node opens its GDScript. For a shared scene instance, use its scene icon to open the original, or enable **Editable Children** to change an individual instance.
+
+| Page or component | Scene to open |
+| --- | --- |
+| Main Menu, navigation, artwork and profile | `scenes/main/main_menu.tscn` or the MainMenu instance inside `main.tscn` |
+| Garage, three vehicle cards, paint swatches and performance | `scenes/main/garage.tscn` |
+| Multiplayer entry, room-code field and loadout | `scenes/main/multiplayer_entry.tscn` |
+| 1v1 lobby, two player cards, Ready and Start | `scenes/main/multiplayer_lobby.tscn`. The shared controller and confirmation are in `multiplayer.tscn`. |
+| Race Configuration, track cards, race modes, laps and duration | `scenes/main/race_configuration.tscn` |
+| Race world with all three tracks, effects and both racers | `scenes/main/race_preview.tscn` |
+| Gameplay HUD, minimap, timer, speedometer and nitro | `scenes/ui/hud/gameplay_hud.tscn`. Open the individual HUD scenes to edit markers and announcements. |
+| Pause menu, resume, restart, settings and leave buttons | `scenes/ui/hud/pause_menu.tscn` |
+| Results, telemetry, leaderboard and rematch | `scenes/main/race_results.tscn` and `scenes/ui/components/leaderboard.tscn` |
+| Settings, Audio, Graphics, Display, Controls and Language | `scenes/main/settings.tscn`, under `Content/Preferences` |
+| FUSION AI, avatar animation, suggestions, composer and chat | `scenes/main/fusion_ai.tscn`. The reusable bubbles are `coach_reply.tscn` and `driver_message.tscn` in `scenes/ui/components/`. |
+| TileSets, atlas and data inspector | `scenes/demos/asset_workbench.tscn` and the three TileSet demo scenes in that folder |
+
+Use the eye icons to preview alternative panels. For example, hide `Audio` and show `Controls` to edit its visible layout, then restore the default visibility before saving. Live content such as lap times, chat replies and player names comes from the current session.
+
+The track scenes in `scenes/race/tracks/` separate `Ground`, `Scenery`, `Road`, `Route`, driver spawn markers and `Gates`. Open `Road` for markings, lights and the start/finish art. Use `PreviewVehicles` for editor placement reference. Select `Route` to edit its Path2D points and save the external Curve2D resource. Port After Dark also has `SprintRoute` and an `editor_mode` property to preview it. Road rendering and scripted telemetry use these curves. The selection screen uses separate simplified diagrams from the track catalog.
+
+Open `vortex_gt.tscn`, `phantom_rx.tscn` and `inferno_rs.tscn` under `scenes/race/vehicles/`. Each inherits a CharacterBody2D with a `Body` Sprite2D, collision shape, nose marker, shadow and separate lighting and nitro effects. Set **Editor Paint** on the root to preview a finish. The six shared finishes are in `resources/paints/`, and model art and ratings are in `resources/vehicles/`.
+
+For Role 2, the shipped race uses scripted telemetry. In a playable controller, enable the vehicle's collision layers and the chosen gates' monitoring, and place vehicles using the track's spawn markers. The gate scene emits `vehicle_crossed(gate_id, gate_role, vehicle)`. Connect these to the gameplay controller and use the HUD, pause and finish contracts below.
+
+[Gameplay Handover](GAMEPLAY_HANDOVER.md) maps the independent race slots, editable boundaries, off-track surface, checkpoints, respawns and harbor obstacles to Iman’s gameplay integration tasks.
+
 ## Navigation and shared state
 
 The entry scene is `scenes/main/main.tscn` and hosts `ScreenRouter`. The router sends `car_selection` to the Garage and `multiplayer_lobby` to Multiplayer Entry. Both destinations emit `back_to_menu`. `UIState` provides the confirmed vehicle and paint from `user://race_fusion.cfg`.
@@ -153,5 +182,16 @@ The entry and room grid are two subviews of the same `scenes/main/multiplayer.ts
 
 ## Role 4 practical wiring
 
-The main UI is `scenes/main/fusion_ai.tscn` with `scripts/components/coach_input.gd`, `coach_avatar.gd`, and `phase8_ui.gd`. Set a replacement `provider: Node` before adding the scene to the tree. The view connects the provider's signals in `_ready()`. Defer completion signals until after `request()` returns the ID, use the request's `context.language`, and close or ignore stale work when the user leaves or clears the chat. Preserve local loading, error, timeout, retry and accessibility behavior. Place API keys only in the backend environment. Keep the client contract on the allowlisted racing context.
+The main UI is `scenes/main/fusion_ai.tscn` with `scripts/components/coach_input.gd`, `coach_avatar.gd`, and the authored message scenes. Set a replacement `provider: Node` before adding the scene to the tree. The view connects the provider's signals in `_ready()`. Defer completion signals until after `request()` returns the ID, use the request's `context.language`, and close or ignore stale work when the user leaves or clears the chat. Preserve local loading, error, timeout, retry and accessibility behavior. Place API keys only in the backend environment. Keep the client contract on the allowlisted racing context.
 
+## Fixed solo presentation path
+
+The Main Menu solo button launches `scenes/main/difficulty_selection.tscn`. Its `level_confirmed` signal feeds `RACE.fixed_preview` and the original `race_start_requested(settings, loadout)` interface. The optional `difficulty_id` key is for the solo path. It remains in the session config for the preview, restart, settings review and presentation-only result payload. Multiplayer, mock packet formats and manual host configuration keep their existing paths.
+
+### GDScript changes in the fixed difficulty pass
+
+- `scripts/data/difficulty_presets.gd` holds the approved preset labels and values. `scripts/data/race_configuration.gd` adapts those values to the existing preview configuration.
+- `scripts/screens/difficulty_selection.gd` drives card selection, confirmation and the editor preview. `scripts/screens/screen_router.gd` routes standalone solo play and carries the chosen preset back from Pause and Results.
+- `scripts/components/track_route_preview.gd` reads the authored circuit curve for the fixed cards. `scripts/race/race_preview.gd` previews tracks, HUD and independent cars in the editor.
+- `scripts/hud/gameplay_hud.gd` and `scripts/screens/race_results.gd` display difficulty and time-policy labels alongside existing simulated telemetry.
+- `scripts/qa/final_qa.gd` exercises the fixed solo path. `scripts/qa/gameplay_hud_qa.gd`, `scripts/qa/phase7_qa.gd`, `scripts/qa/phase8_qa.gd`, `scripts/qa/phase9_qa.gd` and `scripts/qa/race_configuration_qa.gd` enter the existing legacy test fixture directly.

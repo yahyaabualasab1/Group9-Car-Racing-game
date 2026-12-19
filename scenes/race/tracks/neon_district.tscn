@@ -1,0 +1,793 @@
+[gd_scene format=3 uid="uid://b0ylyvfrvxfcu"]
+
+[ext_resource type="Shader" uid="uid://cm0qabxkfthap" path="res://scripts/race/preview_sprite.gdshader" id="6_8vrr8"]
+[ext_resource type="Script" uid="uid://da5snk5ua42pg" path="res://scripts/race/preview_environment.gd" id="environment"]
+[ext_resource type="PackedScene" uid="uid://tjc78v3qqe81" path="res://scenes/race/tracks/race_gate.tscn" id="gate"]
+[ext_resource type="PackedScene" path="res://scenes/race/tracks/neon_district_integration.tscn" id="integration"]
+[ext_resource type="PackedScene" path="res://scenes/race/vehicles/phantom_rx.tscn" id="phantom"]
+[ext_resource type="Curve2D" uid="uid://hpysh48kwq6x" path="res://scenes/race/tracks/neon_district_route.tres" id="route"]
+[ext_resource type="PackedScene" uid="uid://cf1mu2v1ayv0b" path="res://scenes/race/vehicles/vortex_gt.tscn" id="vortex"]
+
+[ext_resource type="Script" path="res://scenes/race/art/circuit_art.gd" id="circuit_art"]
+[ext_resource type="Script" path="res://scenes/race/art/landmark.gd" id="landmark"]
+[ext_resource type="Shader" path="res://scenes/race/art/night_surface.gdshader" id="ground_shader"]
+[ext_resource type="Shader" path="res://scenes/race/art/asphalt.gdshader" id="road_shader"]
+
+[sub_resource type="ShaderMaterial" id="ground_material"]
+shader = ExtResource("ground_shader")
+shader_parameter/district = 0
+
+[sub_resource type="ShaderMaterial" id="road_material"]
+shader = ExtResource("road_shader")
+
+[sub_resource type="ConcavePolygonShape2D" id="ConcavePolygonShape2D_8vrr8"]
+resource_local_to_scene = true
+segments = PackedVector2Array(288.9, 751.9, 275.7, 721.3, 275.7, 721.3, 271.30002, 696.3, 271.30002, 696.3, 270.2, 674.7, 270.2, 674.7, 270.9, 654.9, 270.9, 654.9, 272.7, 636, 272.7, 636, 275.30002, 617.9, 275.30002, 617.9, 278.5, 600.3, 278.5, 600.3, 282.2, 583, 282.2, 583, 286.30002, 566, 286.30002, 566, 290.80002, 549.2, 290.80002, 549.2, 295.80002, 532.60004, 295.80002, 532.60004, 301.1, 516.10004, 301.1, 516.10004, 306.80002, 499.80002, 306.80002, 499.80002, 312.9, 483.6, 312.9, 483.6, 319.4, 467.5, 319.4, 467.5, 326.30002, 451.4, 326.30002, 451.4, 333.80002, 435.4, 333.80002, 435.4, 341.80002, 419.5, 341.80002, 419.5, 350.7, 403.5, 350.7, 403.5, 360.5, 387.5, 360.5, 387.5, 371.7, 371.30002, 371.7, 371.30002, 385.1, 354.80002, 385.1, 354.80002, 401.6, 338.6, 401.6, 338.6, 418.80002, 325.30002, 418.80002, 325.30002, 435.80002, 314.4, 435.80002, 314.4, 452.80002, 305.1, 452.80002, 305.1, 469.5, 296.9, 469.5, 296.9, 486.2, 289.7, 486.2, 289.7, 502.80002, 283.2, 502.80002, 283.2, 519.3, 277.30002, 519.3, 277.30002, 535.9, 271.9, 535.9, 271.9, 552.3, 266.9, 552.3, 266.9, 568.8, 262.30002, 568.8, 262.30002, 585.3, 258, 585.3, 258, 601.7, 254, 601.7, 254, 618.2, 250.3, 618.2, 250.3, 634.60004, 246.90001, 634.60004, 246.90001, 651, 243.7, 651, 243.7, 667.5, 240.8, 667.5, 240.8, 684, 238.1, 684, 238.1, 700.5, 235.5, 700.5, 235.5, 717, 233.2, 717, 233.2, 733.5, 231.1, 733.5, 231.1, 750.10004, 229.2, 750.10004, 229.2, 766.7, 227.5, 766.7, 227.5, 783.3, 226, 783.3, 226, 800, 224.7, 800, 224.7, 816.9, 223.7, 816.9, 223.7, 834, 222.90001, 834, 222.90001, 850.7, 222.5, 850.7, 222.5, 867.2, 222.3, 867.2, 222.3, 883.7, 222.2, 883.7, 222.2, 900, 222.2, 900, 222.2, 916.3, 222.40001, 916.3, 222.40001, 932.60004, 222.6, 932.60004, 222.6, 948.8, 222.90001, 948.8, 222.90001, 965, 223.3, 965, 223.3, 981.2, 223.8, 981.2, 223.8, 997.4, 224.3, 997.4, 224.3, 1013.5, 224.90001, 1013.5, 224.90001, 1029.7001, 225.5, 1029.7001, 225.5, 1045.8, 226.2, 1045.8, 226.2, 1061.9, 226.90001, 1061.9, 226.90001, 1078, 227.7, 1078, 227.7, 1094.1, 228.5, 1094.1, 228.5, 1110.2001, 229.3, 1110.2001, 229.3, 1126.3, 230.3, 1126.3, 230.3, 1142.4, 231.2, 1142.4, 231.2, 1158.5, 232.2, 1158.5, 232.2, 1174.6, 233.2, 1174.6, 233.2, 1190.7001, 234.3, 1190.7001, 234.3, 1206.8, 235.5, 1206.8, 235.5, 1222.9, 236.7, 1222.9, 236.7, 1239, 237.90001, 1239, 237.90001, 1255.1, 239.2, 1255.1, 239.2, 1271.3, 240.5, 1271.3, 240.5, 1287.4, 241.90001, 1287.4, 241.90001, 1303.5, 243.40001, 1303.5, 243.40001, 1319.7001, 245, 1319.7001, 245, 1335.9, 246.6, 1335.9, 246.6, 1352.1, 248.40001, 1352.1, 248.40001, 1368.4, 250.2, 1368.4, 250.2, 1384.7001, 252.2, 1384.7001, 252.2, 1401.1, 254.40001, 1401.1, 254.40001, 1417.7001, 256.7, 1417.7001, 256.7, 1434.6, 259.4, 1434.6, 259.4, 1452, 262.7, 1452, 262.7, 1470.4, 266.9, 1470.4, 266.9, 1489.2001, 272.30002, 1489.2001, 272.30002, 1507.8, 279, 1507.8, 279, 1526, 287, 1526, 287, 1543.8, 296.5, 1543.8, 296.5, 1561, 307.30002, 1561, 307.30002, 1577.5, 319.6, 1577.5, 319.6, 1593.3, 333.6, 1593.3, 333.6, 1608.1, 349.6, 1608.1, 349.6, 1621.7001, 367.7, 1621.7001, 367.7, 1633.5, 388.9, 1633.5, 388.9, 1642.5, 414.1, 1642.5, 414.1, 1646.1, 444.80002, 1646.1, 444.80002, 1638.8, 480.9, 1638.8, 480.9, 1618.2001, 511.80002, 1618.2001, 511.80002, 1599.4, 528.10004, 1599.4, 528.10004, 1583.1, 539.5, 1583.1, 539.5, 1567.5, 549.2, 1567.5, 549.2, 1552.2001, 557.9, 1552.2001, 557.9, 1537, 566.2, 1537, 566.2, 1521.9, 573.9, 1521.9, 573.9, 1506.8, 581.4, 1506.8, 581.4, 1491.6, 588.60004, 1491.6, 588.60004, 1476.5, 595.5, 1476.5, 595.5, 1461.3, 602.3, 1461.3, 602.3, 1446, 608.9, 1446, 608.9, 1430.7001, 615.3, 1430.7001, 615.3, 1415.3, 621.5, 1415.3, 621.5, 1399.9, 627.60004, 1399.9, 627.60004, 1384.3, 633.5, 1384.3, 633.5, 1368.6, 639.2, 1368.6, 639.2, 1352.7001, 644.7, 1352.7001, 644.7, 1336.6, 650, 1336.6, 650, 1320.2001, 655.10004, 1320.2001, 655.10004, 1303.3, 659.9, 1303.3, 659.9, 1285.3, 664.3, 1285.3, 664.3, 1265.2001, 667.9, 1265.2001, 667.9, 1245.7001, 670, 1245.7001, 670, 1227.2001, 670.9, 1227.2001, 670.9, 1209.3, 671.10004, 1209.3, 671.10004, 1191.9, 670.8, 1191.9, 670.8, 1174.8, 670.10004, 1174.8, 670.10004, 1158.1, 669.10004, 1158.1, 669.10004, 1141.6, 668, 1141.6, 668, 1125.3, 666.7, 1125.3, 666.7, 1109.2001, 665.4, 1109.2001, 665.4, 1093.2001, 664, 1093.2001, 664, 1077.5, 662.7, 1077.5, 662.7, 1061.9, 661.4, 1061.9, 661.4, 1046.4, 660.3, 1046.4, 660.3, 1031.2001, 659.4, 1031.2001, 659.4, 1016.3, 658.7, 1016.3, 658.7, 1001.7, 658.3, 1001.7, 658.3, 987.5, 658.3, 987.5, 658.3, 974.10004, 658.8, 974.10004, 658.8, 961.60004, 659.9, 961.60004, 659.9, 951, 661.60004, 951, 661.60004, 943.2, 663.8, 943.2, 663.8, 936.3, 667, 936.3, 667, 928, 672.2, 928, 672.2, 918.60004, 679.3, 918.60004, 679.3, 908.9, 687.7, 908.9, 687.7, 898.8, 697.10004, 898.8, 697.10004, 888.7, 707.4, 888.7, 707.4, 878.3, 718.2, 878.3, 718.2, 867.8, 729.5, 867.8, 729.5, 857, 741.2, 857, 741.2, 846, 753.2, 846, 753.2, 834.5, 765.4, 834.5, 765.4, 822.4, 777.7, 822.4, 777.7, 809.60004, 790.10004, 809.60004, 790.10004, 795.8, 802.5, 795.8, 802.5, 780.5, 814.8, 780.5, 814.8, 763.2, 826.7, 763.2, 826.7, 743.10004, 837.60004, 743.10004, 837.60004, 719.4, 846.4, 719.4, 846.4, 696.10004, 850.9, 696.10004, 850.9, 676.4, 852.8, 676.4, 852.8, 658.10004, 853.60004, 658.10004, 853.60004, 640.3, 853.7, 640.3, 853.7, 622.9, 853.4, 622.9, 853.4, 605.7, 852.60004, 605.7, 852.60004, 588.7, 851.5, 588.7, 851.5, 571.8, 850.10004, 571.8, 850.10004, 555, 848.4, 555, 848.4, 538.2, 846.5, 538.2, 846.5, 521.5, 844.3, 521.5, 844.3, 504.80002, 841.8, 504.80002, 841.8, 488.1, 839, 488.1, 839, 471.4, 835.9, 471.4, 835.9, 454.6, 832.5, 454.6, 832.5, 437.80002, 828.7, 437.80002, 828.7, 421, 824.5, 421, 824.5, 404, 819.8, 404, 819.8, 386.80002, 814.4, 386.80002, 814.4, 369.30002, 808.10004, 369.30002, 808.10004, 351.2, 800.60004, 351.2, 800.60004, 332.30002, 790.8, 332.30002, 790.8, 311.6, 776.7, 311.6, 776.7, 288.9, 751.9)
+
+[sub_resource type="ConcavePolygonShape2D" id="ConcavePolygonShape2D_mgtnr"]
+resource_local_to_scene = true
+segments = PackedVector2Array(384.7, 690.10004, 385.7, 691.3, 385.7, 691.3, 384.7, 684.9, 384.7, 684.9, 384.2, 674.60004, 384.2, 674.60004, 384.7, 662.60004, 384.7, 662.60004, 385.9, 649.60004, 385.9, 649.60004, 387.80002, 636.10004, 387.80002, 636.10004, 390.30002, 622.3, 390.30002, 622.3, 393.30002, 608.4, 393.30002, 608.4, 396.7, 594.4, 396.7, 594.4, 400.5, 580.3, 400.5, 580.3, 404.7, 566.3, 404.7, 566.3, 409.2, 552.4, 409.2, 552.4, 414, 538.60004, 414, 538.60004, 419.1, 524.9, 419.1, 524.9, 424.5, 511.4, 424.5, 511.4, 430.30002, 498.1, 430.30002, 498.1, 436.30002, 485.2, 436.30002, 485.2, 442.7, 472.7, 442.7, 472.7, 449.30002, 460.7, 449.30002, 460.7, 456.1, 449.5, 456.1, 449.5, 463.1, 439.4, 463.1, 439.4, 469.80002, 431.1, 469.80002, 431.1, 476.1, 424.9, 476.1, 424.9, 484.1, 418.80002, 484.1, 418.80002, 494, 412.4, 494, 412.4, 505, 406.4, 505, 406.4, 517, 400.6, 517, 400.6, 529.60004, 395.1, 529.60004, 395.1, 542.7, 390, 542.7, 390, 556.2, 385.1, 556.2, 385.1, 570.10004, 380.6, 570.10004, 380.6, 584.2, 376.30002, 584.2, 376.30002, 598.4, 372.30002, 598.4, 372.30002, 612.9, 368.6, 612.9, 368.6, 627.5, 365.1, 627.5, 365.1, 642.2, 361.80002, 642.2, 361.80002, 657, 358.7, 657, 358.7, 671.9, 355.80002, 671.9, 355.80002, 686.9, 353.1, 686.9, 353.1, 701.9, 350.6, 701.9, 350.6, 717, 348.30002, 717, 348.30002, 732.10004, 346.2, 732.10004, 346.2, 747.3, 344.30002, 747.3, 344.30002, 762.4, 342.5, 762.4, 342.5, 777.60004, 341, 777.60004, 341, 792.8, 339.6, 792.8, 339.6, 807.9, 338.4, 807.9, 338.4, 822.8, 337.5, 822.8, 337.5, 837.7, 336.9, 837.7, 336.9, 852.9, 336.5, 852.9, 336.5, 868.3, 336.30002, 868.3, 336.30002, 883.8, 336.2, 883.8, 336.2, 899.4, 336.2, 899.4, 336.2, 915, 336.4, 915, 336.4, 930.60004, 336.6, 930.60004, 336.6, 946.3, 336.9, 946.3, 336.9, 962.10004, 337.30002, 962.10004, 337.30002, 977.8, 337.7, 977.8, 337.7, 993.60004, 338.2, 993.60004, 338.2, 1009.3, 338.80002, 1009.3, 338.80002, 1025.1, 339.4, 1025.1, 339.4, 1040.9, 340.1, 1040.9, 340.1, 1056.6, 340.80002, 1056.6, 340.80002, 1072.4, 341.5, 1072.4, 341.5, 1088.2001, 342.30002, 1088.2001, 342.30002, 1104, 343.2, 1104, 343.2, 1119.8, 344.1, 1119.8, 344.1, 1135.6, 345, 1135.6, 345, 1151.3, 346, 1151.3, 346, 1167.1, 347, 1167.1, 347, 1182.9, 348.1, 1182.9, 348.1, 1198.6, 349.2, 1198.6, 349.2, 1214.4, 350.30002, 1214.4, 350.30002, 1230.1, 351.5, 1230.1, 351.5, 1245.8, 352.80002, 1245.8, 352.80002, 1261.5, 354.1, 1261.5, 354.1, 1277.2001, 355.5, 1277.2001, 355.5, 1292.9, 356.9, 1292.9, 356.9, 1308.5, 358.4, 1308.5, 358.4, 1324.1, 360, 1324.1, 360, 1339.6, 361.7, 1339.6, 361.7, 1355.1, 363.4, 1355.1, 363.4, 1370.4, 365.30002, 1370.4, 365.30002, 1385.7001, 367.30002, 1385.7001, 367.30002, 1400.7001, 369.5, 1400.7001, 369.5, 1415.4, 371.80002, 1415.4, 371.80002, 1429.4, 374.4, 1429.4, 374.4, 1442, 377.30002, 1442, 377.30002, 1453.9, 380.7, 1453.9, 380.7, 1465.4, 384.9, 1465.4, 384.9, 1476.4, 389.7, 1476.4, 389.7, 1486.8, 395.2, 1486.8, 395.2, 1496.6, 401.4, 1496.6, 401.4, 1505.7001, 408.1, 1505.7001, 408.1, 1513.8, 415.30002, 1513.8, 415.30002, 1520.7001, 422.7, 1520.7001, 422.7, 1526.3, 430.1, 1526.3, 430.1, 1530, 436.80002, 1530, 436.80002, 1531.9, 441.6, 1531.9, 441.6, 1532.2001, 442.4, 1532.2001, 442.4, 1533.4, 437.5, 1533.4, 437.5, 1536.1, 432.80002, 1536.1, 432.80002, 1530.6, 437.2, 1530.6, 437.2, 1520.7001, 444.1, 1520.7001, 444.1, 1509.2001, 451.2, 1509.2001, 451.2, 1496.8, 458.30002, 1496.8, 458.30002, 1483.9, 465.30002, 1483.9, 465.30002, 1470.6, 472.1, 1470.6, 472.1, 1457.1, 478.80002, 1457.1, 478.80002, 1443.4, 485.30002, 1443.4, 485.30002, 1429.6, 491.6, 1429.6, 491.6, 1415.6, 497.9, 1415.6, 497.9, 1401.5, 503.9, 1401.5, 503.9, 1387.3, 509.80002, 1387.3, 509.80002, 1373.1, 515.60004, 1373.1, 515.60004, 1358.9, 521.2, 1358.9, 521.2, 1344.6, 526.60004, 1344.6, 526.60004, 1330.3, 531.8, 1330.3, 531.8, 1316, 536.8, 1316, 536.8, 1301.8, 541.5, 1301.8, 541.5, 1287.7001, 545.8, 1287.7001, 545.8, 1273.9, 549.8, 1273.9, 549.8, 1260.9, 553, 1260.9, 553, 1249.5, 555, 1249.5, 555, 1237.3, 556.3, 1237.3, 556.3, 1223.9, 556.9, 1223.9, 556.9, 1209.9, 557.10004, 1209.9, 557.10004, 1195.4, 556.8, 1195.4, 556.8, 1180.5, 556.2, 1180.5, 556.2, 1165.4, 555.3, 1165.4, 555.3, 1150, 554.3, 1150, 554.3, 1134.5, 553.10004, 1134.5, 553.10004, 1118.8, 551.8, 1118.8, 551.8, 1102.9, 550.4, 1102.9, 550.4, 1086.8, 549.10004, 1086.8, 549.10004, 1070.6, 547.8, 1070.6, 547.8, 1054.2001, 546.60004, 1054.2001, 546.60004, 1037.5, 545.5, 1037.5, 545.5, 1020.60004, 544.7, 1020.60004, 544.7, 1003.3, 544.3, 1003.3, 544.3, 985.5, 544.3, 985.5, 544.3, 967, 545, 967, 545, 947.7, 546.8, 947.7, 546.8, 926.8, 550.2, 926.8, 550.2, 903.9, 556.8, 903.9, 556.8, 881.8, 566.9, 881.8, 566.9, 863.10004, 578.5, 863.10004, 578.5, 846.9, 590.7, 846.9, 590.7, 832.4, 603.10004, 832.4, 603.10004, 819.2, 615.5, 819.2, 615.5, 806.9, 627.9, 806.9, 627.9, 795.2, 640.2, 795.2, 640.2, 784, 652.2, 784, 652.2, 773.10004, 664, 773.10004, 664, 762.5, 675.5, 762.5, 675.5, 752.10004, 686.60004, 752.10004, 686.60004, 741.9, 697.10004, 741.9, 697.10004, 731.7, 706.9, 731.7, 706.9, 721.8, 715.8, 721.8, 715.8, 712.2, 723.5, 712.2, 723.5, 703.2, 729.8, 703.2, 729.8, 695.2, 734.10004, 695.2, 734.10004, 689, 736.5, 689, 736.5, 681.10004, 737.9, 681.10004, 737.9, 668.9, 739, 668.9, 739, 655.4, 739.60004, 655.4, 739.60004, 641.2, 739.7, 641.2, 739.7, 626.7, 739.4, 626.7, 739.4, 612, 738.8, 612, 738.8, 597.10004, 737.8, 597.10004, 737.8, 582.2, 736.60004, 582.2, 736.60004, 567.2, 735.10004, 567.2, 735.10004, 552.3, 733.3, 552.3, 733.3, 537.4, 731.4, 537.4, 731.4, 522.5, 729.2, 522.5, 729.2, 507.7, 726.7, 507.7, 726.7, 493, 724, 493, 724, 478.4, 721, 478.4, 721, 464.1, 717.8, 464.1, 717.8, 450, 714.3, 450, 714.3, 436.2, 710.5, 436.2, 710.5, 422.9, 706.3, 422.9, 706.3, 410.4, 701.8, 410.4, 701.8, 399, 697, 399, 697, 389.5, 692.2, 389.5, 692.2, 383.80002, 688.5, 383.80002, 688.5, 384.7, 690.10004)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_lc2fc"]
+resource_local_to_scene = true
+size = Vector2(16, 108)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_j6tb0"]
+resource_local_to_scene = true
+size = Vector2(16, 108)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_nj7rb"]
+resource_local_to_scene = true
+size = Vector2(16, 108)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_42abw"]
+resource_local_to_scene = true
+size = Vector2(16, 108)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_0lr0r"]
+shader = ExtResource("6_8vrr8")
+shader_parameter/paint = Color(0, 0.898039, 1, 1)
+shader_parameter/source_hue = 0.5
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_xml2e"]
+resource_local_to_scene = true
+size = Vector2(48, 82)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_n3swe"]
+shader = ExtResource("6_8vrr8")
+shader_parameter/paint = Color(0.443137, 0.227451, 0.913725, 1)
+shader_parameter/source_hue = 0.78
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_vehgi"]
+resource_local_to_scene = true
+size = Vector2(48, 82)
+
+[node name="NeonDistrict" type="Node2D" unique_id=2027297802]
+script = ExtResource("environment")
+
+[node name="Ground" type="Polygon2D" parent="." unique_id=1108444171]
+material = SubResource("ground_material")
+color = Color(0.086275, 0.113725, 0.192157, 1)
+polygon = PackedVector2Array(0, 0, 1920, 0, 1920, 1080, 0, 1080)
+
+[node name="Scenery" type="Node2D" parent="." unique_id=436981657]
+script = ExtResource("circuit_art")
+rail = Color(0.05, 0.86, 1, 1)
+reflector = Color(0.93, 1, 0.21, 1)
+asphalt = Color(0.145, 0.196, 0.267, 1)
+
+[node name="Tower1" type="Node2D" parent="Scenery"]
+position = Vector2(106, 76)
+script = ExtResource("landmark")
+kind = 0
+extent = Vector2(120, 84)
+tint = Color(0.21, 0.58, 0.92, 1)
+
+[node name="Tower2" type="Node2D" parent="Scenery"]
+position = Vector2(290, 76)
+script = ExtResource("landmark")
+kind = 0
+extent = Vector2(131, 93)
+tint = Color(0.1, 0.79, 0.91, 1)
+
+[node name="Tower3" type="Node2D" parent="Scenery"]
+position = Vector2(474, 76)
+script = ExtResource("landmark")
+kind = 0
+extent = Vector2(142, 102)
+tint = Color(0.53, 0.4, 0.99, 1)
+
+[node name="Tower4" type="Node2D" parent="Scenery"]
+position = Vector2(658, 76)
+script = ExtResource("landmark")
+kind = 0
+extent = Vector2(153, 86)
+tint = Color(0.21, 0.58, 0.92, 1)
+
+[node name="Tower5" type="Node2D" parent="Scenery"]
+position = Vector2(842, 76)
+script = ExtResource("landmark")
+kind = 0
+extent = Vector2(128, 95)
+tint = Color(0.1, 0.79, 0.91, 1)
+
+[node name="Tower6" type="Node2D" parent="Scenery"]
+position = Vector2(1026, 76)
+script = ExtResource("landmark")
+kind = 0
+extent = Vector2(139, 104)
+tint = Color(0.53, 0.4, 0.99, 1)
+
+[node name="Tower7" type="Node2D" parent="Scenery"]
+position = Vector2(1210, 76)
+script = ExtResource("landmark")
+kind = 0
+extent = Vector2(150, 88)
+tint = Color(0.21, 0.58, 0.92, 1)
+
+[node name="Tower8" type="Node2D" parent="Scenery"]
+position = Vector2(1394, 76)
+script = ExtResource("landmark")
+kind = 0
+extent = Vector2(125, 97)
+tint = Color(0.1, 0.79, 0.91, 1)
+
+[node name="Tower9" type="Node2D" parent="Scenery"]
+position = Vector2(1578, 76)
+script = ExtResource("landmark")
+kind = 0
+extent = Vector2(136, 106)
+tint = Color(0.53, 0.4, 0.99, 1)
+
+[node name="Tower10" type="Node2D" parent="Scenery"]
+position = Vector2(1762, 76)
+script = ExtResource("landmark")
+kind = 0
+extent = Vector2(147, 90)
+tint = Color(0.21, 0.58, 0.92, 1)
+
+[node name="Tower11" type="Node2D" parent="Scenery"]
+position = Vector2(1946, 76)
+script = ExtResource("landmark")
+kind = 0
+extent = Vector2(122, 99)
+tint = Color(0.1, 0.79, 0.91, 1)
+
+[node name="Tower12" type="Node2D" parent="Scenery"]
+position = Vector2(106, 220)
+script = ExtResource("landmark")
+kind = 0
+extent = Vector2(155, 97)
+tint = Color(0.1, 0.79, 0.91, 1)
+
+[node name="Tower13" type="Node2D" parent="Scenery"]
+position = Vector2(290, 220)
+script = ExtResource("landmark")
+kind = 0
+extent = Vector2(130, 106)
+tint = Color(0.53, 0.4, 0.99, 1)
+
+[node name="Tower14" type="Node2D" parent="Scenery"]
+position = Vector2(474, 220)
+script = ExtResource("landmark")
+kind = 0
+extent = Vector2(141, 90)
+tint = Color(0.21, 0.58, 0.92, 1)
+
+[node name="Tower15" type="Node2D" parent="Scenery"]
+position = Vector2(658, 220)
+script = ExtResource("landmark")
+kind = 0
+extent = Vector2(152, 99)
+tint = Color(0.1, 0.79, 0.91, 1)
+
+[node name="Tower16" type="Node2D" parent="Scenery"]
+position = Vector2(842, 220)
+script = ExtResource("landmark")
+kind = 0
+extent = Vector2(127, 108)
+tint = Color(0.53, 0.4, 0.99, 1)
+
+[node name="Tower17" type="Node2D" parent="Scenery"]
+position = Vector2(1026, 220)
+script = ExtResource("landmark")
+kind = 0
+extent = Vector2(138, 92)
+tint = Color(0.21, 0.58, 0.92, 1)
+
+[node name="Tower18" type="Node2D" parent="Scenery"]
+position = Vector2(1210, 220)
+script = ExtResource("landmark")
+kind = 0
+extent = Vector2(149, 101)
+tint = Color(0.1, 0.79, 0.91, 1)
+
+[node name="Tower19" type="Node2D" parent="Scenery"]
+position = Vector2(1394, 220)
+script = ExtResource("landmark")
+kind = 0
+extent = Vector2(124, 85)
+tint = Color(0.53, 0.4, 0.99, 1)
+
+[node name="Tower20" type="Node2D" parent="Scenery"]
+position = Vector2(1578, 220)
+script = ExtResource("landmark")
+kind = 0
+extent = Vector2(135, 94)
+tint = Color(0.21, 0.58, 0.92, 1)
+
+[node name="Tower21" type="Node2D" parent="Scenery"]
+position = Vector2(1762, 220)
+script = ExtResource("landmark")
+kind = 0
+extent = Vector2(146, 103)
+tint = Color(0.93, 1, 0.21, 1)
+
+[node name="Tower22" type="Node2D" parent="Scenery"]
+position = Vector2(1946, 220)
+script = ExtResource("landmark")
+kind = 0
+extent = Vector2(121, 87)
+tint = Color(0.53, 0.4, 0.99, 1)
+
+[node name="Tower23" type="Node2D" parent="Scenery"]
+position = Vector2(106, 364)
+script = ExtResource("landmark")
+kind = 0
+extent = Vector2(154, 85)
+tint = Color(0.53, 0.4, 0.99, 1)
+
+[node name="Tower24" type="Node2D" parent="Scenery"]
+position = Vector2(290, 364)
+script = ExtResource("landmark")
+kind = 0
+extent = Vector2(129, 94)
+tint = Color(0.21, 0.58, 0.92, 1)
+
+[node name="Tower25" type="Node2D" parent="Scenery"]
+position = Vector2(474, 364)
+script = ExtResource("landmark")
+kind = 0
+extent = Vector2(140, 103)
+tint = Color(0.1, 0.79, 0.91, 1)
+
+[node name="Tower26" type="Node2D" parent="Scenery"]
+position = Vector2(658, 364)
+script = ExtResource("landmark")
+kind = 0
+extent = Vector2(151, 87)
+tint = Color(0.53, 0.4, 0.99, 1)
+
+[node name="Tower27" type="Node2D" parent="Scenery"]
+position = Vector2(842, 364)
+script = ExtResource("landmark")
+kind = 0
+extent = Vector2(126, 96)
+tint = Color(0.21, 0.58, 0.92, 1)
+
+[node name="Tower28" type="Node2D" parent="Scenery"]
+position = Vector2(1026, 364)
+script = ExtResource("landmark")
+kind = 0
+extent = Vector2(137, 105)
+tint = Color(0.1, 0.79, 0.91, 1)
+
+[node name="Tower29" type="Node2D" parent="Scenery"]
+position = Vector2(1210, 364)
+script = ExtResource("landmark")
+kind = 0
+extent = Vector2(148, 89)
+tint = Color(0.53, 0.4, 0.99, 1)
+
+[node name="Tower30" type="Node2D" parent="Scenery"]
+position = Vector2(1394, 364)
+script = ExtResource("landmark")
+kind = 0
+extent = Vector2(123, 98)
+tint = Color(0.21, 0.58, 0.92, 1)
+
+[node name="Tower31" type="Node2D" parent="Scenery"]
+position = Vector2(1578, 364)
+script = ExtResource("landmark")
+kind = 0
+extent = Vector2(134, 107)
+tint = Color(0.1, 0.79, 0.91, 1)
+
+[node name="Tower32" type="Node2D" parent="Scenery"]
+position = Vector2(1762, 364)
+script = ExtResource("landmark")
+kind = 0
+extent = Vector2(145, 91)
+tint = Color(0.53, 0.4, 0.99, 1)
+
+[node name="Tower33" type="Node2D" parent="Scenery"]
+position = Vector2(1946, 364)
+script = ExtResource("landmark")
+kind = 0
+extent = Vector2(120, 100)
+tint = Color(0.21, 0.58, 0.92, 1)
+
+[node name="Tower34" type="Node2D" parent="Scenery"]
+position = Vector2(106, 508)
+script = ExtResource("landmark")
+kind = 0
+extent = Vector2(153, 98)
+tint = Color(0.21, 0.58, 0.92, 1)
+
+[node name="Tower35" type="Node2D" parent="Scenery"]
+position = Vector2(290, 508)
+script = ExtResource("landmark")
+kind = 0
+extent = Vector2(128, 107)
+tint = Color(0.1, 0.79, 0.91, 1)
+
+[node name="Tower36" type="Node2D" parent="Scenery"]
+position = Vector2(474, 508)
+script = ExtResource("landmark")
+kind = 0
+extent = Vector2(139, 91)
+tint = Color(0.53, 0.4, 0.99, 1)
+
+[node name="Heliport37" type="Node2D" parent="Scenery"]
+position = Vector2(658, 508)
+script = ExtResource("landmark")
+kind = 1
+extent = Vector2(150, 100)
+tint = Color(0.93, 1, 0.21, 1)
+
+[node name="Tower38" type="Node2D" parent="Scenery"]
+position = Vector2(1394, 508)
+script = ExtResource("landmark")
+kind = 0
+extent = Vector2(122, 86)
+tint = Color(0.1, 0.79, 0.91, 1)
+
+[node name="Tower39" type="Node2D" parent="Scenery"]
+position = Vector2(1578, 508)
+script = ExtResource("landmark")
+kind = 0
+extent = Vector2(133, 95)
+tint = Color(0.53, 0.4, 0.99, 1)
+
+[node name="Tower40" type="Node2D" parent="Scenery"]
+position = Vector2(1762, 508)
+script = ExtResource("landmark")
+kind = 0
+extent = Vector2(144, 104)
+tint = Color(0.21, 0.58, 0.92, 1)
+
+[node name="Tower41" type="Node2D" parent="Scenery"]
+position = Vector2(1946, 508)
+script = ExtResource("landmark")
+kind = 0
+extent = Vector2(155, 88)
+tint = Color(0.1, 0.79, 0.91, 1)
+
+[node name="Tower42" type="Node2D" parent="Scenery"]
+position = Vector2(106, 652)
+script = ExtResource("landmark")
+kind = 0
+extent = Vector2(152, 86)
+tint = Color(0.1, 0.79, 0.91, 1)
+
+[node name="Tower43" type="Node2D" parent="Scenery"]
+position = Vector2(290, 652)
+script = ExtResource("landmark")
+kind = 0
+extent = Vector2(127, 95)
+tint = Color(0.53, 0.4, 0.99, 1)
+
+[node name="Tower44" type="Node2D" parent="Scenery"]
+position = Vector2(474, 652)
+script = ExtResource("landmark")
+kind = 0
+extent = Vector2(138, 104)
+tint = Color(0.21, 0.58, 0.92, 1)
+
+[node name="Tower45" type="Node2D" parent="Scenery"]
+position = Vector2(658, 652)
+script = ExtResource("landmark")
+kind = 0
+extent = Vector2(149, 88)
+tint = Color(0.1, 0.79, 0.91, 1)
+
+[node name="Tower46" type="Node2D" parent="Scenery"]
+position = Vector2(842, 652)
+script = ExtResource("landmark")
+kind = 0
+extent = Vector2(124, 97)
+tint = Color(0.53, 0.4, 0.99, 1)
+
+[node name="Tower47" type="Node2D" parent="Scenery"]
+position = Vector2(1026, 652)
+script = ExtResource("landmark")
+kind = 0
+extent = Vector2(135, 106)
+tint = Color(0.21, 0.58, 0.92, 1)
+
+[node name="Tower48" type="Node2D" parent="Scenery"]
+position = Vector2(1210, 652)
+script = ExtResource("landmark")
+kind = 0
+extent = Vector2(146, 90)
+tint = Color(0.1, 0.79, 0.91, 1)
+
+[node name="Tower49" type="Node2D" parent="Scenery"]
+position = Vector2(1394, 652)
+script = ExtResource("landmark")
+kind = 0
+extent = Vector2(121, 99)
+tint = Color(0.53, 0.4, 0.99, 1)
+
+[node name="Tower50" type="Node2D" parent="Scenery"]
+position = Vector2(1578, 652)
+script = ExtResource("landmark")
+kind = 0
+extent = Vector2(132, 108)
+tint = Color(0.21, 0.58, 0.92, 1)
+
+[node name="Tower51" type="Node2D" parent="Scenery"]
+position = Vector2(1762, 652)
+script = ExtResource("landmark")
+kind = 0
+extent = Vector2(143, 92)
+tint = Color(0.1, 0.79, 0.91, 1)
+
+[node name="Tower52" type="Node2D" parent="Scenery"]
+position = Vector2(1946, 652)
+script = ExtResource("landmark")
+kind = 0
+extent = Vector2(154, 101)
+tint = Color(0.53, 0.4, 0.99, 1)
+
+[node name="Tower53" type="Node2D" parent="Scenery"]
+position = Vector2(106, 796)
+script = ExtResource("landmark")
+kind = 0
+extent = Vector2(151, 99)
+tint = Color(0.53, 0.4, 0.99, 1)
+
+[node name="Tower54" type="Node2D" parent="Scenery"]
+position = Vector2(290, 796)
+script = ExtResource("landmark")
+kind = 0
+extent = Vector2(126, 108)
+tint = Color(0.21, 0.58, 0.92, 1)
+
+[node name="Tower55" type="Node2D" parent="Scenery"]
+position = Vector2(474, 796)
+script = ExtResource("landmark")
+kind = 0
+extent = Vector2(137, 92)
+tint = Color(0.1, 0.79, 0.91, 1)
+
+[node name="Tower56" type="Node2D" parent="Scenery"]
+position = Vector2(658, 796)
+script = ExtResource("landmark")
+kind = 0
+extent = Vector2(148, 101)
+tint = Color(0.53, 0.4, 0.99, 1)
+
+[node name="Tower57" type="Node2D" parent="Scenery"]
+position = Vector2(842, 796)
+script = ExtResource("landmark")
+kind = 0
+extent = Vector2(123, 85)
+tint = Color(0.21, 0.58, 0.92, 1)
+
+[node name="Tower58" type="Node2D" parent="Scenery"]
+position = Vector2(1026, 796)
+script = ExtResource("landmark")
+kind = 0
+extent = Vector2(134, 94)
+tint = Color(0.1, 0.79, 0.91, 1)
+
+[node name="Tower59" type="Node2D" parent="Scenery"]
+position = Vector2(1210, 796)
+script = ExtResource("landmark")
+kind = 0
+extent = Vector2(145, 103)
+tint = Color(0.53, 0.4, 0.99, 1)
+
+[node name="Heliport60" type="Node2D" parent="Scenery"]
+position = Vector2(1394, 796)
+script = ExtResource("landmark")
+kind = 1
+extent = Vector2(120, 87)
+tint = Color(0.93, 1, 0.21, 1)
+
+[node name="Tower61" type="Node2D" parent="Scenery"]
+position = Vector2(1578, 796)
+script = ExtResource("landmark")
+kind = 0
+extent = Vector2(131, 96)
+tint = Color(0.1, 0.79, 0.91, 1)
+
+[node name="Tower62" type="Node2D" parent="Scenery"]
+position = Vector2(1762, 796)
+script = ExtResource("landmark")
+kind = 0
+extent = Vector2(142, 105)
+tint = Color(0.53, 0.4, 0.99, 1)
+
+[node name="Tower63" type="Node2D" parent="Scenery"]
+position = Vector2(1946, 796)
+script = ExtResource("landmark")
+kind = 0
+extent = Vector2(153, 89)
+tint = Color(0.21, 0.58, 0.92, 1)
+
+[node name="Tower64" type="Node2D" parent="Scenery"]
+position = Vector2(106, 940)
+script = ExtResource("landmark")
+kind = 0
+extent = Vector2(150, 87)
+tint = Color(0.21, 0.58, 0.92, 1)
+
+[node name="Tower65" type="Node2D" parent="Scenery"]
+position = Vector2(290, 940)
+script = ExtResource("landmark")
+kind = 0
+extent = Vector2(125, 96)
+tint = Color(0.1, 0.79, 0.91, 1)
+
+[node name="Tower66" type="Node2D" parent="Scenery"]
+position = Vector2(474, 940)
+script = ExtResource("landmark")
+kind = 0
+extent = Vector2(136, 105)
+tint = Color(0.53, 0.4, 0.99, 1)
+
+[node name="Tower67" type="Node2D" parent="Scenery"]
+position = Vector2(658, 940)
+script = ExtResource("landmark")
+kind = 0
+extent = Vector2(147, 89)
+tint = Color(0.21, 0.58, 0.92, 1)
+
+[node name="Tower68" type="Node2D" parent="Scenery"]
+position = Vector2(842, 940)
+script = ExtResource("landmark")
+kind = 0
+extent = Vector2(122, 98)
+tint = Color(0.1, 0.79, 0.91, 1)
+
+[node name="Tower69" type="Node2D" parent="Scenery"]
+position = Vector2(1026, 940)
+script = ExtResource("landmark")
+kind = 0
+extent = Vector2(133, 107)
+tint = Color(0.53, 0.4, 0.99, 1)
+
+[node name="Tower70" type="Node2D" parent="Scenery"]
+position = Vector2(1210, 940)
+script = ExtResource("landmark")
+kind = 0
+extent = Vector2(144, 91)
+tint = Color(0.21, 0.58, 0.92, 1)
+
+[node name="Tower71" type="Node2D" parent="Scenery"]
+position = Vector2(1394, 940)
+script = ExtResource("landmark")
+kind = 0
+extent = Vector2(155, 100)
+tint = Color(0.1, 0.79, 0.91, 1)
+
+[node name="Tower72" type="Node2D" parent="Scenery"]
+position = Vector2(1578, 940)
+script = ExtResource("landmark")
+kind = 0
+extent = Vector2(130, 84)
+tint = Color(0.53, 0.4, 0.99, 1)
+
+[node name="Tower73" type="Node2D" parent="Scenery"]
+position = Vector2(1762, 940)
+script = ExtResource("landmark")
+kind = 0
+extent = Vector2(141, 93)
+tint = Color(0.21, 0.58, 0.92, 1)
+
+[node name="Tower74" type="Node2D" parent="Scenery"]
+position = Vector2(1946, 940)
+script = ExtResource("landmark")
+kind = 0
+extent = Vector2(152, 102)
+tint = Color(0.1, 0.79, 0.91, 1)
+
+[node name="Tower75" type="Node2D" parent="Scenery"]
+position = Vector2(106, 1084)
+script = ExtResource("landmark")
+kind = 0
+extent = Vector2(149, 100)
+tint = Color(0.1, 0.79, 0.91, 1)
+
+[node name="Tower76" type="Node2D" parent="Scenery"]
+position = Vector2(290, 1084)
+script = ExtResource("landmark")
+kind = 0
+extent = Vector2(124, 84)
+tint = Color(0.53, 0.4, 0.99, 1)
+
+[node name="Tower77" type="Node2D" parent="Scenery"]
+position = Vector2(474, 1084)
+script = ExtResource("landmark")
+kind = 0
+extent = Vector2(135, 93)
+tint = Color(0.21, 0.58, 0.92, 1)
+
+[node name="Tower78" type="Node2D" parent="Scenery"]
+position = Vector2(658, 1084)
+script = ExtResource("landmark")
+kind = 0
+extent = Vector2(146, 102)
+tint = Color(0.1, 0.79, 0.91, 1)
+
+[node name="Tower79" type="Node2D" parent="Scenery"]
+position = Vector2(842, 1084)
+script = ExtResource("landmark")
+kind = 0
+extent = Vector2(121, 86)
+tint = Color(0.53, 0.4, 0.99, 1)
+
+[node name="Tower80" type="Node2D" parent="Scenery"]
+position = Vector2(1026, 1084)
+script = ExtResource("landmark")
+kind = 0
+extent = Vector2(132, 95)
+tint = Color(0.21, 0.58, 0.92, 1)
+
+[node name="Tower81" type="Node2D" parent="Scenery"]
+position = Vector2(1210, 1084)
+script = ExtResource("landmark")
+kind = 0
+extent = Vector2(143, 104)
+tint = Color(0.1, 0.79, 0.91, 1)
+
+[node name="Tower82" type="Node2D" parent="Scenery"]
+position = Vector2(1394, 1084)
+script = ExtResource("landmark")
+kind = 0
+extent = Vector2(154, 88)
+tint = Color(0.53, 0.4, 0.99, 1)
+
+[node name="Tower83" type="Node2D" parent="Scenery"]
+position = Vector2(1578, 1084)
+script = ExtResource("landmark")
+kind = 0
+extent = Vector2(129, 97)
+tint = Color(0.21, 0.58, 0.92, 1)
+
+[node name="Tower84" type="Node2D" parent="Scenery"]
+position = Vector2(1762, 1084)
+script = ExtResource("landmark")
+kind = 0
+extent = Vector2(140, 106)
+tint = Color(0.1, 0.79, 0.91, 1)
+
+[node name="Tower85" type="Node2D" parent="Scenery"]
+position = Vector2(1946, 1084)
+script = ExtResource("landmark")
+kind = 0
+extent = Vector2(151, 90)
+tint = Color(0.53, 0.4, 0.99, 1)
+
+[node name="Marquee86" type="Node2D" parent="Scenery"]
+position = Vector2(968, 507)
+script = ExtResource("landmark")
+kind = 5
+extent = Vector2(354, 62)
+tint = Color(0.05, 0.86, 1, 1)
+lettering = "FUSION"
+
+
+[node name="GameplayLayout" parent="." unique_id=737895287 instance=ExtResource("integration")]
+
+[node name="TrackBoundaries" parent="GameplayLayout/Default" parent_id_path=PackedInt32Array(737895287, 5919344) index="0" unique_id=1519008545]
+collision_layer = 2
+collision_mask = 1
+
+[node name="LeftEdge" parent="GameplayLayout/Default/TrackBoundaries" index="0" unique_id=1864282343]
+shape = SubResource("ConcavePolygonShape2D_8vrr8")
+
+[node name="RightEdge" parent="GameplayLayout/Default/TrackBoundaries" index="1" unique_id=421210893]
+shape = SubResource("ConcavePolygonShape2D_mgtnr")
+
+[node name="Road" type="Node2D" parent="." unique_id=63832896]
+material = SubResource("road_material")
+
+[node name="Markings" type="Node2D" parent="Road" unique_id=1314757236]
+
+[node name="Lights" type="Node2D" parent="Road" unique_id=1691662638]
+
+[node name="StartLine" type="Node2D" parent="Road" unique_id=2097406164]
+
+[node name="FinishLine" type="Node2D" parent="Road" unique_id=145010685]
+visible = false
+
+[node name="Route" type="Path2D" parent="." unique_id=818585758]
+curve = ExtResource("route")
+
+[node name="PlayerSpawn" type="Marker2D" parent="." unique_id=1621963318]
+position = Vector2(373.213, 733.25)
+rotation = -0.57154
+
+[node name="OpponentSpawn" type="Marker2D" parent="." unique_id=1091433816]
+position = Vector2(332.842, 759.214)
+rotation = -0.57154
+
+[node name="Gates" type="Node2D" parent="." unique_id=1370372127]
+
+[node name="StartFinish" parent="Gates" unique_id=268938672 instance=ExtResource("gate")]
+position = Vector2(336.8, 721)
+rotation = -2.14233
+monitoring = true
+gate_id = &"StartFinish"
+gate_role = 0
+
+[node name="Crossing" parent="Gates/StartFinish" index="0" unique_id=615774361]
+shape = SubResource("RectangleShape2D_lc2fc")
+
+[node name="Checkpoint1" parent="Gates" unique_id=845232780 instance=ExtResource("gate")]
+position = Vector2(800.875, 281.783)
+rotation = -0.07278
+monitoring = true
+gate_id = &"Checkpoint1"
+
+[node name="Crossing" parent="Gates/Checkpoint1" index="0" unique_id=615774361]
+shape = SubResource("RectangleShape2D_j6tb0")
+
+[node name="Checkpoint2" parent="Gates" unique_id=1328892541 instance=ExtResource("gate")]
+position = Vector2(1537.675, 360.733)
+rotation = 0.65513
+monitoring = true
+gate_id = &"Checkpoint2"
+
+[node name="Crossing" parent="Gates/Checkpoint2" index="0" unique_id=615774361]
+shape = SubResource("RectangleShape2D_nj7rb")
+
+[node name="Checkpoint3" parent="Gates" unique_id=1762062553 instance=ExtResource("gate")]
+position = Vector2(996.448, 601.216)
+rotation = -3.13815
+monitoring = true
+gate_id = &"Checkpoint3"
+
+[node name="Crossing" parent="Gates/Checkpoint3" index="0" unique_id=615774361]
+shape = SubResource("RectangleShape2D_42abw")
+
+[node name="PreviewVehicles" type="Node2D" parent="." unique_id=875449708]
+
+[node name="PlayerCar" parent="PreviewVehicles" unique_id=481294290 instance=ExtResource("vortex")]
+position = Vector2(373.213, 733.25)
+rotation = -0.57154
+
+[node name="Body" parent="PreviewVehicles/PlayerCar" index="0"]
+material = SubResource("ShaderMaterial_0lr0r")
+
+[node name="CollisionShape2D" parent="PreviewVehicles/PlayerCar" index="1"]
+position = Vector2(0.797143, 0.21543598)
+shape = SubResource("RectangleShape2D_xml2e")
+
+[node name="OpponentCar" parent="PreviewVehicles" unique_id=766276325 instance=ExtResource("phantom")]
+position = Vector2(332.842, 759.214)
+rotation = -0.57154
+
+[node name="Body" parent="PreviewVehicles/OpponentCar" index="0"]
+material = SubResource("ShaderMaterial_n3swe")
+
+[node name="CollisionShape2D" parent="PreviewVehicles/OpponentCar" index="1"]
+shape = SubResource("RectangleShape2D_vehgi")
+
+[connection signal="draw" from="Scenery" to="Scenery" method="_draw_scenery"]
+[connection signal="draw" from="Road" to="Scenery" method="_draw_road"]
+[connection signal="draw" from="Road/Markings" to="Scenery" method="_draw_markings"]
+[connection signal="draw" from="Road/Lights" to="Scenery" method="_draw_lights"]
+[connection signal="draw" from="Road/StartLine" to="." method="_draw_start_line"]
+[connection signal="draw" from="Road/FinishLine" to="." method="_draw_finish_line"]
+
+[editable path="GameplayLayout"]
+[editable path="Gates/StartFinish"]
+[editable path="Gates/Checkpoint1"]
+[editable path="Gates/Checkpoint2"]
+[editable path="Gates/Checkpoint3"]
+[editable path="PreviewVehicles/PlayerCar"]
+[editable path="PreviewVehicles/OpponentCar"]

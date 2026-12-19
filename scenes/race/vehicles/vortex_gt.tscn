@@ -1,0 +1,29 @@
+[gd_scene format=3 uid="uid://cf1mu2v1ayv0b"]
+
+[ext_resource type="Shader" uid="uid://cm0qabxkfthap" path="res://scripts/race/preview_sprite.gdshader" id="4_objaj"]
+[ext_resource type="PackedScene" path="res://scenes/race/vehicles/race_car.tscn" id="base"]
+[ext_resource type="Resource" path="res://resources/paints/cyan.tres" id="paint"]
+[ext_resource type="Resource" path="res://resources/vehicles/vortex_gt.tres" id="spec"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_bggsd"]
+shader = ExtResource("4_objaj")
+shader_parameter/paint = Color(0, 0.898039, 1, 1)
+shader_parameter/source_hue = 0.5
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_8si0a"]
+resource_local_to_scene = true
+size = Vector2(48, 82)
+
+[node name="VortexGt" unique_id=662852844 instance=ExtResource("base")]
+showroom_spec = ExtResource("spec")
+editor_paint = ExtResource("paint")
+
+[node name="Body" parent="." index="0"]
+material = SubResource("ShaderMaterial_bggsd")
+scale = Vector2(0.077178426, 0.077178426)
+
+[node name="CollisionShape2D" parent="." index="1"]
+shape = SubResource("RectangleShape2D_8si0a")
+
+[node name="Nitro" parent="Effects" index="3"]
+z_index = 5

@@ -6,11 +6,11 @@ signal race_finished(result: Dictionary)
 signal results_presented(result: Dictionary)
 signal leave_race_requested(session_id: String, destination: String)
 
-const MAIN_MENU := preload("res://scripts/screens/main_menu.gd")
 const GARAGE_SCENE := preload("res://scenes/main/garage.tscn")
 const MULTIPLAYER_SCENE := preload("res://scenes/main/multiplayer.tscn")
 const RACE_SCENE := preload("res://scenes/main/race_configuration.tscn")
 const RACE := preload("res://scripts/data/race_configuration.gd")
+const DIFFICULTY_SCENE := preload("res://scenes/main/difficulty_selection.tscn")
 const PREVIEW := preload("res://scenes/main/race_preview.tscn")
 const RESULTS := preload("res://scenes/main/race_results.tscn")
 const RULES := preload("res://scripts/lobby/lobby_rules.gd")
@@ -20,9 +20,10 @@ const ASSISTANT := preload("res://scenes/main/fusion_ai.tscn")
 
 var _settings: Control
 var _assistant: Control
-var _menu: Control
+@onready var _menu: Control = $MainMenu
 var _garage: Control
 var _multiplayer: Control
+var _difficulty: Control
 var _race: Control
 var _race_return: Control
 var _preview: Node2D
@@ -35,10 +36,8 @@ func _ready() -> void:
 	get_tree().auto_accept_quit = false
 	layout_direction = Control.LAYOUT_DIRECTION_LTR
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	_menu = MAIN_MENU.new()
-	_menu.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	add_child(_menu)
 	_watch_score(_menu, "menu")
+	RaceNet.aborted.connect(_close_preview)
 	_menu.screen_requested.connect(_on_screen_requested)
 
 func _notification(what: int) -> void:
@@ -61,7 +60,7 @@ func _on_screen_requested(screen_id: StringName) -> void:
 		_open_assistant()
 		return
 	if screen_id == &"race_configuration":
-		_open_race(UIState.solo_race(), RACE.SOLO, false, _menu)
+		_open_difficulty()
 		return
 	if screen_id == &"multiplayer_lobby":
 		_multiplayer = MULTIPLAYER_SCENE.instantiate()
@@ -130,6 +129,32 @@ func _open_lobby_race(settings: Dictionary) -> void:
 	if not room.is_empty() and RACE.is_valid(settings, RACE.MULTIPLAYER):
 		_open_race(settings, RACE.MULTIPLAYER, room.local_id != room.host_id, _multiplayer)
 
+func _open_difficulty(track_id := "") -> void:
+	if is_instance_valid(_difficulty):
+		return
+	_difficulty = DIFFICULTY_SCENE.instantiate()
+	for level: Dictionary in RACE.DIFFICULTY.LEVELS:
+		if level.track_id == track_id:
+			_difficulty.select_difficulty(RACE.DIFFICULTY.LEVELS.find(level))
+	_difficulty.back_requested.connect(_close_difficulty)
+	_difficulty.level_confirmed.connect(_start_fixed_preview)
+	_menu.hide()
+	add_child(_difficulty)
+
+func _close_difficulty() -> void:
+	_difficulty.hide()
+	_difficulty.queue_free()
+	_difficulty = null
+	_menu.show()
+	_menu._navigation.buttons[&"race_configuration"].grab_focus()
+
+func _start_fixed_preview(level: Dictionary) -> void:
+	var settings := RACE.fixed_preview(level)
+	if not settings.valid:
+		return
+	_close_difficulty()
+	_start_solo_preview(settings, UIState.local_loadout())
+
 func _open_race(settings: Dictionary, context: String, locked: bool, source: Control) -> void:
 	if is_instance_valid(_race):
 		return
@@ -158,7 +183,7 @@ func _on_room_snapshot(room: Dictionary) -> void:
 	if is_instance_valid(_results) and _preview_return == _multiplayer:
 		if not _rematch_room_valid(room):
 			_results.rematch.mark_unavailable()
-	elif is_instance_valid(_preview) and _preview_return == _multiplayer:
+	elif is_instance_valid(_preview) and _preview_return == _multiplayer and _multiplayer.service != RaceNet:
 		_preview.sync_room(room)
 	if not is_instance_valid(_race) or _race_return != _multiplayer:
 		return
@@ -169,7 +194,11 @@ func _on_room_snapshot(room: Dictionary) -> void:
 
 func _forward_lobby_start(room: Dictionary) -> void:
 	var rules := preload("res://scripts/lobby/lobby_rules.gd")
-	if is_instance_valid(_preview) or not rules.start_reason(room).is_empty():
+	if is_instance_valid(_preview) or (not RaceNet.running and not rules.start_reason(room).is_empty()):
+		return
+	if is_instance_valid(_race):
+		_close_race()
+	if not is_instance_valid(_multiplayer):
 		return
 	var roster: Array[Dictionary] = []
 	for player: Dictionary in room.players:
@@ -211,7 +240,10 @@ func _record_result(result: Dictionary) -> void:
 	_preview.hide()
 	_preview.process_mode = Node.PROCESS_MODE_DISABLED
 	_results = RESULTS.instantiate()
-	_results.setup(result)
+	var display_result := result.duplicate(true)
+	if _session.settings.has("difficulty_id"):
+		display_result.difficulty_id = _session.settings.difficulty_id
+	_results.setup(display_result)
 	_results.results_presented.connect(results_presented.emit)
 	_results.race_again_requested.connect(_restart_preview)
 	_results.change_settings_requested.connect(_edit_last_race)
@@ -219,6 +251,9 @@ func _record_result(result: Dictionary) -> void:
 	_results.return_to_main_menu_requested.connect(_preview_to_menu)
 	_results.rematch_start_requested.connect(_start_rematch)
 	add_child(_results)
+	if _preview_return == _multiplayer and is_instance_valid(_multiplayer) and _multiplayer.service == RaceNet:
+		_results.rematch_action.hide()
+		_results.rematch_label.hide()
 	_watch_score(_results, "results")
 	var winner: String = result.get("winner_id", "")
 	GameAudio.cue("finish" if winner.is_empty() or result.entry_context == RACE.SOLO else ("victory" if winner == result.local_id else "defeat"))
@@ -238,12 +273,17 @@ func _reopen_session() -> void:
 func _edit_last_race() -> void:
 	var settings: Dictionary = _session.settings.duplicate()
 	_close_preview()
-	_open_race(settings, RACE.SOLO, false, _menu)
+	if settings.has("difficulty_id"):
+		_open_difficulty(settings.track_id)
+	else:
+		_open_race(settings, RACE.SOLO, false, _menu)
 
 func _leave_preview() -> void:
 	var online: bool = _session.settings.entry_context == RACE.MULTIPLAYER
 	_record_leave("lobby" if online else "race_configuration")
-	if online:
+	if online and RaceNet.running:
+		RaceNet.cancel()
+	elif online:
 		_close_preview()
 	else:
 		_edit_last_race()
@@ -283,7 +323,8 @@ func _close_preview() -> void:
 	returning.show()
 	GameAudio.score("menu")
 	if returning == _multiplayer:
-		_multiplayer.service.reset_readiness()
+		if _multiplayer.service != RaceNet:
+			_multiplayer.service.reset_readiness()
 		_multiplayer.configure_button.grab_focus()
 	else:
 		_menu._navigation.buttons[&"race_configuration"].grab_focus()

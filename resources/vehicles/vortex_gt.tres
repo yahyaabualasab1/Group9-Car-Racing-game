@@ -1,0 +1,19 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/vehicle_spec.gd" id="spec"]
+[ext_resource type="Texture2D" path="res://assets/cars/final/vortex_gt.png" id="art"]
+
+[resource]
+script = ExtResource("spec")
+id = "vortex_gt"
+display_name = "VORTEX GT"
+class_description = "A  /  STREET SPEC  •  AWD / TWIN TURBO"
+description = "A twin-turbo street build designed to hold speed on long straights."
+tag = "HIGH SPEED"
+showroom_art = ExtResource("art")
+source_hue = 0.5
+default_paint = "cyan"
+speed = 92
+acceleration = 86
+handling = 79
+nitro = 88

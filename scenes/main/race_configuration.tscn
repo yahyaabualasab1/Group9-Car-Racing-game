@@ -1,15 +1,823 @@
-[gd_scene load_steps=3 format=3]
+[gd_scene format=3 uid="uid://bgrejacdudyak"]
 
-[ext_resource type="Script" path="res://scripts/screens/race_configuration.gd" id="1"]
-[ext_resource type="Theme" path="res://themes/race_fusion_theme.tres" id="2"]
+[ext_resource type="FontFile" uid="uid://bk7lciw8552sl" path="res://assets/fonts/Orbitron-Bold.ttf" id="bold"]
+[ext_resource type="Texture2D" uid="uid://ckgxmn1b38jhn" path="res://assets/cars/final/vortex_gt.png" id="car"]
+[ext_resource type="PackedScene" path="res://scenes/ui/components/track_card.tscn" id="card"]
+[ext_resource type="Texture2D" uid="uid://bp5hxq8o20nel" path="res://assets/backgrounds/neon_garage.png" id="garage"]
+[ext_resource type="FontFile" uid="uid://cb7jqa4lderu6" path="res://assets/fonts/Orbitron-SemiBold.ttf" id="medium"]
+[ext_resource type="PackedScene" path="res://scenes/ui/components/popup_dialog.tscn" id="popup"]
+[ext_resource type="Script" uid="uid://bpj1e2vyw0fd2" path="res://scripts/components/primary_button.gd" id="primary"]
+[ext_resource type="PackedScene" path="res://scenes/ui/components/player_profile_card.tscn" id="profile"]
+[ext_resource type="Script" uid="uid://c51f7uelaiv8a" path="res://scripts/components/track_route_preview.gd" id="route"]
+[ext_resource type="Script" uid="uid://bywulrra4lbhh" path="res://scripts/screens/race_configuration.gd" id="screen"]
+[ext_resource type="Script" uid="uid://dmwcw2kfybxl" path="res://scripts/components/secondary_button.gd" id="secondary"]
+[ext_resource type="Theme" uid="uid://dxx7xgyw6g56g" path="res://themes/race_fusion_theme.tres" id="theme"]
+[ext_resource type="Texture2D" uid="uid://bo7m8d4pgm56e" path="res://assets/tracks/neon_district.png" id="track"]
 
-[node name="RaceConfiguration" type="Control"]
+[sub_resource type="StyleBoxFlat" id="secondary_face"]
+bg_color = Color(0.062745, 0.094118, 0.14902, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.223529, 0.278431, 0.372549, 1)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
+[sub_resource type="Gradient" id="shade"]
+offsets = PackedFloat32Array(0, 0.64, 1)
+colors = PackedColorArray(0.027451, 0.039216, 0.078431, 0, 0.027451, 0.039216, 0.078431, 0.937255, 0.027451, 0.039216, 0.078431, 1)
+
+[sub_resource type="GradientTexture2D" id="shade_texture"]
+gradient = SubResource("shade")
+fill_to = Vector2(0, 1)
+
+[sub_resource type="StyleBoxFlat" id="map"]
+bg_color = Color(0.047059, 0.07451, 0.137255, 0.909804)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.356863, 0.509804, 0.603922, 1)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
+[sub_resource type="StyleBoxFlat" id="outline"]
+bg_color = Color(0.027451, 0.039216, 0.078431, 0)
+draw_center = false
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.396078, 0.568627, 0.678431, 1)
+
+[sub_resource type="StyleBoxFlat" id="rail"]
+bg_color = Color(0.062745, 0.086275, 0.14902, 0.968627)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.313725, 0.380392, 0.490196, 1)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
+[sub_resource type="StyleBoxFlat" id="selected_face"]
+bg_color = Color(0.090196, 0.176471, 0.243137, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0, 0.898039, 1, 1)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
+[sub_resource type="Gradient" id="stage"]
+offsets = PackedFloat32Array(0, 0.54, 1)
+colors = PackedColorArray(0.396078, 0.478431, 0.584314, 1, 0.207843, 0.27451, 0.376471, 1, 0.066667, 0.082353, 0.133333, 0)
+
+[sub_resource type="GradientTexture2D" id="stage_texture"]
+gradient = SubResource("stage")
+fill = 1
+fill_from = Vector2(0.5, 0.56)
+fill_to = Vector2(0.98, 0.56)
+
+[sub_resource type="StyleBoxFlat" id="footer"]
+bg_color = Color(0.047059, 0.078431, 0.141176, 0.980392)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.4, 0.470588, 0.584314, 1)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
+[sub_resource type="StyleBoxFlat" id="primary_face"]
+bg_color = Color(0.960784, 0.960784, 0, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.960784, 0.960784, 0, 1)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
+[node name="RaceConfiguration" type="Control" unique_id=910263840]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-theme = ExtResource("2")
-script = ExtResource("1")
+layout_direction = 2
+theme = ExtResource("theme")
+script = ExtResource("screen")
 
+[node name="Content" type="Control" parent="." unique_id=915468925]
+anchors_preset = 0
+offset_right = 1920.0
+offset_bottom = 1080.0
+mouse_filter = 2
+
+[node name="Background" type="TextureRect" parent="Content" unique_id=1557768076]
+layout_mode = 0
+offset_left = -22.0
+offset_top = -12.0
+offset_right = 1942.0
+offset_bottom = 1092.0
+mouse_filter = 2
+texture = ExtResource("garage")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="BackgroundVeil" type="ColorRect" parent="Content" unique_id=1916409443]
+layout_mode = 0
+offset_right = 1920.0
+offset_bottom = 1080.0
+mouse_filter = 2
+color = Color(0.035294, 0.047059, 0.094118, 0.85098)
+
+[node name="Header" type="Control" parent="Content" unique_id=101612414]
+anchors_preset = 0
+offset_right = 1920.0
+offset_bottom = 130.0
+mouse_filter = 2
+
+[node name="Back" type="Button" parent="Content/Header" unique_id=703335685]
+custom_minimum_size = Vector2(0, 46)
+layout_mode = 0
+offset_left = 64.0
+offset_top = 49.0
+offset_right = 229.0
+offset_bottom = 99.0
+theme_override_colors/font_color = Color(0.941176, 0.952941, 1, 1)
+theme_override_fonts/font = ExtResource("medium")
+theme_override_font_sizes/font_size = 20
+theme_override_styles/normal = SubResource("secondary_face")
+text = "‹  BACK"
+script = ExtResource("secondary")
+default_minimum_size = Vector2(0, 46)
+
+[node name="Brand" type="HBoxContainer" parent="Content/Header" unique_id=1693529336]
+layout_mode = 0
+offset_left = 262.0
+offset_top = 26.0
+offset_right = 732.0
+offset_bottom = 74.0
+mouse_filter = 2
+theme_override_constants/separation = 12
+
+[node name="Race" type="Label" parent="Content/Header/Brand" unique_id=1700019278]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.941176, 0.952941, 1, 1)
+theme_override_fonts/font = ExtResource("bold")
+theme_override_font_sizes/font_size = 25
+text = "RACE"
+
+[node name="Fusion" type="Label" parent="Content/Header/Brand" unique_id=247317065]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.960784, 0.960784, 0, 1)
+theme_override_fonts/font = ExtResource("bold")
+theme_override_font_sizes/font_size = 25
+text = "FUSION"
+
+[node name="Slashes" type="Label" parent="Content/Header/Brand" unique_id=933577136]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0.898039, 1, 1)
+theme_override_fonts/font = ExtResource("bold")
+theme_override_font_sizes/font_size = 22
+text = "///"
+
+[node name="Title" type="Label" parent="Content/Header" unique_id=300215585]
+layout_mode = 0
+offset_left = 258.0
+offset_top = 61.0
+offset_right = 1218.0
+offset_bottom = 123.0
+theme_override_colors/font_color = Color(0.941176, 0.952941, 1, 1)
+theme_override_fonts/font = ExtResource("bold")
+theme_override_font_sizes/font_size = 54
+text = "RACE CONFIGURATION"
+
+[node name="Profile" parent="Content/Header" unique_id=781271560 instance=ExtResource("profile")]
+layout_mode = 0
+offset_left = 1482.0
+offset_top = 28.0
+offset_right = 1856.0
+offset_bottom = 124.0
+
+[node name="TrackShowcase" type="Panel" parent="Content" unique_id=1248679330]
+clip_contents = true
+layout_mode = 0
+offset_left = 64.0
+offset_top = 154.0
+offset_right = 1233.0
+offset_bottom = 726.0
+mouse_filter = 2
+
+[node name="TrackArtwork" type="TextureRect" parent="Content/TrackShowcase" unique_id=701062591]
+layout_mode = 0
+offset_right = 1169.0
+offset_bottom = 572.0
+mouse_filter = 2
+texture = ExtResource("track")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="CaptionShade" type="TextureRect" parent="Content/TrackShowcase" unique_id=1580456745]
+layout_mode = 0
+offset_top = 307.0
+offset_right = 1169.0
+offset_bottom = 572.0
+mouse_filter = 2
+texture = SubResource("shade_texture")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="Difficulty" type="Label" parent="Content/TrackShowcase" unique_id=1693672546]
+layout_mode = 0
+offset_left = 30.0
+offset_top = 388.0
+offset_right = 810.0
+offset_bottom = 422.0
+theme_override_colors/font_color = Color(0.321569, 0.937255, 1, 1)
+theme_override_fonts/font = ExtResource("bold")
+theme_override_font_sizes/font_size = 20
+text = "CITY STREETS   /   EASY"
+
+[node name="TrackName" type="Label" parent="Content/TrackShowcase" unique_id=1821586163]
+layout_mode = 0
+offset_left = 24.0
+offset_top = 419.0
+offset_right = 1139.0
+offset_bottom = 511.0
+theme_override_colors/font_color = Color(0.941176, 0.952941, 1, 1)
+theme_override_fonts/font = ExtResource("bold")
+theme_override_font_sizes/font_size = 69
+text = "NEON DISTRICT"
+
+[node name="Description" type="Label" parent="Content/TrackShowcase" unique_id=1733806642]
+layout_mode = 0
+offset_left = 31.0
+offset_top = 506.0
+offset_right = 1099.0
+offset_bottom = 561.0
+theme_override_colors/font_color = Color(0.905882, 0.937255, 0.988235, 1)
+theme_override_fonts/font = ExtResource("medium")
+theme_override_font_sizes/font_size = 25
+text = "Long straights and sweeping corners thread through the city's neon avenues."
+autowrap_mode = 3
+
+[node name="RouteMap" type="Panel" parent="Content/TrackShowcase" unique_id=646383647]
+layout_mode = 0
+offset_left = 877.0
+offset_top = 19.0
+offset_right = 1147.0
+offset_bottom = 208.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("map")
+
+[node name="Title" type="Label" parent="Content/TrackShowcase/RouteMap" unique_id=1059508593]
+layout_mode = 0
+offset_left = 15.0
+offset_top = 8.0
+offset_right = 254.0
+offset_bottom = 36.0
+theme_override_colors/font_color = Color(0, 0.898039, 1, 1)
+theme_override_fonts/font = ExtResource("bold")
+theme_override_font_sizes/font_size = 17
+text = "LAYOUT  /  LOOP"
+
+[node name="Route" type="Control" parent="Content/TrackShowcase/RouteMap" unique_id=1445249264]
+anchors_preset = 0
+offset_left = 14.0
+offset_top = 42.0
+offset_right = 256.0
+offset_bottom = 174.0
+mouse_filter = 2
+script = ExtResource("route")
+
+[node name="Outline" type="Panel" parent="Content/TrackShowcase" unique_id=1780570233]
+layout_mode = 0
+offset_right = 1169.0
+offset_bottom = 572.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("outline")
+
+[node name="TrackSelect" type="Control" parent="Content" unique_id=1496716507]
+anchors_preset = 0
+offset_left = 64.0
+offset_top = 744.0
+offset_right = 1233.0
+offset_bottom = 923.0
+mouse_filter = 2
+
+[node name="Title" type="Label" parent="Content/TrackSelect" unique_id=578309496]
+layout_mode = 0
+offset_right = 1169.0
+offset_bottom = 29.0
+theme_override_colors/font_color = Color(0, 0.898039, 1, 1)
+theme_override_fonts/font = ExtResource("bold")
+theme_override_font_sizes/font_size = 22
+text = "TRACK SELECT"
+
+[node name="Cards" type="HBoxContainer" parent="Content/TrackSelect" unique_id=413094294]
+layout_mode = 0
+offset_top = 38.0
+offset_right = 1169.0
+offset_bottom = 179.0
+mouse_filter = 2
+theme_override_constants/separation = 14
+
+[node name="NeonDistrict" parent="Content/TrackSelect/Cards" unique_id=224734405 instance=ExtResource("card")]
+layout_mode = 2
+size_flags_horizontal = 3
+tooltip_text = "Long straights and sweeping corners thread through the city's neon avenues."
+editor_selected = true
+
+[node name="PortAfterDark" parent="Content/TrackSelect/Cards" unique_id=1642229630 instance=ExtResource("card")]
+layout_mode = 2
+size_flags_horizontal = 3
+tooltip_text = "Technical turns between shipping stacks reward clean exits and late braking."
+track_id = "port_after_dark"
+
+[node name="MidnightRidge" parent="Content/TrackSelect/Cards" unique_id=1018907616 instance=ExtResource("card")]
+layout_mode = 2
+size_flags_horizontal = 3
+tooltip_text = "Sharp switchbacks cut across the ridge. The downhill run leaves little room for mistakes."
+track_id = "midnight_ridge"
+
+[node name="NeonChaos" parent="Content/TrackSelect/Cards" instance=ExtResource("card")]
+layout_mode = 2
+size_flags_horizontal = 3
+track_id = "neon_chaos"
+
+[node name="TrackNavigation" type="HBoxContainer" parent="Content/TrackSelect" unique_id=277022498]
+layout_mode = 0
+offset_left = 1052.0
+offset_top = -5.0
+offset_right = 1169.0
+offset_bottom = 32.0
+theme_override_constants/separation = 7
+
+[node name="Previous" type="Button" parent="Content/TrackSelect/TrackNavigation" unique_id=684299319]
+layout_mode = 2
+size_flags_horizontal = 3
+tooltip_text = "Previous track"
+text = "‹"
+
+[node name="Next" type="Button" parent="Content/TrackSelect/TrackNavigation" unique_id=740698914]
+layout_mode = 2
+size_flags_horizontal = 3
+tooltip_text = "Next track"
+text = "›"
+
+[node name="RaceOptions" type="Panel" parent="Content" unique_id=1185661710]
+layout_mode = 0
+offset_left = 1260.0
+offset_top = 154.0
+offset_right = 1856.0
+offset_bottom = 923.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("rail")
+
+[node name="Title" type="Label" parent="Content/RaceOptions" unique_id=343897354]
+layout_mode = 0
+offset_left = 23.0
+offset_top = 15.0
+offset_right = 568.0
+offset_bottom = 49.0
+theme_override_colors/font_color = Color(0, 0.898039, 1, 1)
+theme_override_fonts/font = ExtResource("bold")
+theme_override_font_sizes/font_size = 24
+text = "RACE MODE"
+
+[node name="Context" type="Label" parent="Content/RaceOptions" unique_id=752803247]
+layout_mode = 0
+offset_left = 166.0
+offset_top = 17.0
+offset_right = 571.0
+offset_bottom = 47.0
+theme_override_colors/font_color = Color(0.772549, 0.815686, 0.898039, 1)
+theme_override_fonts/font = ExtResource("bold")
+theme_override_font_sizes/font_size = 15
+text = "SINGLE PLAYER"
+horizontal_alignment = 2
+
+[node name="Modes" type="HBoxContainer" parent="Content/RaceOptions" unique_id=1361386375]
+layout_mode = 0
+offset_left = 23.0
+offset_top = 62.0
+offset_right = 573.0
+offset_bottom = 112.0
+mouse_filter = 2
+theme_override_constants/separation = 8
+
+[node name="Circuit" type="Button" parent="Content/RaceOptions/Modes" unique_id=1915049126]
+custom_minimum_size = Vector2(0, 46)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.941176, 0.952941, 1, 1)
+theme_override_fonts/font = ExtResource("medium")
+theme_override_font_sizes/font_size = 20
+theme_override_styles/normal = SubResource("selected_face")
+text = "CIRCUIT RACE"
+script = ExtResource("secondary")
+default_minimum_size = Vector2(0, 46)
+
+[node name="Sprint" type="Button" parent="Content/RaceOptions/Modes" unique_id=366177276]
+custom_minimum_size = Vector2(0, 46)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.941176, 0.952941, 1, 1)
+theme_override_fonts/font = ExtResource("medium")
+theme_override_font_sizes/font_size = 20
+theme_override_styles/normal = SubResource("secondary_face")
+text = "SPRINT RACE"
+script = ExtResource("secondary")
+default_minimum_size = Vector2(0, 46)
+
+[node name="TimeTrial" type="Button" parent="Content/RaceOptions/Modes" unique_id=1008667812]
+custom_minimum_size = Vector2(0, 46)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.941176, 0.952941, 1, 1)
+theme_override_fonts/font = ExtResource("medium")
+theme_override_font_sizes/font_size = 20
+theme_override_styles/normal = SubResource("secondary_face")
+text = "TIME TRIAL"
+script = ExtResource("secondary")
+default_minimum_size = Vector2(0, 46)
+
+[node name="ModeHint" type="Label" parent="Content/RaceOptions" unique_id=86098109]
+layout_mode = 0
+offset_left = 23.0
+offset_top = 123.0
+offset_right = 570.0
+offset_bottom = 189.0
+theme_override_colors/font_color = Color(0.890196, 0.92549, 0.988235, 1)
+theme_override_constants/line_spacing = -4
+theme_override_fonts/font = ExtResource("medium")
+theme_override_font_sizes/font_size = 20
+text = "Complete the selected number of laps."
+autowrap_mode = 3
+
+[node name="OptionTitle" type="Label" parent="Content/RaceOptions" unique_id=1203944084]
+layout_mode = 0
+offset_left = 23.0
+offset_top = 194.0
+offset_right = 573.0
+offset_bottom = 226.0
+theme_override_colors/font_color = Color(0.941176, 0.952941, 1, 1)
+theme_override_fonts/font = ExtResource("bold")
+theme_override_font_sizes/font_size = 21
+text = "NUMBER OF LAPS"
+
+[node name="Laps" type="HBoxContainer" parent="Content/RaceOptions" unique_id=1298457491]
+layout_mode = 0
+offset_left = 23.0
+offset_top = 233.0
+offset_right = 573.0
+offset_bottom = 284.0
+mouse_filter = 2
+theme_override_constants/separation = 8
+
+[node name="Laps1" type="Button" parent="Content/RaceOptions/Laps" unique_id=851185442]
+custom_minimum_size = Vector2(0, 46)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.941176, 0.952941, 1, 1)
+theme_override_fonts/font = ExtResource("medium")
+theme_override_font_sizes/font_size = 20
+theme_override_styles/normal = SubResource("secondary_face")
+text = "1"
+script = ExtResource("secondary")
+default_minimum_size = Vector2(0, 46)
+
+[node name="Laps2" type="Button" parent="Content/RaceOptions/Laps" unique_id=1823565003]
+custom_minimum_size = Vector2(0, 46)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.941176, 0.952941, 1, 1)
+theme_override_fonts/font = ExtResource("medium")
+theme_override_font_sizes/font_size = 20
+theme_override_styles/normal = SubResource("secondary_face")
+text = "2"
+script = ExtResource("secondary")
+default_minimum_size = Vector2(0, 46)
+
+[node name="Laps3" type="Button" parent="Content/RaceOptions/Laps" unique_id=376902352]
+custom_minimum_size = Vector2(0, 46)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.941176, 0.952941, 1, 1)
+theme_override_fonts/font = ExtResource("medium")
+theme_override_font_sizes/font_size = 20
+theme_override_styles/normal = SubResource("selected_face")
+text = "3"
+script = ExtResource("secondary")
+default_minimum_size = Vector2(0, 46)
+
+[node name="Laps5" type="Button" parent="Content/RaceOptions/Laps" unique_id=937791333]
+custom_minimum_size = Vector2(0, 46)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.941176, 0.952941, 1, 1)
+theme_override_fonts/font = ExtResource("medium")
+theme_override_font_sizes/font_size = 20
+theme_override_styles/normal = SubResource("secondary_face")
+text = "5"
+script = ExtResource("secondary")
+default_minimum_size = Vector2(0, 46)
+
+[node name="Duration" type="HBoxContainer" parent="Content/RaceOptions" unique_id=696477341]
+visible = false
+layout_mode = 0
+offset_left = 23.0
+offset_top = 233.0
+offset_right = 573.0
+offset_bottom = 284.0
+mouse_filter = 2
+theme_override_constants/separation = 8
+
+[node name="Seconds0" type="Button" parent="Content/RaceOptions/Duration" unique_id=1366573374]
+custom_minimum_size = Vector2(0, 46)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.941176, 0.952941, 1, 1)
+theme_override_fonts/font = ExtResource("medium")
+theme_override_font_sizes/font_size = 20
+theme_override_styles/normal = SubResource("secondary_face")
+text = "NO LIMIT"
+script = ExtResource("secondary")
+default_minimum_size = Vector2(0, 46)
+
+[node name="Seconds180" type="Button" parent="Content/RaceOptions/Duration" unique_id=363836710]
+custom_minimum_size = Vector2(0, 46)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.941176, 0.952941, 1, 1)
+theme_override_fonts/font = ExtResource("medium")
+theme_override_font_sizes/font_size = 20
+theme_override_styles/normal = SubResource("secondary_face")
+text = "3 MIN"
+script = ExtResource("secondary")
+default_minimum_size = Vector2(0, 46)
+
+[node name="Seconds300" type="Button" parent="Content/RaceOptions/Duration" unique_id=979408758]
+custom_minimum_size = Vector2(0, 46)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.941176, 0.952941, 1, 1)
+theme_override_fonts/font = ExtResource("medium")
+theme_override_font_sizes/font_size = 20
+theme_override_styles/normal = SubResource("secondary_face")
+text = "5 MIN"
+script = ExtResource("secondary")
+default_minimum_size = Vector2(0, 46)
+
+[node name="Seconds600" type="Button" parent="Content/RaceOptions/Duration" unique_id=319393708]
+custom_minimum_size = Vector2(0, 46)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.941176, 0.952941, 1, 1)
+theme_override_fonts/font = ExtResource("medium")
+theme_override_font_sizes/font_size = 20
+theme_override_styles/normal = SubResource("secondary_face")
+text = "10 MIN"
+script = ExtResource("secondary")
+default_minimum_size = Vector2(0, 46)
+
+[node name="Divider" type="ColorRect" parent="Content/RaceOptions" unique_id=1181392731]
+layout_mode = 0
+offset_left = 23.0
+offset_top = 318.0
+offset_right = 573.0
+offset_bottom = 319.0
+mouse_filter = 2
+color = Color(0.254902, 0.317647, 0.427451, 1)
+
+[node name="GarageLoadout" type="Control" parent="Content/RaceOptions" unique_id=325183600]
+anchors_preset = 0
+offset_top = 330.0
+offset_right = 596.0
+offset_bottom = 753.0
+mouse_filter = 2
+
+[node name="Title" type="Label" parent="Content/RaceOptions/GarageLoadout" unique_id=1187881963]
+layout_mode = 0
+offset_left = 23.0
+offset_top = 7.0
+offset_right = 570.0
+offset_bottom = 39.0
+theme_override_colors/font_color = Color(0, 0.898039, 1, 1)
+theme_override_fonts/font = ExtResource("bold")
+theme_override_font_sizes/font_size = 23
+text = "GARAGE LOADOUT"
+
+[node name="VehicleName" type="Label" parent="Content/RaceOptions/GarageLoadout" unique_id=1280033500]
+layout_mode = 0
+offset_left = 23.0
+offset_top = 42.0
+offset_right = 570.0
+offset_bottom = 90.0
+theme_override_colors/font_color = Color(0.941176, 0.952941, 1, 1)
+theme_override_fonts/font = ExtResource("bold")
+theme_override_font_sizes/font_size = 37
+text = "VORTEX GT"
+
+[node name="PaintAndClass" type="Label" parent="Content/RaceOptions/GarageLoadout" unique_id=10333852]
+layout_mode = 0
+offset_left = 24.0
+offset_top = 87.0
+offset_right = 570.0
+offset_bottom = 115.0
+theme_override_colors/font_color = Color(0.776471, 0.819608, 0.909804, 1)
+theme_override_fonts/font = ExtResource("bold")
+theme_override_font_sizes/font_size = 19
+text = "ELECTRIC CYAN  /  CLASS A"
+
+[node name="Light" type="TextureRect" parent="Content/RaceOptions/GarageLoadout" unique_id=1787099849]
+layout_mode = 0
+offset_left = 50.0
+offset_top = 118.0
+offset_right = 546.0
+offset_bottom = 328.0
+mouse_filter = 2
+texture = SubResource("stage_texture")
+expand_mode = 1
+
+[node name="VehicleArtwork" type="TextureRect" parent="Content/RaceOptions/GarageLoadout" unique_id=1118543108]
+layout_mode = 0
+offset_left = 37.0
+offset_top = 117.0
+offset_right = 557.0
+offset_bottom = 327.0
+mouse_filter = 2
+texture = ExtResource("car")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Stats" type="HBoxContainer" parent="Content/RaceOptions/GarageLoadout" unique_id=1907893363]
+layout_mode = 0
+offset_left = 23.0
+offset_top = 338.0
+offset_right = 573.0
+offset_bottom = 413.0
+mouse_filter = 2
+theme_override_constants/separation = 8
+
+[node name="Speed" type="VBoxContainer" parent="Content/RaceOptions/GarageLoadout/Stats" unique_id=243103380]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Caption" type="Label" parent="Content/RaceOptions/GarageLoadout/Stats/Speed" unique_id=1043483076]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.85098, 0.894118, 0.980392, 1)
+theme_override_fonts/font = ExtResource("bold")
+theme_override_font_sizes/font_size = 15
+text = "SPEED"
+
+[node name="Value" type="Label" parent="Content/RaceOptions/GarageLoadout/Stats/Speed" unique_id=1216847029]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.941176, 0.952941, 1, 1)
+theme_override_fonts/font = ExtResource("bold")
+theme_override_font_sizes/font_size = 30
+text = "92"
+
+[node name="Acceleration" type="VBoxContainer" parent="Content/RaceOptions/GarageLoadout/Stats" unique_id=791969141]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Caption" type="Label" parent="Content/RaceOptions/GarageLoadout/Stats/Acceleration" unique_id=979969673]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.85098, 0.894118, 0.980392, 1)
+theme_override_fonts/font = ExtResource("bold")
+theme_override_font_sizes/font_size = 15
+text = "ACCELERATION"
+
+[node name="Value" type="Label" parent="Content/RaceOptions/GarageLoadout/Stats/Acceleration" unique_id=1148918562]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.941176, 0.952941, 1, 1)
+theme_override_fonts/font = ExtResource("bold")
+theme_override_font_sizes/font_size = 30
+text = "86"
+
+[node name="Handling" type="VBoxContainer" parent="Content/RaceOptions/GarageLoadout/Stats" unique_id=1802472516]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Caption" type="Label" parent="Content/RaceOptions/GarageLoadout/Stats/Handling" unique_id=450393108]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.85098, 0.894118, 0.980392, 1)
+theme_override_fonts/font = ExtResource("bold")
+theme_override_font_sizes/font_size = 15
+text = "HANDLING"
+
+[node name="Value" type="Label" parent="Content/RaceOptions/GarageLoadout/Stats/Handling" unique_id=1118313510]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.941176, 0.952941, 1, 1)
+theme_override_fonts/font = ExtResource("bold")
+theme_override_font_sizes/font_size = 30
+text = "79"
+
+[node name="Nitro" type="VBoxContainer" parent="Content/RaceOptions/GarageLoadout/Stats" unique_id=337014874]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Caption" type="Label" parent="Content/RaceOptions/GarageLoadout/Stats/Nitro" unique_id=1078542328]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.85098, 0.894118, 0.980392, 1)
+theme_override_fonts/font = ExtResource("bold")
+theme_override_font_sizes/font_size = 15
+text = "NITRO"
+
+[node name="Value" type="Label" parent="Content/RaceOptions/GarageLoadout/Stats/Nitro" unique_id=596803779]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.960784, 0.960784, 0, 1)
+theme_override_fonts/font = ExtResource("bold")
+theme_override_font_sizes/font_size = 30
+text = "88"
+
+[node name="RaceSummary" type="Panel" parent="Content" unique_id=1734734215]
+layout_mode = 0
+offset_left = 64.0
+offset_top = 944.0
+offset_right = 1856.0
+offset_bottom = 1037.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("footer")
+
+[node name="Title" type="Label" parent="Content/RaceSummary" unique_id=733014469]
+layout_mode = 0
+offset_left = 20.0
+offset_top = 9.0
+offset_right = 1220.0
+offset_bottom = 38.0
+theme_override_colors/font_color = Color(0, 0.898039, 1, 1)
+theme_override_fonts/font = ExtResource("bold")
+theme_override_font_sizes/font_size = 17
+text = "RACE SUMMARY"
+
+[node name="Summary" type="Label" parent="Content/RaceSummary" unique_id=1116998742]
+layout_mode = 0
+offset_left = 20.0
+offset_top = 35.0
+offset_right = 1355.0
+offset_bottom = 82.0
+theme_override_colors/font_color = Color(0.941176, 0.952941, 1, 1)
+theme_override_fonts/font = ExtResource("bold")
+theme_override_font_sizes/font_size = 29
+text = "NEON DISTRICT   /   CIRCUIT RACE   /   3 LAPS"
+
+[node name="Confirm" type="Button" parent="Content/RaceSummary" unique_id=1345486039]
+custom_minimum_size = Vector2(0, 46)
+layout_mode = 0
+offset_left = 1397.0
+offset_top = 17.0
+offset_right = 1772.0
+offset_bottom = 76.0
+theme_override_colors/font_color = Color(0.031373, 0.043137, 0.07451, 1)
+theme_override_fonts/font = ExtResource("medium")
+theme_override_font_sizes/font_size = 20
+theme_override_styles/normal = SubResource("primary_face")
+text = "CONFIRM SETTINGS"
+script = ExtResource("primary")
+default_minimum_size = Vector2(0, 46)
+
+[node name="DialogOverlay" type="ColorRect" parent="." unique_id=1952034861]
+visible = false
+layout_mode = 0
+offset_right = 1920.0
+offset_bottom = 1080.0
+color = Color(0.015686, 0.027451, 0.066667, 0.862745)
+
+[node name="Center" type="CenterContainer" parent="DialogOverlay" unique_id=786526017]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Dialog" parent="DialogOverlay/Center" unique_id=488824078 instance=ExtResource("popup")]
+custom_minimum_size = Vector2(850, 260)
+layout_mode = 2
+
+[connection signal="pressed" from="Content/Header/Back" to="." method="_cancel"]
+[connection signal="pressed" from="Content/TrackSelect/TrackNavigation/Previous" to="." method="_previous_track"]
+[connection signal="pressed" from="Content/TrackSelect/TrackNavigation/Next" to="." method="_next_track"]
+[connection signal="pressed" from="Content/RaceSummary/Confirm" to="." method="_confirm"]
+[connection signal="cancelled" from="DialogOverlay/Center/Dialog" to="." method="_finish_popup"]
+[connection signal="confirmed" from="DialogOverlay/Center/Dialog" to="." method="_finish_popup"]

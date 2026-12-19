@@ -1,0 +1,32 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/components/race_modal.gd" id="root"]
+[ext_resource type="PackedScene" path="res://scenes/ui/components/popup_dialog.tscn" id="popup"]
+
+[node name="RaceModal" type="ColorRect"]
+script = ExtResource("root")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.019608, 0.031373, 0.078431, 0.847059)
+
+[node name="Center" type="CenterContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Dialog" parent="Center" instance=ExtResource("popup")]
+layout_mode = 2
+custom_minimum_size = Vector2(850, 245)
+
+[connection signal="confirmed" from="Center/Dialog" to="." method="_confirm"]
+[connection signal="cancelled" from="Center/Dialog" to="." method="_close"]
+
+[editable path="Center/Dialog"]

@@ -91,4 +91,3 @@ func _answer(raw: String, context: Dictionary) -> String:
 	if _any(query, ["tip", "performance", "improve", "أحسّن", "نصائح"]):
 		return _copy(context, "Compare Speed for straights, Acceleration for launch, and Handling for tight routes. Try those combinations in Race Configuration to see the track and loadout information together.")
 	return _copy(context, "This local demonstration can answer questions about the Garage, tracks, race modes, Nitro display and 1v1 lobby. A full AI service will be integrated separately.")
-

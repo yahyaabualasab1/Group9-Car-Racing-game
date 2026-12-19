@@ -1,0 +1,31 @@
+{
+  "player_id": "p2",
+  "race_id": "race-001",
+  "lang": "en",
+  "stats": {
+    "track": "Desert Loop",
+    "total_laps": 3,
+    "player": {
+      "name": "Sami",
+      "position": 2,
+      "finished": true,
+      "total_time_s": 184.6,
+      "lap_times_s": [63.1, 61.0, 60.5],
+      "best_lap_s": 60.5,
+      "top_speed_kmh": 212,
+      "avg_speed_kmh": 148,
+      "accel_0_100_s": 3.9,
+      "collisions": 2,
+      "wall_hits": 2,
+      "off_track_s": 3.4,
+      "nitro": {"uses": 5, "used_on_straight": 2, "used_in_corner": 3, "wasted_full_tank_s": 12.0},
+      "corners": [
+        {"id": "T1", "name": "Hairpin", "avg_entry_speed_kmh": 118, "avg_time_s": 4.8, "best_time_s": 4.5, "time_lost_vs_best_opponent_s": 0.62},
+        {"id": "T4", "name": "Chicane", "avg_entry_speed_kmh": 96, "avg_time_s": 3.1, "best_time_s": 3.0, "time_lost_vs_best_opponent_s": 0.21}
+      ]
+    },
+    "opponents": [
+      {"name": "Lina", "position": 1, "best_lap_s": 59.2, "top_speed_kmh": 209, "accel_0_100_s": 3.4}
+    ]
+  }
+}

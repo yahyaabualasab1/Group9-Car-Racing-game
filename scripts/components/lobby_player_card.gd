@@ -1,74 +1,25 @@
-extends "res://scripts/components/player_card.gd"
+extends PanelContainer
 ## Full-size presentation of the shared player card for the versus layout.
 
 const DESIGN := preload("res://themes/race_fusion_design.gd")
-const AVATAR := preload("res://scripts/components/racing_avatar.gd")
 const VEHICLES := preload("res://scripts/data/vehicle_catalog.gd")
 const SHADER := preload("res://scripts/components/vehicle_paint.gdshader")
-const BOLD := preload("res://assets/fonts/Rajdhani-Bold.ttf")
 
-var identity: Label
-var details: Label
-var art: TextureRect
-var light_stage: TextureRect
-var vehicle_name: Label
-var indicator: PlayerStatusIndicator
-var avatar: Control
-var slot_mark: Label
-var slot_invite: Button
 var waiting := false
 var previous_id := ""
 var previous_status := -1
 var entrance: Tween
 var pulse: Tween
 
-func _ready() -> void:
-	var stack := VBoxContainer.new()
-	stack.add_theme_constant_override("separation", 6)
-	add_child(stack)
-	var header := HBoxContainer.new()
-	header.add_theme_constant_override("separation", 16)
-	stack.add_child(header)
-	avatar = AVATAR.new()
-	header.add_child(avatar)
-	var copy := VBoxContainer.new()
-	copy.size_flags_horizontal = SIZE_EXPAND_FILL
-	header.add_child(copy)
-	identity = _caption(34, DESIGN.TEXT)
-	copy.add_child(identity)
-	details = _caption(17, Color("#b4c0d5"))
-	copy.add_child(details)
-	art = TextureRect.new()
-	art.custom_minimum_size.y = 245
-	art.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-	art.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-	art.mouse_filter = MOUSE_FILTER_IGNORE
-	var preview := Control.new()
-	preview.custom_minimum_size.y = 245
-	stack.add_child(preview)
-	light_stage = vehicle_stage()
-	preview.add_child(light_stage)
-	light_stage.set_anchors_and_offsets_preset(PRESET_FULL_RECT)
-	preview.add_child(art)
-	art.set_anchors_and_offsets_preset(PRESET_FULL_RECT)
-	slot_mark = _caption(104, Color("#8095bc48"))
-	preview.add_child(slot_mark)
-	slot_mark.text = "01 ╱ 02"
-	slot_mark.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	slot_mark.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-	slot_mark.set_anchors_and_offsets_preset(PRESET_FULL_RECT)
-	slot_invite = preload("res://scripts/components/secondary_button.gd").new()
-	slot_invite.text = "INVITE FRIEND"
-	preview.add_child(slot_invite)
-	slot_invite.set_anchors_and_offsets_preset(PRESET_CENTER_BOTTOM)
-	slot_invite.offset_left = -180
-	slot_invite.offset_right = 180
-	slot_invite.offset_top = -55
-	slot_invite.offset_bottom = 3
-	vehicle_name = _caption(22, DESIGN.TEXT)
-	stack.add_child(vehicle_name)
-	indicator = STATUS_INDICATOR.new()
-	stack.add_child(indicator)
+@onready var identity: Label = $Content/Header/Identity/Driver
+@onready var details: Label = $Content/Header/Identity/Details
+@onready var art: TextureRect = $Content/Vehicle/Artwork
+@onready var light_stage: TextureRect = $Content/Vehicle/Light
+@onready var vehicle_name: Label = $Content/VehicleName
+@onready var indicator: PlayerStatusIndicator = $Content/Status
+@onready var avatar: Control = $Content/Header/Avatar
+@onready var slot_mark: Label = $Content/Vehicle/SlotMark
+@onready var slot_invite: Button = $Content/Vehicle/Invite
 
 func render(player: Dictionary, local_id: String, host_id: String) -> void:
 	var connected: bool = player.get("connected", false)
@@ -130,13 +81,6 @@ func _process(_delta: float) -> void:
 		avatar.modulate.a = pulse_alpha
 		slot_mark.modulate.a = pulse_alpha
 
-func _caption(point_size: int, color: Color) -> Label:
-	var label := Label.new()
-	label.add_theme_font_override("font", BOLD)
-	label.add_theme_font_size_override("font_size", point_size)
-	label.add_theme_color_override("font_color", color)
-	return label
-
 static func show_vehicle(target: TextureRect, vehicle_id: String, paint_id: String) -> void:
 	var vehicle: Dictionary = VEHICLES.by_id(vehicle_id)
 	var paint: Dictionary = VEHICLES.paint_by_id(paint_id)
@@ -164,4 +108,3 @@ static func vehicle_stage(bright := false) -> TextureRect:
 	light.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	light.mouse_filter = MOUSE_FILTER_IGNORE
 	return light
-

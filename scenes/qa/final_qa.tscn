@@ -1,6 +1,3 @@
-[gd_scene load_steps=2 format=3]
+[gd_scene format=3 uid="uid://b1xiseha5t0w3"]
 
-[ext_resource type="Script" path="res://scripts/qa/final_qa.gd" id="1"]
-
-[node name="FinalQA" type="Node"]
-script = ExtResource("1")
+[node name="FinalQA" type="Node" unique_id=761801367]

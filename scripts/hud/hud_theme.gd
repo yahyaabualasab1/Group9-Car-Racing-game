@@ -35,4 +35,3 @@ static func timecode(seconds: float) -> String:
 	var centiseconds := int(maxf(seconds, 0.0) * 100.0)
 	@warning_ignore("integer_division")
 	return "%02d:%02d.%02d" % [centiseconds / 6000, (centiseconds / 100) % 60, centiseconds % 100]
-

@@ -1,10 +1,10 @@
-[gd_scene load_steps=2 format=3]
+[gd_scene format=3 uid="uid://dh6y81k0d2khc"]
 
-[ext_resource type="Script" path="res://scripts/qa/race_configuration_qa.gd" id="1"]
+[ext_resource type="Script" uid="uid://dblvfo7780dm1" path="res://scripts/qa/race_configuration_qa.gd" id="1"]
 
-[node name="RaceConfigurationQA" type="Control"]
+[node name="RaceConfigurationQA" type="Control" unique_id=1101385872]
+layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 script = ExtResource("1")
-

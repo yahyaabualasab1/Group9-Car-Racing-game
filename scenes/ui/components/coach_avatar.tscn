@@ -1,0 +1,20 @@
+[gd_scene format=3]
+
+[ext_resource type="Theme" path="res://themes/race_fusion_theme.tres" id="theme"]
+[ext_resource type="Script" path="res://scripts/components/coach_avatar.gd" id="root"]
+[ext_resource type="AnimationLibrary" path="res://resources/animations/coach_scan.tres" id="scan"]
+
+[node name="CoachAvatar" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+grow_vertical = 2
+layout_direction = 2
+theme = ExtResource("theme")
+script = ExtResource("root")
+mouse_filter = 2
+
+[node name="ScanAnimation" type="AnimationPlayer" parent="."]
+libraries/ = ExtResource("scan")

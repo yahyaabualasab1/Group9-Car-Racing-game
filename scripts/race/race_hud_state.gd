@@ -43,4 +43,3 @@ func player(player_id: String) -> Dictionary:
 		if racer.id == player_id:
 			return racer
 	return {}
-

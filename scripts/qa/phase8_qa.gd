@@ -164,7 +164,7 @@ func run() -> void:
 	check(ai.history.size() == 1, "Confirmed clear restores welcome")
 	ai._back()
 
-	router._menu._navigation.buttons[&"race_configuration"].pressed.emit()
+	router._open_race(UIState.solo_race(), "solo", false, router._menu)
 	router._race.confirm.pressed.emit()
 	var preview: Node2D = router._preview
 	preview.set_process(false)

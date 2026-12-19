@@ -29,7 +29,18 @@ const TRACKS := [
 	}
 ]
 
+# Fixed Extreme preset shared by solo and lobby circuits.
+const CHAOS := {
+	"id": "neon_chaos", "name": "NEON CHAOS", "environment": "NIGHT GRID",
+	"difficulty": "EXTREME", "accent": Color("#c477ff"),
+	"art": "res://assets/tracks/neon_chaos.svg",
+	"description": "Take the roundabout and dodge moving gates, timed blasts and ice.",
+	"modes": []
+}
+
 static func by_id(track_id: String) -> Dictionary:
+	if track_id == CHAOS.id:
+		return CHAOS
 	for track in TRACKS:
 		if track.id == track_id:
 			return track

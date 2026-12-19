@@ -184,7 +184,7 @@ func run() -> void:
 	get_tree().quit()
 
 func _open_solo() -> void:
-	router._menu._navigation.buttons[&"race_configuration"].pressed.emit()
+	router._open_race(UIState.solo_race(), "solo", false, router._menu)
 	race = router._race
 
 func _open_lobby_config() -> void:

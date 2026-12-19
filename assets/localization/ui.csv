@@ -430,3 +430,71 @@ speed,السرعة
 ◉   FUSION AI,◉   مساعد السباق
 ●  DEMO READY,●  المساعد جاهز
 ●  TYPING,●  جارٍ الكتابة
+DIFFICULTY SELECT  /  DESIGN TARGETS,اختيار الصعوبة  /  التصميم المستهدف
+LEVEL 1 – EASY,المستوى 1 – سهل
+LEVEL 2 – MEDIUM,المستوى 2 – متوسط
+LEVEL 3 – HARD,المستوى 3 – صعب
+1 LAP,لفة واحدة
+3 LAPS,3 لفات
+5 LAPS,5 لفات
+NO TIME LIMIT,من دون حد زمني
+FIXED TIME LIMIT,حد زمني ثابت
+SHORTER TIME LIMIT THAN MEDIUM,وقت أقصر من المستوى المتوسط
+ROCK OBSTACLES,عوائق صخرية
+DEMO RACE MODE,نمط السباق التجريبي
+DEMO RACE SUMMARY,ملخص السباق التجريبي
+CURRENT DEMO MODE,النمط التجريبي الحالي
+SELECT DIFFICULTY,اختر مستوى الصعوبة
+CHOOSE ONE LEVEL TO REVIEW ITS COURSE AND RACE REQUIREMENTS.,اختر مستوى واحداً لمراجعة الحلبة ومتطلبات السباق.
+LEVEL 01,المستوى ٠١
+LEVEL 02,المستوى ٠٢
+LEVEL 03,المستوى ٠٣
+LEVEL 01  /  EASY,المستوى ٠١  /  سهل
+LEVEL 02  /  MEDIUM,المستوى ٠٢  /  متوسط
+LEVEL 03  /  HARD,المستوى ٠٣  /  صعب
+Wide neon avenues and flowing corners.,شوارع نيون واسعة ومنعطفات انسيابية.
+A closed harbor circuit between shipping containers.,حلبة مغلقة في الميناء بين حاويات الشحن.
+Mountain switchbacks with seven rock obstacles.,منعطفات جبلية مع سبعة عوائق صخرية.
+SELECT LEVEL,اختر المستوى
+SELECTED LEVEL,المستوى المختار
+REVIEW SELECTED LEVEL,مراجعة المستوى المختار
+VISUAL PREVIEW  /  SIMULATED TELEMETRY,عرض بصري  /  بيانات محاكاة
+CHANGE DIFFICULTY,تغيير الصعوبة
+LEVEL 04,المستوى ٠٤
+EXTREME,شديد الصعوبة
+LEVEL 04  /  EXTREME,المستوى ٠٤  /  شديد الصعوبة
+55 SECONDS,٥٥ ثانية
+Thread ten barriers through a neon chicane.,تجاوز عشرة حواجز عبر منعطفات النيون المتتالية.
+PLAYER VS COMPUTER,لاعب ضد الكمبيوتر
+YOU WIN,لقد فزت
+YOU LOSE,لقد خسرت
+PERSONAL RECORDS,الأرقام الشخصية
+BEST TIME: %s,أفضل وقت: %s
+BEST LAP: %s,أفضل لفة: %s
+TOP SPEED: %s     |     WINS: %d     |     LOSSES: %d,السرعة القصوى: %s     |     الفوز: %d     |     الخسارة: %d
+RACE STATISTICS,إحصائيات السباق
+HAIRPINS,منعطفات حادة
+MOVING GATES,حواجز متحركة
+BLAST ZONES,مناطق الانفجار
+ICE SECTORS,مقاطع جليدية
+FINAL CHAOS,الفوضى الأخيرة
+DODGE THE TIRES,تفاد الإطارات
+WATCH THE SLIDERS,راقب الحواجز
+AVOID RED CIRCLES,تجنب الدوائر الحمراء
+LOW GRIP AND BRAKING,تماسك وكبح أضعف
+ALL SYSTEMS LIVE,جميع المخاطر نشطة
+BLAST HIT,إصابة بانفجار
+GAME OVER,انتهت اللعبة
+FUSION AI is thinking…,FUSION AI يفكّر…
+Request timed out. Try again.,انتهت مهلة الطلب. حاول مجددًا.
+●  AI READY,●  المساعد جاهز
+AI RACE DEBRIEF,تحليل السباق بالذكاء الاصطناعي
+RACE ENGINEER,مهندس السباق
+COMMENTATOR,المعلّق
+Analyzing your race…,جارٍ تحليل سباقك…
+AI DEBRIEF,تحليل AI
+The AI service is unavailable. Try again.,خدمة الذكاء الاصطناعي غير متاحة. حاول مجددًا.
+"Welcome to FUSION AI, your AI race engineer. Ask me about cars, tracks, the 1v1 lobby or your last race.",أهلًا بك في FUSION AI، مهندس السباق الذكي. اسألني عن السيارات أو الحلبات أو غرفة 1 ضد 1 أو سباقك الأخير.
+FUSION AI · OFFLINE,FUSION AI · بدون اتصال
+●  AI ONLINE,●  الذكاء الاصطناعي متصل
+●  LOCAL MODE,●  وضع محلي

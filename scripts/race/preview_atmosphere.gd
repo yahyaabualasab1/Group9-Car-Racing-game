@@ -20,4 +20,3 @@ func _draw() -> void:
 			draw_line(at, at + Vector2(14, 1), Color(color, 0.13), 1, true)
 		else:
 			draw_line(at, at + Vector2(-5, 14), Color(color, 0.16), 1, true)
-

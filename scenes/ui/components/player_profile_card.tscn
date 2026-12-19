@@ -1,8 +1,90 @@
-[gd_scene load_steps=2 format=3]
+[gd_scene format=3 uid="uid://qwsjj544rpjq"]
 
-[ext_resource type="Script" path="res://scripts/components/player_profile_card.gd" id="1"]
+[ext_resource type="Script" uid="uid://bufdu2i44364v" path="res://scripts/components/racing_avatar.gd" id="avatar"]
+[ext_resource type="FontFile" uid="uid://cb7jqa4lderu6" path="res://assets/fonts/Orbitron-SemiBold.ttf" id="font"]
+[ext_resource type="Script" uid="uid://d166ingvxk5sf" path="res://scripts/components/player_profile_card.gd" id="profile"]
 
-[node name="PlayerProfileCard" type="PanelContainer"]
+[sub_resource type="StyleBoxFlat" id="panel"]
+content_margin_left = 14.0
+content_margin_top = 14.0
+content_margin_right = 14.0
+content_margin_bottom = 14.0
+bg_color = Color(0.065, 0.065, 0.105, 0.86)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0, 0.89, 1, 0.45)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="StyleBoxFlat" id="xp_track"]
+bg_color = Color(0.160784, 0.168627, 0.219608, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="StyleBoxFlat" id="xp_fill"]
+bg_color = Color(0, 0.898039, 1, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[node name="PlayerProfileCard" type="PanelContainer" unique_id=1775194117]
 custom_minimum_size = Vector2(354, 96)
+theme_override_styles/panel = SubResource("panel")
+script = ExtResource("profile")
+
+[node name="Row" type="HBoxContainer" parent="." unique_id=2037386109]
 layout_mode = 2
-script = ExtResource("1")
+theme_override_constants/separation = 16
+
+[node name="Avatar" type="Control" parent="Row" unique_id=792928760]
+custom_minimum_size = Vector2(56, 56)
+layout_mode = 2
+mouse_filter = 2
+script = ExtResource("avatar")
+
+[node name="Details" type="VBoxContainer" parent="Row" unique_id=583120032]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 1
+
+[node name="Username" type="Label" parent="Row/Details" unique_id=1653328923]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.956863, 0.964706, 0.980392, 1)
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 20
+text = "NIGHTDRIVER"
+
+[node name="LevelAndRank" type="Label" parent="Row/Details" unique_id=1598095255]
+auto_translate_mode = 2
+layout_mode = 2
+theme_override_colors/font_color = Color(0.572549, 0.6, 0.658824, 1)
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 14
+text = "LEVEL 12     •     STREET PRO"
+
+[node name="Experience" type="HBoxContainer" parent="Row/Details" unique_id=957606473]
+layout_mode = 2
+
+[node name="Caption" type="Label" parent="Row/Details/Experience" unique_id=306410675]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0.898039, 1, 1)
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 12
+text = "XP"
+
+[node name="Progress" type="ProgressBar" parent="Row/Details/Experience" unique_id=824231954]
+custom_minimum_size = Vector2(130, 7)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_styles/background = SubResource("xp_track")
+theme_override_styles/fill = SubResource("xp_fill")
+max_value = 1.0
+value = 0.64
+show_percentage = false

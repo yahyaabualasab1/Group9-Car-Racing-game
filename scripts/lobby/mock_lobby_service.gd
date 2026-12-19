@@ -136,4 +136,3 @@ func _remote_player(local_vehicle: String) -> Dictionary:
 	return {"id": _new_player_id(), "username": "GHOSTLINE", "level": 18, "rank": "NIGHT ELITE",
 		"vehicle_id": "inferno_rs" if use_inferno else "phantom_rx",
 		"paint_id": "red" if use_inferno else "purple", "connected": true, "ready": false}
-

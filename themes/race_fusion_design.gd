@@ -13,6 +13,7 @@ const FONT_DISPLAY := 42
 const FONT_TITLE := 58
 const FONT_BODY := 16
 const FONT_CAPTION := 12
+
 const SPACE_UNIT := 8
 
 static func button_style(variant: StringName, state: StringName) -> StyleBoxFlat:

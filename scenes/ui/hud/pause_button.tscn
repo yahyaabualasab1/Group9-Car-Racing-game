@@ -3,7 +3,9 @@
 [ext_resource type="Script" path="res://scripts/components/secondary_button.gd" id="1"]
 
 [node name="PauseButton" type="Button"]
+custom_minimum_size = Vector2(140, 50)
 text = "Ⅱ  PAUSE"
 tooltip_text = "Pause / Escape"
 script = ExtResource("1")
-
+default_minimum_size = Vector2(140, 50)
+use_authored_styles = true

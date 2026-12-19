@@ -1,0 +1,109 @@
+[gd_scene format=3]
+[ext_resource type="Script" path="res://scripts/race/neon_chaos.gd" id="track"]
+[ext_resource type="Curve2D" path="res://scenes/race/tracks/neon_chaos_route.tres" id="curve"]
+[ext_resource type="PackedScene" path="res://scenes/race/tracks/race_gate.tscn" id="gate"]
+[ext_resource type="PackedScene" path="res://scenes/race/tracks/neon_barrier.tscn" id="barrier"]
+
+[ext_resource type="Script" path="res://scripts/race/chaos_device.gd" id="device"]
+
+[node name="NeonChaos" type="Node2D"]
+script = ExtResource("track")
+
+[node name="Route" type="Path2D" parent="."]
+curve = ExtResource("curve")
+
+[node name="PreviewVehicles" type="Node2D" parent="."]
+
+[node name="TrackBoundaries" type="StaticBody2D" parent="."]
+collision_layer = 2
+collision_mask = 1
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="TrackBoundaries"]
+
+[node name="Gates" type="Node2D" parent="."]
+
+[node name="StartFinish" parent="Gates" instance=ExtResource("gate")]
+gate_id = &"StartFinish"
+monitoring = true
+
+[node name="Checkpoint1" parent="Gates" instance=ExtResource("gate")]
+gate_id = &"Checkpoint1"
+monitoring = true
+
+[node name="Checkpoint2" parent="Gates" instance=ExtResource("gate")]
+gate_id = &"Checkpoint2"
+monitoring = true
+
+[node name="Checkpoint3" parent="Gates" instance=ExtResource("gate")]
+gate_id = &"Checkpoint3"
+monitoring = true
+
+[node name="Surfaces" type="Node2D" parent="."]
+
+[node name="Ice1" parent="Surfaces" type="Node2D"]
+position = Vector2(720, 812)
+script = ExtResource("device")
+kind = 3
+phase = 1.13
+
+[node name="Ice2" parent="Surfaces" type="Node2D"]
+position = Vector2(1200, 810)
+script = ExtResource("device")
+kind = 3
+phase = 2.26
+
+[node name="Obstacles" type="Node2D" parent="."]
+
+
+[node name="Tire1" parent="Obstacles" instance=ExtResource("barrier")]
+position = Vector2(700, 850)
+kind = 0
+phase = 0
+
+[node name="Tire2" parent="Obstacles" instance=ExtResource("barrier")]
+position = Vector2(460, 440)
+kind = 0
+phase = 1.13
+
+[node name="Tire3" parent="Obstacles" instance=ExtResource("barrier")]
+position = Vector2(1145, 475)
+kind = 0
+phase = 2.26
+
+[node name="Tire4" parent="Obstacles" instance=ExtResource("barrier")]
+position = Vector2(1470, 375)
+kind = 0
+phase = 0
+
+[node name="Slider1" parent="Obstacles" instance=ExtResource("barrier")]
+position = Vector2(581, 400)
+kind = 1
+phase = 1.13
+
+[node name="Slider2" parent="Obstacles" instance=ExtResource("barrier")]
+position = Vector2(1335, 425)
+kind = 1
+phase = 2.26
+
+[node name="Slider3" parent="Obstacles" instance=ExtResource("barrier")]
+position = Vector2(1310, 770)
+kind = 1
+phase = 0
+
+[node name="Pulse1" parent="Obstacles" type="Node2D"]
+position = Vector2(411, 600)
+script = ExtResource("device")
+kind = 2
+phase = 1.13
+
+[node name="Pulse2" parent="Obstacles" type="Node2D"]
+position = Vector2(960, 230)
+script = ExtResource("device")
+kind = 2
+phase = 2.26
+
+[node name="Pulse3" parent="Obstacles" type="Node2D"]
+position = Vector2(1510, 570)
+script = ExtResource("device")
+kind = 2
+phase = 0
